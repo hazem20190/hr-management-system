@@ -460,4 +460,7 @@
   'barcode' => 'Barcode',
   'employee_master' => 'Employee master',
   'Branch' => 'Branch',
+  'Branch List' => 'Branch List',
+  'Branch created successfully' => 'Branch created successfully',
+  'Branch updated successfully' => 'Branch updated successfully',
 );

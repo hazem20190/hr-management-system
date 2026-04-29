@@ -24,12 +24,8 @@
                         <!-- Can use database-->
                         @include('theme.other_menu', [
                             'menus' => [ 
-                                ['route' => 'employee.category_master.list', 'label' => 'category_master'],
-                                ['route' => 'employee.unit_master.list', 'label' => 'unit_master'],
-                                ['route' => 'employee.variation_master.list', 'label' => 'variation_master'],
-                                ['route' => 'employee.store.list', 'label' => 'store_master'],
-                                ['route' => 'employee.tax.list', 'label' => 'tax'],
-                                 ['route' => 'employee.product.list', 'label' => 'product'], 
+                                // ['route' => 'employee.category_master.list', 'label' => 'category_master'],
+                                 
                             ]
                         ])
                         <div class="page-title-right">

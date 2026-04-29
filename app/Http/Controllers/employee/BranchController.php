@@ -64,8 +64,8 @@ class BranchController extends Controller
     public function update(Request $request, $id)
     {
         $validated = $request->validate([
-            'name' => 'required|string|max:255|unique:branchs,name,' . $id,
-            'description' => 'nullable|string|max:255',
+            'name' => 'required|string|max:255|unique:branches,name,' . $id,
+            
         ]);
         $validated['status'] = $request->has('status') ? 'active' : 'inactive';
 
