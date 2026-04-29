@@ -1,0 +1,110 @@
+@import url("https://fonts.googleapis.com/css2?family=Comfortaa&display=swap");
+
+body {
+    /* background: linear-gradient(90deg, rgba(78,163,255,1) 0%, rgba(17,82,255,1) 100%);  */
+    /* color:#303030 */
+}
+@import url("https://maxcdn.bootstrapcdn.com/font-awesome/4.2.0/css/font-awesome.min.css");
+
+.info-msg,
+.success-msg,
+.warning-msg,
+.error-msg {
+    margin: 10px 0;
+    padding: 10px;
+    border-radius: 3px 3px 3px 3px;
+    font-size: 13px;
+}
+.info-msg {
+    color: #059;
+    background-color: #bef;
+}
+.success-msg {
+    color: #270;
+    background-color: #dff2bf;
+}
+.warning-msg {
+    color: #9f6000;
+    background-color: #feefb3;
+}
+.error-msg {
+    color: #840f16;
+    background-color: #ffdede;
+}
+.login {
+    width: 400px;
+    padding: 2% 0 0;
+    margin: auto;
+    font-family: "Roboto Slab", serif;
+}
+
+.form {
+    position: relative;
+    z-index: 1;
+    background: #ffffff;
+    border-radius: 10px;
+    max-width: 400px;
+    margin: 0 auto 100px;
+    padding: 25px;
+    text-align: center;
+}
+
+/* .form input {
+  outline: 0;
+  background: #f2f2f2;
+  width: 65%;
+  border: 0;
+  border-radius: 5px;
+  /*margin: 0 0 15px;*/
+/* padding: 15px; */
+/* box-sizing: border-box; */
+/* font-size: 14px; */
+/* font-family: 'Comfortaa', cursive; */
+/* }  */
+
+/* .form select{
+  outline: 0;
+  background: #f2f2f2;
+  width: 65%;
+  border: 0;
+  border-radius: 5px;
+
+  padding: 15px;
+  box-sizing: border-box;
+  font-size: 14px;
+} */
+.form-control {
+    font-family: "Roboto Slab", serif;
+    width: 14pc;
+    color: #080808 !important;
+    border-radius: 4px;
+}
+.form-group {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+.form label {
+    font-size: 14px;
+    color: darkslategray;
+    font-family: "Roboto Slab", serif;
+    font-weight: 500;
+}
+/* .form input:focus {
+  background: #dbdbdb;
+} */
+
+.form button {
+    font-family: "Roboto Slab", serif;
+    font-size: 18px;
+}
+
+/* .form button:active {
+  background: #395591;
+} */
+
+.form span {
+    font-size: 75px;
+    color: #4b6cb7;
+}
