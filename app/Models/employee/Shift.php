@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Shift extends Model
 {
-    protected $guarded = [];
-    
+    protected $guarded = ['id'];
+
+    protected $casts = ['from' => 'datetime:H:i', 'to' => 'datetime:H:i'];
 }

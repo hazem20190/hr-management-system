@@ -67,7 +67,7 @@ if (!$current_lang) {
         <li class="dropdown notification-list">
 
             <a class="nav-link dropdown-toggle nav-user mr-0 waves-effect waves-light" data-toggle="dropdown"
-                href="#" role="button" title="Settings" aria-haspopup="false" aria-expanded="false" >
+                href="#" role="button" title="Settings" aria-haspopup="false" aria-expanded="false">
                 <img class="{{ Session::get('direction') === 'rtl' ? 'ml-2' : 'mr-2' }}"
                     src="{{ asset(main_path() . 'images/flags/' . $current_lang['code'] . '.png') }}"
                     alt="{{ $current_lang['name'] }}" style="width:18px; height:18px; object-fit:cover;" />

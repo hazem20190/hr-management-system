@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\Log;
 if (! function_exists('main_path')) {
     function main_path()
     {
-        return 'public/';
+        // return 'public/';
         // return 'assets/';
         return;
     }
@@ -135,9 +135,9 @@ if (!function_exists('cnv')) {
         $currency_symbol_placement = get_general_settings('currency_symbol_placement');
         $currency_precision = get_general_settings('currency_precision');
         $currency_symbol = get_general_settings('currency_symbol');
-        if($currency_symbol_placement == 'after'){
-            return number_format($num,$currency_precision,'.' , ',') . ' ' . $currency_symbol;
+        if ($currency_symbol_placement == 'after') {
+            return number_format($num, $currency_precision, '.', ',') . ' ' . $currency_symbol;
         }
-        return $currency_symbol . ' ' . number_format($num,$currency_precision,'.' , ',');
+        return $currency_symbol . ' ' . number_format($num, $currency_precision, '.', ',');
     }
 }
