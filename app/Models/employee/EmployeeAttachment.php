@@ -8,7 +8,7 @@ class EmployeeAttachment extends Model
 {
     protected $guarded = ['id'];
 
-    protected $casts = ['expired_date' => 'datetime:Y m d'];
+    protected $casts = ['expired_date' => 'date:Y-m-d'];
 
     public function employee()
     {

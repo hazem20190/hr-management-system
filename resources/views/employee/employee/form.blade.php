@@ -19,8 +19,7 @@
 
              <div class="col-md-4 mb-3">
                  <label for="code">{{ translate('Employee Code') }} <span class="text-danger">*</span></label>
-                 <input type="text" name="code" id="code" class="form-control" value="{{ old('code') }}"
-                     required>
+                 <input type="text" name="code" id="code" class="form-control" required>
              </div>
 
              <div class="col-md-4 mb-3">
@@ -93,7 +92,7 @@
 
              <div class="col-md-4 mb-3">
                  <label for="designation_id">{{ translate('Designation') }}</label>
-                 <select name="designtion_id" id="designation_id" class="form-control">
+                 <select name="designation_id" id="designation_id" class="form-control">
                      <option value="">-- Select Designation --</option>
                      @foreach ($designations as $designation)
                          <option value="{{ $designation->id }}" data-department="{{ $designation->department_id }}">
@@ -325,6 +324,13 @@
                          <select name="attachments[0][status]" class="form-control">
                              <option value="active">Active</option>
                              <option value="inactive">Inactive</option>
+                         </select>
+                     </div>
+                     <div class="col-md-2 mb-3">
+                         <select name="attachments[0][approval_status]" class="form-control">
+                             <option value="pending">Pending</option>
+                             <option value="verified">Verified</option>
+                             <option value="rejected">Rejected</option>
                          </select>
                      </div>
                      <div class="col-md-1 mb-3 d-flex align-items-end">

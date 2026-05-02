@@ -22,7 +22,11 @@
                         <!-- Can use database-->
                         @include('theme.other_menu', [
                             'menus' => [
-                                // ['route' => 'employee.category_master.list', 'label' => 'category_master'],
+                                ['route' => 'employee_master.branch.list', 'label' => 'branch'],
+                                ['route' => 'employee_master.department.list', 'label' => 'department'],
+                                ['route' => 'employee_master.designation.list', 'label' => 'designation'],
+                                ['route' => 'employee_master.shift.list', 'label' => 'shift'],
+                                // ['route' => 'employee_master.employee.list', 'label' => 'employee'],
                             ],
                         ])
                         <div class="page-title-right">

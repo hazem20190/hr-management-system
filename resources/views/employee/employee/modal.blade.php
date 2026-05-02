@@ -11,7 +11,7 @@
                             <span aria-hidden="true">&times;</span></button>
                     </div>
                     <div class="clearfix"></div>
-                    <form method="post" id="modalform" action="">
+                    <form method="post" id="modalform" action="" enctype="multipart/form-data">
                         <div class="card-body" id="formDiv">
                         </div>
                         <div class="d-block text-right card-footer" style="background-color: #f8f9fa;">

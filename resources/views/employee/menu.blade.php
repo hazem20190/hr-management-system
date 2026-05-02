@@ -21,6 +21,16 @@
                             {{ translate('Designation') }}<span class="menu-arrow"></span>
                         </a>
                     </li>
+                    <li>
+                        <a href="{{ route('employee_master.shift.list') }}" class="nav_link">
+                            {{ translate('Shift') }}<span class="menu-arrow"></span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ route('employee_master.employee.list') }}" class="nav_link">
+                            {{ translate('Employee') }}<span class="menu-arrow"></span>
+                        </a>
+                    </li>
                 </ul>
             </div>
         </div>

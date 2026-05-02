@@ -9,7 +9,7 @@ class Employee extends Model
 {
     protected $guarded = ['id'];
 
-    protected $casts = ['date_of_birth' => 'datetime:Y-m-d', 'date_of_joing' => 'datetime:Y-m-d'];
+    protected $casts = ['date_of_birth' => 'date:Y-m-d', 'date_of_joing' => 'date:Y-m-d'];
 
     public function branch()
     {

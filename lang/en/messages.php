@@ -513,4 +513,9 @@
   'Joined' => 'Joined',
   'File' => 'File',
   'Expiry Date' => 'Expiry Date',
+  'employee' => 'Employee',
+  'designation' => 'Designation',
+  'shift' => 'Shift',
+  'Employee deleted successfully' => 'Employee deleted successfully',
+  'Employee updated successfully' => 'Employee updated successfully',
 );

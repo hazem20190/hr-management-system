@@ -23,10 +23,13 @@
                     <div class="col-md-9">
                         <!-- Can use database-->
                         @include('theme.other_menu', [
-                            'menus' => [ 
-                                // ['route' => 'employee.category_master.list', 'label' => 'category_master'],
-                                 
-                            ]
+                            'menus' => [
+                                // ['route' => 'employee_master.branch.list', 'label' => 'branch'],
+                                ['route' => 'employee_master.department.list', 'label' => 'department'],
+                                ['route' => 'employee_master.designation.list', 'label' => 'designation'],
+                                ['route' => 'employee_master.shift.list', 'label' => 'shift'],
+                                ['route' => 'employee_master.employee.list', 'label' => 'employee'],
+                            ],
                         ])
                         <div class="page-title-right">
                             <div class="titlemenu" style="padding-right:0px">
@@ -62,8 +65,7 @@
             </div>
             <div class="row">
                 <div class="col-md-12 col-xl-12">
-                    <div class="card-box ajax-wrapper" id="branch_table_wrapper"
-                        data-wrapper="branch_table_wrapper">
+                    <div class="card-box ajax-wrapper" id="branch_table_wrapper" data-wrapper="branch_table_wrapper">
                         @include('employee.branch.table')
                     </div>
 
