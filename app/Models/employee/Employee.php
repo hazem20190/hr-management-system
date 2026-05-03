@@ -2,6 +2,9 @@
 
 namespace App\Models\employee;
 
+use App\Models\attendance\Biometric;
+use App\Models\attendance\Regularization;
+use App\Models\attendance\Timesheet;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 
@@ -34,5 +37,20 @@ class Employee extends Model
     public function employeeAttachments()
     {
         return $this->hasMany(EmployeeAttachment::class, 'employee_id', 'id');
+    }
+
+    public function timesheets()
+    {
+        return $this->hasMany(Timesheet::class, 'employee_id', 'id');
+    }
+
+    public function biometrics()
+    {
+        return $this->hasMany(Biometric::class, 'employee_id', 'id');
+    }
+
+    public function regularizations()
+    {
+        return $this->hasMany(Regularization::class, 'employee_id', 'id');
     }
 }

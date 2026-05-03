@@ -1,16 +1,16 @@
   <style>
-      
+
   </style>
- 
+
   <div class="left-side-menu">
 
       <div class="slimscroll-menu" id="slimscroll">
           <div id="sidebar-menu">
               <ul class="metismenu" id="side-menu">
 
-            
 
-                  <li class="menu-title">{{ translate('MASTER') }}</li> 
+
+                  <li class="menu-title">{{ translate('MASTER') }}</li>
                   <li>
                       <a href="{{ route('employee_master.menu') }}" title="{{ translate('employee_master') }}">
                           <i class="icon-user"></i>
@@ -18,9 +18,17 @@
                           <span class="menu-arrow"></span>
                       </a>
                   </li>
-                   
+
+                  <li>
+                      <a href="{{ route('attendance.menu') }}" title="{{ translate('Attendance') }}">
+                          <i class="icon-user"></i>
+                          <span>{{ translate('Attendance') }}</span>
+                          <span class="menu-arrow"></span>
+                      </a>
+                  </li>
+
                   <li class="menu-title mt-2">{{ translate('Settings') }}</li>
-                 
+
                   <li>
                       <a href="{{ route('settings.general.menu') }}" title="{{ translate('Settings') }}">
                           <i class="icon-settings"></i>
@@ -36,8 +44,8 @@
                       </a>
                   </li>
 
-                  
-                  
+
+
                   <li>
                       <a href="{{ route('system_setup.menu') }}" title="{{ translate('system_setup') }}">
                           <i class="fas fa-industry"></i>

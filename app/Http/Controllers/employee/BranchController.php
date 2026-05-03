@@ -8,7 +8,7 @@ use Illuminate\Http\Request;
 
 class BranchController extends Controller
 {
-      public function list(Request $request)
+    public function list(Request $request)
     {
 
         $query = Branch::orderBy('created_at', 'desc');
@@ -30,7 +30,7 @@ class BranchController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'name' => 'required|string|max:255', 
+            'name' => 'required|string|max:255',
         ]);
         $validated['status'] = $request->has('status') ? 'active' : 'inactive';
 
@@ -54,18 +54,18 @@ class BranchController extends Controller
     }
 
 
-    public function edit($id)
+    public function edit(int $id)
     {
         $branch = Branch::findOrFail($id);
         return response()->json($branch);
     }
 
 
-    public function update(Request $request, $id)
+    public function update(Request $request, int $id)
     {
         $validated = $request->validate([
             'name' => 'required|string|max:255|unique:branches,name,' . $id,
-            
+
         ]);
         $validated['status'] = $request->has('status') ? 'active' : 'inactive';
 
@@ -77,14 +77,14 @@ class BranchController extends Controller
     }
 
 
-    public function delete($id)
+    public function delete(int $id)
     {
         $branch = Branch::findOrFail($id);
         $branch->delete();
 
         return response()->json([
             'msg' => translate('Branch deleted successfully'),
-            'status' => 200
+            'status' => 200,
         ]);
     }
 
@@ -92,7 +92,7 @@ class BranchController extends Controller
     public function form(Request $request)
     {
         $id = $request->id ?? null;
-        $branch = $id ? Branch::find($id) : null;
+        $branch = $id ? Branch::findOrFail($id) : null;
 
         return view('employee.branch.form', compact('branch'));
     }
