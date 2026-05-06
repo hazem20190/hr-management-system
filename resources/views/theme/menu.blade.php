@@ -27,6 +27,14 @@
                       </a>
                   </li>
 
+                  <li>
+                      <a href="{{ route('leave.menu') }}" title="{{ translate('Leave Management') }}">
+                          <i class="icon-user"></i>
+                          <span>{{ translate('Leave Management') }}</span>
+                          <span class="menu-arrow"></span>
+                      </a>
+                  </li>
+
                   <li class="menu-title mt-2">{{ translate('Settings') }}</li>
 
                   <li>

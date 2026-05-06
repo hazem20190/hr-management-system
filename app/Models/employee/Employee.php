@@ -5,6 +5,8 @@ namespace App\Models\employee;
 use App\Models\attendance\Biometric;
 use App\Models\attendance\Regularization;
 use App\Models\attendance\Timesheet;
+use App\Models\leave\Application;
+use App\Models\leave\Balance;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 
@@ -52,5 +54,15 @@ class Employee extends Model
     public function regularizations()
     {
         return $this->hasMany(Regularization::class, 'employee_id', 'id');
+    }
+
+    public function applications()
+    {
+        return $this->hasMany(Application::class, 'employee_id', 'id');
+    }
+
+    public function balances()
+    {
+        return $this->hasMany(Balance::class, 'employee_id', 'id');
     }
 }

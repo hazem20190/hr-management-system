@@ -14,6 +14,7 @@ return Application::configure(basePath: dirname(__DIR__))
             __DIR__.'/../routes/settings.php',
             __DIR__.'/../routes/employee.php',
             __DIR__.'/../routes/attendance.php',
+            __DIR__.'/../routes/leave.php',
 
             ],
         commands: __DIR__.'/../routes/console.php',
