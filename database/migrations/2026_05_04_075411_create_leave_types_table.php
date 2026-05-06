@@ -14,6 +14,7 @@ return new class () extends Migration {
             $table->id();
             $table->string('name')->unique();
             $table->string('description')->nullable();
+            $table->string('color')->nullable();
             $table->tinyInteger('days_allowed')->default(0);
             $table->boolean('carry_forward')->default(false);
             $table->boolean('paid_leave')->default(false);

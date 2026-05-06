@@ -16,8 +16,9 @@ return new class () extends Migration {
             $table->unsignedBigInteger('leave_type_id');
             $table->date('start_date');
             $table->date('end_date');
-            $table->smallInteger('days')->unsigned()->default(0);
+            $table->tinyInteger('days')->unsigned()->default(0);
             $table->text('reason')->nullable();
+            $table->string('attachment')->nullable();
             $table->enum('status', ['approved', 'pending', 'rejected'])->default('pending');
             $table->timestamps();
         });
