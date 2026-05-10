@@ -7,6 +7,8 @@ use App\Models\attendance\Regularization;
 use App\Models\attendance\Timesheet;
 use App\Models\leave\Application;
 use App\Models\leave\Balance;
+use App\Models\performance\EmployeeReview;
+use App\Models\performance\Goal;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 
@@ -64,5 +66,20 @@ class Employee extends Model
     public function balances()
     {
         return $this->hasMany(Balance::class, 'employee_id', 'id');
+    }
+
+    public function goals()
+    {
+        return $this->hasMany(Goal::class, 'employee_id', 'id');
+    }
+
+    public function employeeReviews()
+    {
+        return $this->hasMany(EmployeeReview::class, 'employee_id', 'id');
+    }
+
+    public function employeeReviewsGiven()
+    {
+        return $this->hasMany(EmployeeReview::class, 'reviewer_id', 'id');
     }
 }

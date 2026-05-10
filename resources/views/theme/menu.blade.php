@@ -21,7 +21,7 @@
 
                   <li>
                       <a href="{{ route('attendance.menu') }}" title="{{ translate('Attendance') }}">
-                          <i class="icon-user"></i>
+                          <i class="fas fa-calendar-check"></i>
                           <span>{{ translate('Attendance') }}</span>
                           <span class="menu-arrow"></span>
                       </a>
@@ -29,8 +29,16 @@
 
                   <li>
                       <a href="{{ route('leave.menu') }}" title="{{ translate('Leave Management') }}">
-                          <i class="icon-user"></i>
+                          <i class="fas fa-calendar-minus"></i>
                           <span>{{ translate('Leave Management') }}</span>
+                          <span class="menu-arrow"></span>
+                      </a>
+                  </li>
+
+                  <li>
+                      <a href="{{ route('performance.menu') }}" title="{{ translate('Performance Management') }}">
+                          <i class="fas fa-chart-line"></i>
+                          <span>{{ translate('Performance Management') }}</span>
                           <span class="menu-arrow"></span>
                       </a>
                   </li>
