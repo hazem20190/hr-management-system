@@ -160,9 +160,9 @@
                 <div class="col-lg-3 col-md-6 mb-3">
                     <div class="section-title">{{ translate('Reviewer') }}</div>
                     <select class="form-control form-control-pro" name="reviewer_id" id="reviewer_id">
-                        <option value="">--{{ translate('Select Employee') }}--</option>
-                        @foreach ($employees as $employee)
-                            <option value="{{ $employee->id }}">{{ $employee->name }}</option>
+                        <option value="">--{{ translate('Select Reviewer') }}--</option>
+                        @foreach ($managers as $manager)
+                            <option value="{{ $manager->id }}">{{ $manager->name }}</option>
                         @endforeach
                     </select>
                 </div>
@@ -177,7 +177,7 @@
                 </div>
                 <div class="col-lg-3 col-md-6 mb-3">
                     <div class="section-title">{{ translate('Review Date') }}</div>
-                    <input type="date" class="form-control form-control-pro" name="review_date" required>
+                    <input type="text" data-attr="date" class="form-control form-control-pro" name="review_date" required>
                 </div>
             </div>
         </div>
@@ -255,7 +255,7 @@
 
             <div class="col-lg-3 col-md-6 mb-3">
                 <div class="section-title">{{ translate('Completion Date') }}</div>
-                <input type="date" class="form-control form-control-pro" name="completion_date" required>
+                <input type="text" data-attr="date" class="form-control form-control-pro" name="completion_date" required>
             </div>
         </div>
     </div>

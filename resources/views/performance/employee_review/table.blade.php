@@ -23,8 +23,8 @@
                     @else
                         <td>{{ $loop->iteration }}</td>
                     @endif
-                    <td>{{ $item->employee->name }}</td>
-                    <td>{{ $item->reviewer->name }}</td>
+                    <td>{{ $item->employee?->name }}</td>
+                    <td>{{ $item->reviewer?->name }}</td>
                     <td>{{ $item->reviewCycle->name }}</td>
                     <td>{{ $item->reviewDate }}</td>
                     {{-- <td>{{ $item->completionDate }}</td> --}}

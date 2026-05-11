@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\employee\Employee;
 use App\Models\performance\Goal;
 use App\Models\performance\GoalType;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 
 class GoalController extends Controller
@@ -40,7 +41,8 @@ class GoalController extends Controller
             'progress' => 'required|integer|min:0|max:100',
             'status' => 'required|string|in:not started,inprogress,completed',
         ]);
-
+        $validated['start_date'] = Carbon::parse($request->start_date)->format('Y-m-d');
+        $validated['end_date'] = Carbon::parse($request->end_date)->format('Y-m-d');
         Goal::create($validated);
         return response()->json(['msg' => translate('Goal created successfully')]);
     }
@@ -77,7 +79,8 @@ class GoalController extends Controller
             'progress' => 'required|integer|min:0|max:100',
             'status' => 'required|string|in:not started,inprogress,completed',
         ]);
-
+        $validated['start_date'] = Carbon::parse($request->start_date)->format('Y-m-d');
+        $validated['end_date'] = Carbon::parse($request->end_date)->format('Y-m-d');
         $goal = Goal::findOrFail($id);
 
         $goal->update($validated);

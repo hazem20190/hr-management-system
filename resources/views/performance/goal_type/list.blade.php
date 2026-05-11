@@ -24,10 +24,11 @@
                         <!-- Can use database-->
                         @include('theme.other_menu', [
                             'menus' => [
-                                //     ['route' => 'performance.department.list', 'label' => 'department'],
-                                //     ['route' => 'performance.designation.list', 'label' => 'designation'],
-                                //     ['route' => 'performance.shift.list', 'label' => 'shift'],
-                                //     ['route' => 'performance.performance.list', 'label' => 'performance'],
+                                    ['route' => 'performance.employee_review.list', 'label' => 'employee_review'],
+                                    ['route' => 'performance.review_cycle.list', 'label' => 'review_cycle'],
+                                    ['route' => 'performance.goal.list', 'label' => 'goal'],
+                                    ['route' => 'performance.indicator.list', 'label' => 'indicator'],
+                                    ['route' => 'performance.indicator_category.list', 'label' => 'indicator_category'],
                             ],
                         ])
                         <div class="page-title-right">

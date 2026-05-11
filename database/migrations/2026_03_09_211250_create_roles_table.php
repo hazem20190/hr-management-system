@@ -18,7 +18,7 @@ return new class extends Migration
             $table->longText('modules')->nullable();
             $table->enum('status', ['active', 'inactive'])->default('active');
             $table->tinyInteger('is_team_leader')->nullable();
-            $table->tinyInteger('retail_pos')->nullable();
+            $table->tinyInteger('reviewer')->nullable();
             $table->tinyInteger('branch_id')->nullable();
             $table->timestamps();
         });

@@ -58,7 +58,7 @@ class RoleController extends Controller
         Role::create([
             'name'      => $request->name,
             'description'      => $request->description,
-            'retail_pos'      => $request->retail_pos,
+            'reviewer'      => $request->reviewer,
             'modules' => json_encode($request->roles)
         ]);
         return response()->json(['msg' => translate('Role created successfully')]);
@@ -87,7 +87,7 @@ class RoleController extends Controller
         $role->update([
             'name'      => $request->name,
             'description'      => $request->description,
-            'retail_pos'      => $request->retail_pos,
+            'reviewer'      => $request->reviewer,
             'modules' => json_encode($request->roles)
         ]);
         User::where('role_id', $id)->update([

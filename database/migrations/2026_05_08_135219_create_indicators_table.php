@@ -15,8 +15,8 @@ return new class () extends Migration {
             $table->unsignedBigInteger('category_id');
             $table->string('name')->unique();
             $table->text('description')->nullable();
-            $table->string('measure_unit');
-            $table->string('target_value');
+            $table->string('measure_unit')->nullable();
+            $table->string('target_value')->nullable();
             $table->enum('status', ['active','inactive'])->default('inactive');
             $table->timestamps();
         });

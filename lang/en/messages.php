@@ -692,4 +692,13 @@
   'employeeReview created successfully' => 'EmployeeReview created successfully',
   'Rating' => 'Rating',
   'sheduled' => 'Sheduled',
+  'Goal Type deleted successfully' => 'Goal Type deleted successfully',
+  'employee_review' => 'Employee review',
+  'review_cycle' => 'Review cycle',
+  'goal' => 'Goal',
+  'indicator' => 'Indicator',
+  'indicator_category' => 'Indicator category',
+  'goal_type' => 'Goal type',
+  'Role updated successfully' => 'Role updated successfully',
+  'User created successfully' => 'User created successfully',
 );

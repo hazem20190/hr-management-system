@@ -18,9 +18,9 @@
 
     <div class="col-sm-5 ">
         <div class="row formrow">
-            <div class="col-sm-5">{{ translate('Retail POS Login') }}</div>
+            <div class="col-sm-5">{{ translate('Reviewer') }}</div>
             <div class="col-sm-7">
-                <input id="retail_pos" name="retail_pos" value="1" class="form-check-input" type="checkbox">
+                <input id="reviewer" name="reviewer" value="1" class="form-check-input" type="checkbox">
             </div>
         </div>
     </div>

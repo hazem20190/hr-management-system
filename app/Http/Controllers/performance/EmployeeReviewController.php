@@ -8,6 +8,8 @@ use App\Models\performance\EmployeeReview;
 use App\Models\performance\Indicator;
 use App\Models\performance\IndicatorCategory;
 use App\Models\performance\ReviewCycle;
+use App\Models\User;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 
@@ -44,8 +46,7 @@ class EmployeeReviewController extends Controller
             'review_date' => 'required|date',
             'completion_date' => [Rule::requiredIf($request->status == 'completed'), 'nullable', 'date', 'after_or_equal:review_date'],
             'status' => 'required|string|in:scheduled,in_progress,completed',
-        ]);
-
+        ]); 
         foreach ($request->ratings as $indicatorId => $data) {
             EmployeeReview::create([
                 'employee_id' => $request->employee_id,
@@ -54,8 +55,8 @@ class EmployeeReviewController extends Controller
                 'indicator_id' => $indicatorId,
                 'indicator_rating' => $data['rating'],
                 'indicator_comments' => $data['comment'],
-                'review_date' => $request->review_date,
-                'completion_date' => $request->completion_date ?? null,
+                'review_date' => Carbon::parse($request->review_date)->format('Y-m-d'),
+                'completion_date' => Carbon::parse($request->completion_date)->format('Y-m-d') ?? null,
                 'status' => $request->status,
             ]);
         }
@@ -123,14 +124,16 @@ class EmployeeReviewController extends Controller
         $employeeReview = $id ? EmployeeReview::with(['employee', 'reviewer', 'reviewCycle', 'indicators'])->findOrFail($id) : null;
 
         $employees = Employee::select(['id', 'name'])->where('status', 'active')->orderBy('name', 'asc')->get();
-
+        $managers = User::select(['id', 'name'])->where('status', 'active')->whereHas('role', function ($q) {
+            $q->where('reviewer', true);
+        })->orderBy('name', 'asc')->get();
         $reviewCycles = ReviewCycle::select(['id', 'name'])->where('status', 'active')->orderBy('name', 'asc')->get();
 
         $indicatorCategories = IndicatorCategory::with('indicators')->where('status', 'active')->get();
 
         $indicators = Indicator::select(['id', 'name'])->where('status', 'active')->orderBy('name', 'asc')->get();
 
-        return view('performance.employee_review.form', compact(['employeeReview', 'employees', 'reviewCycles', 'indicatorCategories', 'indicators']));
+        return view('performance.employee_review.form', compact(['managers', 'employeeReview', 'employees', 'reviewCycles', 'indicatorCategories', 'indicators']));
     }
 
     public function search_form(Request $request)

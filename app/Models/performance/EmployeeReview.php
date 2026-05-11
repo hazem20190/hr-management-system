@@ -3,6 +3,7 @@
 namespace App\Models\performance;
 
 use App\Models\employee\Employee;
+use App\Models\User;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Carbon;
@@ -26,7 +27,7 @@ class EmployeeReview extends Model
 
     public function reviewer()
     {
-        return $this->belongsTo(Employee::class, 'reviewer_id', 'id');
+        return $this->belongsTo(User::class, 'reviewer_id', 'id');
     }
 
     public function reviewCycle()
