@@ -5,6 +5,8 @@ namespace App\Models\employee;
 use App\Models\attendance\Biometric;
 use App\Models\attendance\Regularization;
 use App\Models\attendance\Timesheet;
+use App\Models\EmployeeLifecycle\Award;
+use App\Models\EmployeeLifecycle\Promotion;
 use App\Models\leave\Application;
 use App\Models\leave\Balance;
 use App\Models\performance\EmployeeReview;
@@ -81,5 +83,15 @@ class Employee extends Model
     public function employeeReviewsGiven()
     {
         return $this->hasMany(EmployeeReview::class, 'reviewer_id', 'id');
+    }
+
+    public function awards()
+    {
+        return $this->hasMany(Award::class, 'employee_id', 'id');
+    }
+
+    public function promotions()
+    {
+        return $this->hasMany(Promotion::class, 'employee_id', 'id');
     }
 }

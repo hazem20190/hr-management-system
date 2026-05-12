@@ -43,6 +43,23 @@
                       </a>
                   </li>
 
+                  <li>
+                      <a href="{{ route('organization_structure.menu') }}"
+                          title="{{ translate('Organization Structure') }}">
+                          <i class="fas fa-chart-line"></i>
+                          <span>{{ translate('Organization Structure') }}</span>
+                          <span class="menu-arrow"></span>
+                      </a>
+                  </li>
+
+                  <li>
+                      <a href="{{ route('EmployeeLifecycle.menu') }}" title="{{ translate('Employee Lifecycle') }}">
+                          <i class="fas fa-chart-line"></i>
+                          <span>{{ translate('Employee Lifecycle') }}</span>
+                          <span class="menu-arrow"></span>
+                      </a>
+                  </li>
+
                   <li class="menu-title mt-2">{{ translate('Settings') }}</li>
 
                   <li>

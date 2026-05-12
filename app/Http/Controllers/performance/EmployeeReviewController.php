@@ -42,7 +42,12 @@ class EmployeeReviewController extends Controller
             'review_cycle_id' => 'required|integer|exists:review_cycles,id',
             'ratings' => 'required|array',
             'review_date' => 'required|date',
-            'completion_date' => [Rule::requiredIf($request->status == 'completed'), 'nullable', 'date', 'after_or_equal:review_date'],
+            'completion_date' => [
+                Rule::requiredIf($request->status == 'completed'),
+                'nullable',
+                'date',
+                'after_or_equal:review_date'
+            ],
             'status' => 'required|string|in:scheduled,in_progress,completed',
         ]);
 

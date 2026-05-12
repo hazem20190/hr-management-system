@@ -2,6 +2,7 @@
 
 namespace App\Models\employee;
 
+use App\Models\EmployeeLifecycle\Promotion;
 use Illuminate\Database\Eloquent\Model;
 
 class Designation extends Model
@@ -20,5 +21,15 @@ class Designation extends Model
     public function employees()
     {
         return $this->hasMany(Employee::class, 'designation_id', 'id');
+    }
+
+    public function oldPromotions()
+    {
+        return $this->belongsTo(Promotion::class, 'old_designation_id', 'id');
+    }
+
+    public function newPromotions()
+    {
+        return $this->belongsTo(Promotion::class, 'new_designation_id', 'id');
     }
 }
