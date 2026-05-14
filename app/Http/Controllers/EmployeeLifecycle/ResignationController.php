@@ -53,7 +53,7 @@ class ResignationController extends Controller
 
     public function table(Request $request)
     {
-        $query = Resignation::with(['employee', 'toBranch', 'toDepartment', 'toDesignation', 'fromBranch', 'fromDepartment', 'fromDesignation']);
+        $query = Resignation::with('employee');
 
         if ($request->show_all) {
             $resignation = $query->get();

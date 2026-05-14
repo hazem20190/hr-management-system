@@ -3,6 +3,7 @@
 use App\Http\Controllers\EmployeeLifecycle\AwardController;
 use App\Http\Controllers\EmployeeLifecycle\PromotionController;
 use App\Http\Controllers\EmployeeLifecycle\ResignationController;
+use App\Http\Controllers\EmployeeLifecycle\TerminationController;
 use App\Http\Controllers\EmployeeLifecycle\TransferController;
 use App\Http\Controllers\EmployeeLifecycle\WarningController;
 use Illuminate\Support\Facades\Route;
@@ -80,6 +81,19 @@ Route::group(
             Route::post('delete/{id}', [ResignationController::class, 'delete'])->name('delete');
             Route::get('search', [ResignationController::class, 'search_form'])->name('search_form');
             Route::get('search-results', [ResignationController::class, 'search_results'])->name('search_results');
+        });
+
+        // termination
+        Route::group(['prefix' => 'termination', 'as' => 'termination.'], function () {
+            Route::get('list', [TerminationController::class, 'list'])->name('list');
+            Route::get('table', [TerminationController::class, 'table'])->name('table');
+            Route::post('store', [TerminationController::class, 'store'])->name('store');
+            Route::get('form', [TerminationController::class, 'form'])->name('form');
+            Route::get('edit/{id}', [TerminationController::class, 'edit'])->name('edit');
+            Route::post('update/{id}', [TerminationController::class, 'update'])->name('update');
+            Route::post('delete/{id}', [TerminationController::class, 'delete'])->name('delete');
+            Route::get('search', [TerminationController::class, 'search_form'])->name('search_form');
+            Route::get('search-results', [TerminationController::class, 'search_results'])->name('search_results');
         });
     }
 );

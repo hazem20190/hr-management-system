@@ -37,6 +37,12 @@
                         </a>
                     </li>
 
+                    <li>
+                        <a href="{{ route('EmployeeLifecycle.termination.list') }}" class="nav_link">
+                            {{ translate('Termination') }}<span class="menu-arrow"></span>
+                        </a>
+                    </li>
+
                 </ul>
             </div>
         </div>

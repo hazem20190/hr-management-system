@@ -41,7 +41,7 @@
                             </span>
                         @elseif ($item->status == 'completed')
                             <span class="badge badge-info mr-1">
-                                {{ translate('Rejected') }}
+                                {{ translate('Completed') }}
                             </span>
                         @endif
                     </td>

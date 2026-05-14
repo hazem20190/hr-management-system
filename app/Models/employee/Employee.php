@@ -8,6 +8,7 @@ use App\Models\attendance\Timesheet;
 use App\Models\EmployeeLifecycle\Award;
 use App\Models\EmployeeLifecycle\Promotion;
 use App\Models\EmployeeLifecycle\Resignation;
+use App\Models\EmployeeLifecycle\Termination;
 use App\Models\EmployeeLifecycle\Transfer;
 use App\Models\EmployeeLifecycle\Warning;
 use App\Models\leave\Application;
@@ -111,5 +112,10 @@ class Employee extends Model
     public function resignations()
     {
         return $this->hasMany(Resignation::class, 'employee_id', 'id');
+    }
+
+    public function terminations()
+    {
+        return $this->hasMany(Termination::class, 'employee_id', 'id');
     }
 }
