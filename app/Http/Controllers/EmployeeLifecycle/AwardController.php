@@ -84,7 +84,9 @@ class AwardController extends Controller
         $award = Award::findOrFail($id);
 
         if ($request->hasFile('certificate_path')) {
-            Storage::disk('public')->delete($award->certificate_path);
+            if ($award->document_path) {
+                Storage::disk('public')->delete($award->certificate_path);
+            }
             $validated['certificate_path'] = $request->file('certificate_path')->store('EmployeeLifecycle/Certificates', 'public');
         }
         if ($request->hasFile('photo_path')) {
@@ -100,9 +102,10 @@ class AwardController extends Controller
     public function delete(int $id)
     {
         $award = Award::findOrFail($id);
-        Storage::disk('public')->delete([$award->certificate_path, $award->photo_path]);
+        if ($award->document_path) {
+            Storage::disk('public')->delete([$award->certificate_path, $award->photo_path]);
+        }
         $award->delete();
-
         return response()->json([
             'msg' => translate('Award deleted successfully'),
             'status' => 200,

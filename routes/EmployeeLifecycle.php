@@ -2,6 +2,9 @@
 
 use App\Http\Controllers\EmployeeLifecycle\AwardController;
 use App\Http\Controllers\EmployeeLifecycle\PromotionController;
+use App\Http\Controllers\EmployeeLifecycle\ResignationController;
+use App\Http\Controllers\EmployeeLifecycle\TransferController;
+use App\Http\Controllers\EmployeeLifecycle\WarningController;
 use Illuminate\Support\Facades\Route;
 
 Route::group(
@@ -40,30 +43,43 @@ Route::group(
             Route::get('search-results', [PromotionController::class, 'search_results'])->name('search_results');
         });
 
-        // regularization
-        // Route::group(['prefix' => 'regularization', 'as' => 'regularization.'], function () {
-        //     Route::get('list', [RegularizationController::class, 'list'])->name('list');
-        //     Route::get('table', [RegularizationController::class, 'table'])->name('table');
-        //     Route::post('store', [RegularizationController::class, 'store'])->name('store');
-        //     Route::get('form', [RegularizationController::class, 'form'])->name('form');
-        //     Route::get('edit/{id}', [RegularizationController::class, 'edit'])->name('edit');
-        //     Route::post('update/{id}', [RegularizationController::class, 'update'])->name('update');
-        //     Route::post('delete/{id}', [RegularizationController::class, 'delete'])->name('delete');
-        //     Route::get('search', [RegularizationController::class, 'search_form'])->name('search_form');
-        //     Route::get('search-results', [RegularizationController::class, 'search_results'])->name('search_results');
-        // });
+        // transfer
+        Route::group(['prefix' => 'transfer', 'as' => 'transfer.'], function () {
+            Route::get('list', [TransferController::class, 'list'])->name('list');
+            Route::get('table', [TransferController::class, 'table'])->name('table');
+            Route::post('store', [TransferController::class, 'store'])->name('store');
+            Route::get('form', [TransferController::class, 'form'])->name('form');
+            Route::get('edit/{id}', [TransferController::class, 'edit'])->name('edit');
+            Route::post('update/{id}', [TransferController::class, 'update'])->name('update');
+            Route::post('delete/{id}', [TransferController::class, 'delete'])->name('delete');
+            Route::get('search', [TransferController::class, 'search_form'])->name('search_form');
+            Route::get('search-results', [TransferController::class, 'search_results'])->name('search_results');
+        });
 
-        // policy
-        // Route::group(['prefix' => 'policy', 'as' => 'policy.'], function () {
-        //     Route::get('list', [PolicyController::class, 'list'])->name('list');
-        //     Route::get('table', [PolicyController::class, 'table'])->name('table');
-        //     Route::post('store', [PolicyController::class, 'store'])->name('store');
-        //     Route::get('form', [PolicyController::class, 'form'])->name('form');
-        //     Route::get('edit/{id}', [PolicyController::class, 'edit'])->name('edit');
-        //     Route::post('update/{id}', [PolicyController::class, 'update'])->name('update');
-        //     Route::post('delete/{id}', [PolicyController::class, 'delete'])->name('delete');
-        //     Route::get('search', [PolicyController::class, 'search_form'])->name('search_form');
-        //     Route::get('search-results', [PolicyController::class, 'search_results'])->name('search_results');
-        // });
+        // warning
+        Route::group(['prefix' => 'warning', 'as' => 'warning.'], function () {
+            Route::get('list', [WarningController::class, 'list'])->name('list');
+            Route::get('table', [WarningController::class, 'table'])->name('table');
+            Route::post('store', [WarningController::class, 'store'])->name('store');
+            Route::get('form', [WarningController::class, 'form'])->name('form');
+            Route::get('edit/{id}', [WarningController::class, 'edit'])->name('edit');
+            Route::post('update/{id}', [WarningController::class, 'update'])->name('update');
+            Route::post('delete/{id}', [WarningController::class, 'delete'])->name('delete');
+            Route::get('search', [WarningController::class, 'search_form'])->name('search_form');
+            Route::get('search-results', [WarningController::class, 'search_results'])->name('search_results');
+        });
+
+        // resignation
+        Route::group(['prefix' => 'resignation', 'as' => 'resignation.'], function () {
+            Route::get('list', [ResignationController::class, 'list'])->name('list');
+            Route::get('table', [ResignationController::class, 'table'])->name('table');
+            Route::post('store', [ResignationController::class, 'store'])->name('store');
+            Route::get('form', [ResignationController::class, 'form'])->name('form');
+            Route::get('edit/{id}', [ResignationController::class, 'edit'])->name('edit');
+            Route::post('update/{id}', [ResignationController::class, 'update'])->name('update');
+            Route::post('delete/{id}', [ResignationController::class, 'delete'])->name('delete');
+            Route::get('search', [ResignationController::class, 'search_form'])->name('search_form');
+            Route::get('search-results', [ResignationController::class, 'search_results'])->name('search_results');
+        });
     }
 );

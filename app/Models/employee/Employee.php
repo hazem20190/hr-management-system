@@ -7,6 +7,9 @@ use App\Models\attendance\Regularization;
 use App\Models\attendance\Timesheet;
 use App\Models\EmployeeLifecycle\Award;
 use App\Models\EmployeeLifecycle\Promotion;
+use App\Models\EmployeeLifecycle\Resignation;
+use App\Models\EmployeeLifecycle\Transfer;
+use App\Models\EmployeeLifecycle\Warning;
 use App\Models\leave\Application;
 use App\Models\leave\Balance;
 use App\Models\performance\EmployeeReview;
@@ -93,5 +96,20 @@ class Employee extends Model
     public function promotions()
     {
         return $this->hasMany(Promotion::class, 'employee_id', 'id');
+    }
+
+    public function transfers()
+    {
+        return $this->hasMany(Transfer::class, 'employee_id', 'id');
+    }
+
+    public function warnings()
+    {
+        return $this->hasMany(Warning::class, 'employee_id', 'id');
+    }
+
+    public function resignations()
+    {
+        return $this->hasMany(Resignation::class, 'employee_id', 'id');
     }
 }

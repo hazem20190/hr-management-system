@@ -3,6 +3,7 @@
 namespace App\Models\employee;
 
 use App\Models\EmployeeLifecycle\Promotion;
+use App\Models\EmployeeLifecycle\Transfer;
 use Illuminate\Database\Eloquent\Model;
 
 class Designation extends Model
@@ -31,5 +32,16 @@ class Designation extends Model
     public function newPromotions()
     {
         return $this->belongsTo(Promotion::class, 'new_designation_id', 'id');
+    }
+
+
+    public function toTransfers()
+    {
+        return $this->hasMany(Transfer::class, 'to_designation_id', 'id');
+    }
+
+    public function fromTransfers()
+    {
+        return $this->hasMany(Transfer::class, 'from_designation_id', 'id');
     }
 }

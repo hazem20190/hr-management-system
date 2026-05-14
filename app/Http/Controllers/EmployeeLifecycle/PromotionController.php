@@ -84,7 +84,9 @@ class PromotionController extends Controller
         $promotion = Promotion::findOrFail($id);
 
         if ($request->hasFile('document_path')) {
-            Storage::disk('public')->delete($promotion->document_path);
+            if ($promotion->document_path) {
+                Storage::disk('public')->delete($promotion->document_path);
+            }
             $validated['document_path'] = $request->file('document_path')->store('EmployeeLifecycle/Documents', 'public');
         }
 
@@ -96,7 +98,10 @@ class PromotionController extends Controller
     public function delete(int $id)
     {
         $promotion = Promotion::findOrFail($id);
-        Storage::disk('public')->delete($promotion->document_path);
+        if ($promotion->document_path) {
+            Storage::disk('public')->delete($promotion->document_path);
+        }
+
         $promotion->delete();
 
         return response()->json([

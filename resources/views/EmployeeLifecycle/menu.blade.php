@@ -19,6 +19,24 @@
                         </a>
                     </li>
 
+                    <li>
+                        <a href="{{ route('EmployeeLifecycle.transfer.list') }}" class="nav_link">
+                            {{ translate('Transfer') }}<span class="menu-arrow"></span>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{{ route('EmployeeLifecycle.warning.list') }}" class="nav_link">
+                            {{ translate('Warning') }}<span class="menu-arrow"></span>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{{ route('EmployeeLifecycle.resignation.list') }}" class="nav_link">
+                            {{ translate('Resignation') }}<span class="menu-arrow"></span>
+                        </a>
+                    </li>
+
                 </ul>
             </div>
         </div>
