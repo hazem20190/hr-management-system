@@ -10,6 +10,7 @@ use App\Models\EmployeeLifecycle\Promotion;
 use App\Models\EmployeeLifecycle\Resignation;
 use App\Models\EmployeeLifecycle\Termination;
 use App\Models\EmployeeLifecycle\Transfer;
+use App\Models\EmployeeLifecycle\Trip;
 use App\Models\EmployeeLifecycle\Warning;
 use App\Models\leave\Application;
 use App\Models\leave\Balance;
@@ -117,5 +118,15 @@ class Employee extends Model
     public function terminations()
     {
         return $this->hasMany(Termination::class, 'employee_id', 'id');
+    }
+
+    public function trips()
+    {
+        return $this->hasMany(Trip::class, 'employee_id', 'id');
+    }
+
+    public function expenses()
+    {
+        return $this->hasMany(Trip::class, 'employee_id', 'id');
     }
 }

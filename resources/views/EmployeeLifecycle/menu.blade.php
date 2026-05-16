@@ -43,6 +43,12 @@
                         </a>
                     </li>
 
+                    <li>
+                        <a href="{{ route('EmployeeLifecycle.trip.list') }}" class="nav_link">
+                            {{ translate('Trip') }}<span class="menu-arrow"></span>
+                        </a>
+                    </li>
+
                 </ul>
             </div>
         </div>

@@ -1,10 +1,12 @@
 <?php
 
 use App\Http\Controllers\EmployeeLifecycle\AwardController;
+use App\Http\Controllers\EmployeeLifecycle\ExpenseController;
 use App\Http\Controllers\EmployeeLifecycle\PromotionController;
 use App\Http\Controllers\EmployeeLifecycle\ResignationController;
 use App\Http\Controllers\EmployeeLifecycle\TerminationController;
 use App\Http\Controllers\EmployeeLifecycle\TransferController;
+use App\Http\Controllers\EmployeeLifecycle\TripController;
 use App\Http\Controllers\EmployeeLifecycle\WarningController;
 use Illuminate\Support\Facades\Route;
 
@@ -94,6 +96,34 @@ Route::group(
             Route::post('delete/{id}', [TerminationController::class, 'delete'])->name('delete');
             Route::get('search', [TerminationController::class, 'search_form'])->name('search_form');
             Route::get('search-results', [TerminationController::class, 'search_results'])->name('search_results');
+        });
+
+        // trip
+        Route::group(['prefix' => 'trip', 'as' => 'trip.'], function () {
+            Route::get('list', [TripController::class, 'list'])->name('list');
+            Route::get('table', [TripController::class, 'table'])->name('table');
+            Route::post('store', [TripController::class, 'store'])->name('store');
+            Route::get('form', [TripController::class, 'form'])->name('form');
+            Route::get('edit/{id}', [TripController::class, 'edit'])->name('edit');
+            Route::post('change_status/{id}', [TripController::class, 'change_status'])->name('change_status');
+            Route::post('change_advance_status/{id}', [TripController::class, 'change_advance_status'])->name('change_advance_status');
+            Route::post('update/{id}', [TripController::class, 'update'])->name('update');
+            Route::post('delete/{id}', [TripController::class, 'delete'])->name('delete');
+            Route::get('search', [TripController::class, 'search_form'])->name('search_form');
+            Route::get('search-results', [TripController::class, 'search_results'])->name('search_results');
+        });
+
+        // expense
+        Route::group(['prefix' => 'expense', 'as' => 'expense.'], function () {
+            Route::get('list/{trip_id}', [ExpenseController::class, 'list'])->name('list');
+            Route::get('table', [ExpenseController::class, 'table'])->name('table');
+            Route::post('store', [ExpenseController::class, 'store'])->name('store');
+            Route::get('form', [ExpenseController::class, 'form'])->name('form');
+            Route::get('edit/{id}', [ExpenseController::class, 'edit'])->name('edit');
+            Route::post('update/{id}', [ExpenseController::class, 'update'])->name('update');
+            Route::post('delete/{id}', [ExpenseController::class, 'delete'])->name('delete');
+            Route::get('search', [ExpenseController::class, 'search_form'])->name('search_form');
+            Route::get('search-results', [ExpenseController::class, 'search_results'])->name('search_results');
         });
     }
 );
