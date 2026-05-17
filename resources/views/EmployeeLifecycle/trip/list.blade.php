@@ -24,10 +24,14 @@
                         <!-- Can use database-->
                         @include('theme.other_menu', [
                             'menus' => [
-                                // ['route' => 'performance.department.list', 'label' => 'department'],
-                                // ['route' => 'performance.designation.list', 'label' => 'designation'],
-                                // ['route' => 'performance.shift.list', 'label' => 'shift'],
-                                // ['route' => 'performance.employee.list', 'label' => 'employee'],
+                                ['route' => 'EmployeeLifecycle.award.list', 'label' => 'Award'],
+                                ['route' => 'EmployeeLifecycle.promotion.list', 'label' => 'Promotion'],
+                                ['route' => 'EmployeeLifecycle.transfer.list', 'label' => 'Transfer'],
+                                ['route' => 'EmployeeLifecycle.warning.list', 'label' => 'Warning'],
+                                ['route' => 'EmployeeLifecycle.resignation.list', 'label' => 'Resignation'],
+                                ['route' => 'EmployeeLifecycle.termination.list', 'label' => 'Termination'],
+                                // ['route' => 'EmployeeLifecycle.trip.list', 'label' => 'Trip'],
+                                ['route' => 'EmployeeLifecycle.complaint.list', 'label' => 'Complaint'],
                             ],
                         ])
 

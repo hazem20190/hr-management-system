@@ -8,8 +8,6 @@
           <div id="sidebar-menu">
               <ul class="metismenu" id="side-menu">
 
-
-
                   <li class="menu-title">{{ translate('MASTER') }}</li>
                   <li>
                       <a href="{{ route('employee_master.menu') }}" title="{{ translate('employee_master') }}">
@@ -46,7 +44,7 @@
                   <li>
                       <a href="{{ route('organization_structure.menu') }}"
                           title="{{ translate('Organization Structure') }}">
-                          <i class="fas fa-chart-line"></i>
+                          <i class="fas fa-sitemap"></i>
                           <span>{{ translate('Organization Structure') }}</span>
                           <span class="menu-arrow"></span>
                       </a>
@@ -54,12 +52,11 @@
 
                   <li>
                       <a href="{{ route('EmployeeLifecycle.menu') }}" title="{{ translate('Employee Lifecycle') }}">
-                          <i class="fas fa-chart-line"></i>
+                          <i class="fas fa-users-cog"></i>
                           <span>{{ translate('Employee Lifecycle') }}</span>
                           <span class="menu-arrow"></span>
                       </a>
                   </li>
-
                   <li class="menu-title mt-2">{{ translate('Settings') }}</li>
 
                   <li>

@@ -4,9 +4,11 @@ namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 
+use App\Models\EmployeeLifecycle\Complaint;
 use App\Models\EmployeeLifecycle\Warning;
 use App\Models\User_Roles\Role;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
@@ -53,5 +55,16 @@ class User extends Authenticatable
     public function warnings()
     {
         return $this->hasMany(Warning::class, 'manager_id', 'id');
+    }
+
+
+    public function againsts(): MorphMany
+    {
+        return $this->morphMany(Complaint::class, 'againstable');
+    }
+
+    public function complaints()
+    {
+        return $this->hasMany(Complaint::class, 'assigned_to_id', 'id');
     }
 }

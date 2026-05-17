@@ -6,6 +6,7 @@ use App\Models\attendance\Biometric;
 use App\Models\attendance\Regularization;
 use App\Models\attendance\Timesheet;
 use App\Models\EmployeeLifecycle\Award;
+use App\Models\EmployeeLifecycle\Complaint;
 use App\Models\EmployeeLifecycle\Promotion;
 use App\Models\EmployeeLifecycle\Resignation;
 use App\Models\EmployeeLifecycle\Termination;
@@ -18,6 +19,7 @@ use App\Models\performance\EmployeeReview;
 use App\Models\performance\Goal;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
 
 class Employee extends Model
 {
@@ -128,5 +130,15 @@ class Employee extends Model
     public function expenses()
     {
         return $this->hasMany(Trip::class, 'employee_id', 'id');
+    }
+
+    public function complaints()
+    {
+        return $this->hasMany(Complaint::class, 'complainant_id', 'id');
+    }
+
+    public function againsts(): MorphMany
+    {
+        return $this->morphMany(Complaint::class, 'againstable');
     }
 }

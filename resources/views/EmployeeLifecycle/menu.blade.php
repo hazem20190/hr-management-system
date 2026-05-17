@@ -49,6 +49,12 @@
                         </a>
                     </li>
 
+                    <li>
+                        <a href="{{ route('EmployeeLifecycle.complaint.list') }}" class="nav_link">
+                            {{ translate('Complaint') }}<span class="menu-arrow"></span>
+                        </a>
+                    </li>
+
                 </ul>
             </div>
         </div>

@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\EmployeeLifecycle\AwardController;
+use App\Http\Controllers\EmployeeLifecycle\ComplaintController;
 use App\Http\Controllers\EmployeeLifecycle\ExpenseController;
 use App\Http\Controllers\EmployeeLifecycle\PromotionController;
 use App\Http\Controllers\EmployeeLifecycle\ResignationController;
@@ -124,6 +125,25 @@ Route::group(
             Route::post('delete/{id}', [ExpenseController::class, 'delete'])->name('delete');
             Route::get('search', [ExpenseController::class, 'search_form'])->name('search_form');
             Route::get('search-results', [ExpenseController::class, 'search_results'])->name('search_results');
+        });
+
+        // complaint
+        Route::group(['prefix' => 'complaint', 'as' => 'complaint.'], function () {
+            Route::get('list', [ComplaintController::class, 'list'])->name('list');
+            Route::get('table', [ComplaintController::class, 'table'])->name('table');
+            Route::post('store', [ComplaintController::class, 'store'])->name('store');
+            Route::get('form', [ComplaintController::class, 'form'])->name('form');
+            Route::get('edit/{id}', [ComplaintController::class, 'edit'])->name('edit');
+            Route::post('update/{id}', [ComplaintController::class, 'update'])->name('update');
+            Route::post('update_status/{id}', [ComplaintController::class, 'update_status'])->name('update_status');
+            Route::post('assign/{id}', [ComplaintController::class, 'assign'])->name('assign');
+            Route::post('resolve/{id}', [ComplaintController::class, 'resolve'])->name('resolve');
+            Route::get('resolve_data/{id}', [ComplaintController::class, 'resolve_data'])->name('resolve_data');
+            Route::post('follow_up/{id}', [ComplaintController::class, 'follow_up'])->name('follow_up');
+            Route::get('follow_up_data/{id}', [ComplaintController::class, 'follow_up_data'])->name('follow_up_data');
+            Route::post('delete/{id}', [ComplaintController::class, 'delete'])->name('delete');
+            Route::get('search', [ComplaintController::class, 'search_form'])->name('search_form');
+            Route::get('search-results', [ComplaintController::class, 'search_results'])->name('search_results');
         });
     }
 );
