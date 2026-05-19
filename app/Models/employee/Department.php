@@ -3,6 +3,7 @@
 namespace App\Models\employee;
 
 use App\Models\EmployeeLifecycle\Transfer;
+use App\Models\organization_structure\Announcement;
 use Illuminate\Database\Eloquent\Model;
 
 class Department extends Model
@@ -33,5 +34,10 @@ class Department extends Model
     public function fromTransfers()
     {
         return $this->hasMany(Transfer::class, 'from_department_id', 'id');
+    }
+
+    public function announcements()
+    {
+        return $this->hasMany(Announcement::class, 'department_id', 'id');
     }
 }

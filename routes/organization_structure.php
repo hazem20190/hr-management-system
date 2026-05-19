@@ -1,6 +1,9 @@
 <?php
 
+use App\Http\Controllers\organization_structure\AnnouncementController;
 use App\Http\Controllers\organization_structure\AwardTypeController;
+use App\Http\Controllers\organization_structure\DocumentTypeController;
+use App\Http\Controllers\organization_structure\HolidayController;
 use Illuminate\Support\Facades\Route;
 
 Route::group(
@@ -26,43 +29,43 @@ Route::group(
             Route::get('search-results', [AwardTypeController::class, 'search_results'])->name('search_results');
         });
 
-        // biometric
-        // Route::group(['prefix' => 'biometric', 'as' => 'biometric.'], function () {
-        //     Route::get('list', [BiometricController::class, 'list'])->name('list');
-        //     Route::get('table', [BiometricController::class, 'table'])->name('table');
-        //     Route::post('store', [BiometricController::class, 'store'])->name('store');
-        //     Route::get('form', [BiometricController::class, 'form'])->name('form');
-        //     Route::get('edit/{id}', [BiometricController::class, 'edit'])->name('edit');
-        //     Route::post('update/{id}', [BiometricController::class, 'update'])->name('update');
-        //     Route::post('delete/{id}', [BiometricController::class, 'delete'])->name('delete');
-        //     Route::get('search', [BiometricController::class, 'search_form'])->name('search_form');
-        //     Route::get('search-results', [BiometricController::class, 'search_results'])->name('search_results');
-        // });
+        // document_type
+        Route::group(['prefix' => 'document_type', 'as' => 'document_type.'], function () {
+            Route::get('list', [DocumentTypeController::class, 'list'])->name('list');
+            Route::get('table', [DocumentTypeController::class, 'table'])->name('table');
+            Route::post('store', [DocumentTypeController::class, 'store'])->name('store');
+            Route::get('form', [DocumentTypeController::class, 'form'])->name('form');
+            Route::get('edit/{id}', [DocumentTypeController::class, 'edit'])->name('edit');
+            Route::post('update/{id}', [DocumentTypeController::class, 'update'])->name('update');
+            Route::post('delete/{id}', [DocumentTypeController::class, 'delete'])->name('delete');
+            Route::get('search', [DocumentTypeController::class, 'search_form'])->name('search_form');
+            Route::get('search-results', [DocumentTypeController::class, 'search_results'])->name('search_results');
+        });
 
-        // regularization
-        // Route::group(['prefix' => 'regularization', 'as' => 'regularization.'], function () {
-        //     Route::get('list', [RegularizationController::class, 'list'])->name('list');
-        //     Route::get('table', [RegularizationController::class, 'table'])->name('table');
-        //     Route::post('store', [RegularizationController::class, 'store'])->name('store');
-        //     Route::get('form', [RegularizationController::class, 'form'])->name('form');
-        //     Route::get('edit/{id}', [RegularizationController::class, 'edit'])->name('edit');
-        //     Route::post('update/{id}', [RegularizationController::class, 'update'])->name('update');
-        //     Route::post('delete/{id}', [RegularizationController::class, 'delete'])->name('delete');
-        //     Route::get('search', [RegularizationController::class, 'search_form'])->name('search_form');
-        //     Route::get('search-results', [RegularizationController::class, 'search_results'])->name('search_results');
-        // });
+        // holiday
+        Route::group(['prefix' => 'holiday', 'as' => 'holiday.'], function () {
+            Route::get('list', [HolidayController::class, 'list'])->name('list');
+            Route::get('table', [HolidayController::class, 'table'])->name('table');
+            Route::post('store', [HolidayController::class, 'store'])->name('store');
+            Route::get('form', [HolidayController::class, 'form'])->name('form');
+            Route::get('edit/{id}', [HolidayController::class, 'edit'])->name('edit');
+            Route::post('update/{id}', [HolidayController::class, 'update'])->name('update');
+            Route::post('delete/{id}', [HolidayController::class, 'delete'])->name('delete');
+            Route::get('search', [HolidayController::class, 'search_form'])->name('search_form');
+            Route::get('search-results', [HolidayController::class, 'search_results'])->name('search_results');
+        });
 
-        // policy
-        // Route::group(['prefix' => 'policy', 'as' => 'policy.'], function () {
-        //     Route::get('list', [PolicyController::class, 'list'])->name('list');
-        //     Route::get('table', [PolicyController::class, 'table'])->name('table');
-        //     Route::post('store', [PolicyController::class, 'store'])->name('store');
-        //     Route::get('form', [PolicyController::class, 'form'])->name('form');
-        //     Route::get('edit/{id}', [PolicyController::class, 'edit'])->name('edit');
-        //     Route::post('update/{id}', [PolicyController::class, 'update'])->name('update');
-        //     Route::post('delete/{id}', [PolicyController::class, 'delete'])->name('delete');
-        //     Route::get('search', [PolicyController::class, 'search_form'])->name('search_form');
-        //     Route::get('search-results', [PolicyController::class, 'search_results'])->name('search_results');
-        // });
+        // announcement
+        Route::group(['prefix' => 'announcement', 'as' => 'announcement.'], function () {
+            Route::get('list', [AnnouncementController::class, 'list'])->name('list');
+            Route::get('table', [AnnouncementController::class, 'table'])->name('table');
+            Route::post('store', [AnnouncementController::class, 'store'])->name('store');
+            Route::get('form', [AnnouncementController::class, 'form'])->name('form');
+            Route::get('edit/{id}', [AnnouncementController::class, 'edit'])->name('edit');
+            Route::post('update/{id}', [AnnouncementController::class, 'update'])->name('update');
+            Route::post('delete/{id}', [AnnouncementController::class, 'delete'])->name('delete');
+            Route::get('search', [AnnouncementController::class, 'search_form'])->name('search_form');
+            Route::get('search-results', [AnnouncementController::class, 'search_results'])->name('search_results');
+        });
     }
 );

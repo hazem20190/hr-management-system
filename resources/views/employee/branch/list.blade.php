@@ -24,14 +24,18 @@
                         <!-- Can use database-->
                         @include('theme.other_menu', [
                             'menus' => [
-                                // ['route' => 'employee_master.branch.list', 'label' => 'branch'],
-                                ['route' => 'employee_master.department.list', 'label' => 'department'],
-                                ['route' => 'employee_master.designation.list', 'label' => 'designation'],
-                                ['route' => 'employee_master.shift.list', 'label' => 'shift'],
-                                ['route' => 'employee_master.employee.list', 'label' => 'employee'],
+                                // ['route' => 'employee_master.branch.list', 'label' => 'Branch'],
+                                ['route' => 'employee_master.department.list', 'label' => 'Department'],
+                                ['route' => 'employee_master.designation.list', 'label' => 'Designation'],
+                                ['route' => 'organization_structure.award_type.list', 'label' => 'Award Type'],
+                                [
+                                    'route' => 'organization_structure.document_type.list',
+                                    'label' => 'Document Type',
+                                ],
+                                ['route' => 'organization_structure.holiday.list', 'label' => 'Holiday'],
+                                ['route' => 'organization_structure.announcement.list', 'label' => 'Announcement'],
                             ],
-                        ])
-                        <div class="page-title-right">
+                        ]) <div class="page-title-right">
                             <div class="titlemenu" style="padding-right:0px">
                                 <a class="btn btn-primary" data-module="branch" data-table="#branch_table"
                                     onclick="form_modal(this)" data-fields='["code","title"]'

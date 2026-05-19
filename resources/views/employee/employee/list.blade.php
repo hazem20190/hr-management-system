@@ -22,9 +22,9 @@
                         <!-- Can use database-->
                         @include('theme.other_menu', [
                             'menus' => [
-                                ['route' => 'employee_master.branch.list', 'label' => 'branch'],
-                                ['route' => 'employee_master.department.list', 'label' => 'department'],
-                                ['route' => 'employee_master.designation.list', 'label' => 'designation'],
+                                // ['route' => 'employee_master.branch.list', 'label' => 'branch'],
+                                // ['route' => 'employee_master.department.list', 'label' => 'department'],
+                                // ['route' => 'employee_master.designation.list', 'label' => 'designation'],
                                 ['route' => 'employee_master.shift.list', 'label' => 'shift'],
                                 // ['route' => 'employee_master.employee.list', 'label' => 'employee'],
                             ],
