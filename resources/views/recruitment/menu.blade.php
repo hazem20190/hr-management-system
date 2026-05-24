@@ -1,0 +1,63 @@
+@extends('theme.main')
+@section('css')
+@endsection
+@section('content')
+    <div class="card-box pt-0" id="filter_div">
+        <div class="card-body row menu-list" id="sidebar-menu" style="min-height:75vh">
+            <div class="col-sm-3 ">
+                <ul class="metismenu report_menu" id="side-menu">
+
+                    <li>
+                        <a href="{{ route('recruitment.job_category.list') }}" class="nav_link">
+                            {{ translate('Job Category') }}<span class="menu-arrow"></span>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{{ route('recruitment.job_type.list') }}" class="nav_link">
+                            {{ translate('Job Type') }}<span class="menu-arrow"></span>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{{ route('recruitment.job_location.list') }}" class="nav_link">
+                            {{ translate('Job Location') }}<span class="menu-arrow"></span>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{{ route('recruitment.question.list') }}" class="nav_link">
+                            {{ translate('Question') }}<span class="menu-arrow"></span>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{{ route('recruitment.job_posting.list') }}" class="nav_link">
+                            {{ translate('Job Posting') }}<span class="menu-arrow"></span>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{{ route('recruitment.candidate_source.list') }}" class="nav_link">
+                            {{ translate('Candidate Source') }}<span class="menu-arrow"></span>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{{ route('recruitment.interview_type.list') }}" class="nav_link">
+                            {{ translate('Interview Type') }}<span class="menu-arrow"></span>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{{ route('recruitment.interview_round.list') }}" class="nav_link">
+                            {{ translate('Interview Round') }}<span class="menu-arrow"></span>
+                        </a>
+                    </li>
+
+                </ul>
+            </div>
+        </div>
+
+    </div>
+@endsection

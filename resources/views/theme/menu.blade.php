@@ -57,6 +57,16 @@
                           <span class="menu-arrow"></span>
                       </a>
                   </li>
+
+
+                  <li>
+                      <a href="{{ route('recruitment.menu') }}" title="{{ translate('Recruitment') }}">
+                          <i class="fas fa-users-cog"></i>
+                          <span>{{ translate('Recruitment') }}</span>
+                          <span class="menu-arrow"></span>
+                      </a>
+                  </li>
+
                   <li class="menu-title mt-2">{{ translate('Settings') }}</li>
 
                   <li>

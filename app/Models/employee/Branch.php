@@ -5,6 +5,7 @@ namespace App\Models\employee;
 use App\Models\EmployeeLifecycle\Transfer;
 use App\Models\organization_structure\Announcement;
 use App\Models\organization_structure\Holiday;
+use App\Models\recruitment\JobPosting;
 use Illuminate\Database\Eloquent\Model;
 
 class Branch extends Model
@@ -46,5 +47,10 @@ class Branch extends Model
     public function announcements()
     {
         return $this->hasMany(Announcement::class, 'branch_id', 'id');
+    }
+
+    public function jobPostings()
+    {
+        return $this->hasMany(JobPosting::class, 'branch_id', 'id');
     }
 }
