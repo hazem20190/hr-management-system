@@ -12,6 +12,7 @@
 
     @include('recruitment.job_posting.modal')
     @include('recruitment.job_posting.statuse_modal')
+    @include('recruitment.candidate.modal')
     <div class="content">
         <div class="container-fluid">
 

@@ -12,6 +12,7 @@
                 <th>{{ translate('Applications') }}</th>
                 <th>{{ translate('Status') }}</th>
                 <th>{{ translate('Deadline') }}</th>
+                <th>{{ translate('Apply Job') }}</th>
                 <th class="text-right action-col">{{ translate('Action') }}</th>
             </tr>
         </thead>
@@ -40,6 +41,23 @@
                         @endif
                     </td>
                     <td>{{ $item->end_date }}</td>
+
+                    <td>
+                        @if ($item->status == 'closed')
+                            <span class="badge badge-danger mr-1">{{ translate('Closed') }}</span>
+                        @elseif ($item->status == 'draft')
+                            <span class="badge badge-info mr-1">{{ translate('Soon') }}</span>
+                        @else
+                            <a class="badge badge-light-success mr-1" data-module="candidate"
+                                data-table="#candidate_table"
+                                data-route-store="{{ route('recruitment.candidate.store') }}"
+                                data-route-form="{{ route('recruitment.candidate.form', ['jobId' => $item->id]) }}"
+                                onclick="form_modal(this)" href="#">
+                                {{ translate('Apply Job') }}
+                            </a>
+                        @endif
+                    </td>
+
                     <td class="right">
                         <div class="dropdown notification-list dropdown">
                             <a class="btaction" data-toggle="dropdown" href="#" role="button"

@@ -21,4 +21,9 @@ class Question extends Model
     {
         return $this->belongsToMany(JobPosting::class, 'job_posting_question')->withTimestamps();
     }
+
+    public function candidates()
+    {
+        return $this->belongsToMany(Candidate::class, 'candidate_question')->withPivot('answer')->withTimestamps();
+    }
 }

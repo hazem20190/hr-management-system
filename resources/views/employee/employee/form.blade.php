@@ -1,14 +1,3 @@
- {{-- <div class=" mb-3">
-     <label for="name">{{ translate('name') }}</label>
-     <input type="text" name="name" id="name" class="form-control" required>
- </div>
-
- <div class="form-check form-switch">
-     <input class="form-check-input" type="checkbox" name="status" id="is_active"
-         @if (!isset($Employee) || (isset($Employee->status) && $Employee->status == 'active')) checked @endif>
-     <label class="form-check-label" for="is_active">{{ translate('Is Active') }}</label>
- </div> --}}
-
  {{-- ===== PERSONAL INFO ===== --}}
  <div class="box">
      <div class="box-header">

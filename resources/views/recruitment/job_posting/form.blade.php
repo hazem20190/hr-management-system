@@ -148,22 +148,6 @@
                 </div>
             </div>
 
-            {{-- <div class="col-md-4 mb-3">
-                <label>{{ translate('Job Application') }} <span class="text-danger">*</span></label>
-                <select name="job_application" class="form-control" required>
-                    <option value="existing_link" @selected(optional($jobPosting)->job_application == 'existing_link')>{{ translate('Existing Link') }}
-                    </option>
-                    <option value="custom_link" @selected(optional($jobPosting)->job_application == 'custom_link')>{{ translate('Custom Link') }}</option>
-                </select>
-            </div>
-
-            <div class="col-md-4 mb-3">
-                <label for="application_url">{{ translate('Application Url') }} <span class="text-danger">*</span>
-                </label>
-                <input type="text" id="application_url" name="application_url" class="form-control" required
-                    placeholder="Enter Application Url">
-            </div> --}}
-
             <div class="col-md-4 mb-3">
                 <label>{{ translate('Job Application') }} <span class="text-danger">*</span></label>
                 <select name="job_application" id="job_application" class="form-control" required>

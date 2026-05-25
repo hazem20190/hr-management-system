@@ -51,6 +51,11 @@ class JobPosting extends Model
         return $this->belongsToMany(Question::class, 'job_posting_question')->withTimestamps();
     }
 
+    public function candidates()
+    {
+        return $this->hasMany(Candidate::class, 'job_posting_id', 'id');
+    }
+
 
     #[Override]
     protected static function booted()

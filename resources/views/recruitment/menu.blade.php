@@ -44,6 +44,12 @@
                     </li>
 
                     <li>
+                        <a href="{{ route('recruitment.candidate.list') }}" class="nav_link">
+                            {{ translate('Candidate') }}<span class="menu-arrow"></span>
+                        </a>
+                    </li>
+
+                    <li>
                         <a href="{{ route('recruitment.interview_type.list') }}" class="nav_link">
                             {{ translate('Interview Type') }}<span class="menu-arrow"></span>
                         </a>

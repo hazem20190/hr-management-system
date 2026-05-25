@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\recruitment\CandidateController;
 use App\Http\Controllers\recruitment\CandidateSourceController;
 use App\Http\Controllers\recruitment\InterviewRoundController;
 use App\Http\Controllers\recruitment\InterviewTypesController;
@@ -85,6 +86,22 @@ Route::group(
             Route::get('search', [JobPostingController::class, 'search_form'])->name('search_form');
             Route::get('search-results', [JobPostingController::class, 'search_results'])->name('search_results');
         });
+
+        // candidate
+        Route::group(['prefix' => 'candidate', 'as' => 'candidate.'], function () {
+            Route::get('list', [CandidateController::class, 'list'])->name('list');
+            Route::get('table', [CandidateController::class, 'table'])->name('table');
+            Route::post('store', [CandidateController::class, 'store'])->name('store');
+            Route::get('form/{jobId?}', [CandidateController::class, 'form'])->name('form');
+            Route::get('edit/{id}', [CandidateController::class, 'edit'])->name('edit');
+            Route::post('update/{id}', [CandidateController::class, 'update'])->name('update');
+            Route::post('update_status/{id}', [CandidateController::class, 'update_status'])->name('update_status');
+            Route::post('employee_converted/{id}', [CandidateController::class, 'employee_converted'])->name('employee_converted');
+            Route::post('delete/{id}', [CandidateController::class, 'delete'])->name('delete');
+            Route::get('search', [CandidateController::class, 'search_form'])->name('search_form');
+            Route::get('search-results', [CandidateController::class, 'search_results'])->name('search_results');
+        });
+
 
         // candidate_source
         Route::group(['prefix' => 'candidate_source', 'as' => 'candidate_source.'], function () {
