@@ -6,8 +6,11 @@ namespace App\Models;
 
 use App\Models\EmployeeLifecycle\Complaint;
 use App\Models\EmployeeLifecycle\Warning;
+use App\Models\recruitment\CandidateAssessment;
+use App\Models\recruitment\Interview;
 use App\Models\User_Roles\Role;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
@@ -66,5 +69,15 @@ class User extends Authenticatable
     public function complaints()
     {
         return $this->hasMany(Complaint::class, 'assigned_to_id', 'id');
+    }
+
+    public function candidateAssessments()
+    {
+        return $this->hasMany(CandidateAssessment::class, 'user_id', 'id');
+    }
+
+    public function interviews(): HasMany
+    {
+        return $this->hasMany(Interview::class, 'user_id', 'id');
     }
 }

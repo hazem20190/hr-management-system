@@ -4,6 +4,7 @@ namespace App\Models\recruitment;
 
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Carbon;
 
 class Candidate extends Model
@@ -31,5 +32,15 @@ class Candidate extends Model
     public function questions()
     {
         return $this->belongsToMany(Question::class, 'candidate_question')->withPivot('answer')->withTimestamps();
+    }
+
+    public function candidateAssessment()
+    {
+        return $this->hasMany(CandidateAssessment::class, 'candidate_id', 'id');
+    }
+
+    public function interviews(): HasMany
+    {
+        return $this->hasMany(Interview::class, 'candidate_id', 'id');
     }
 }

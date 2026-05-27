@@ -17,8 +17,10 @@ use App\Models\leave\Application;
 use App\Models\leave\Balance;
 use App\Models\performance\EmployeeReview;
 use App\Models\performance\Goal;
-use Carbon\Carbon;
+use App\Models\recruitment\CandidateOnboarding;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 
 class Employee extends Model
@@ -27,112 +29,112 @@ class Employee extends Model
 
     protected $casts = ['date_of_birth' => 'date:Y-m-d', 'date_of_joing' => 'date:Y-m-d'];
 
-    public function branch()
+    public function branch(): BelongsTo
     {
         return $this->belongsTo(Branch::class, 'branch_id', 'id');
     }
 
-    public function department()
+    public function department(): BelongsTo
     {
         return $this->belongsTo(Department::class, 'department_id', 'id');
     }
 
-    public function designation()
+    public function designation(): BelongsTo
     {
         return $this->belongsTo(Designation::class, 'designation_id', 'id');
     }
 
-    public function shift()
+    public function shift(): BelongsTo
     {
         return $this->belongsTo(Shift::class, 'shift_id', 'id');
     }
 
-    public function employeeAttachments()
+    public function employeeAttachments(): HasMany
     {
         return $this->hasMany(EmployeeAttachment::class, 'employee_id', 'id');
     }
 
-    public function timesheets()
+    public function timesheets(): HasMany
     {
         return $this->hasMany(Timesheet::class, 'employee_id', 'id');
     }
 
-    public function biometrics()
+    public function biometrics(): HasMany
     {
         return $this->hasMany(Biometric::class, 'employee_id', 'id');
     }
 
-    public function regularizations()
+    public function regularizations(): HasMany
     {
         return $this->hasMany(Regularization::class, 'employee_id', 'id');
     }
 
-    public function applications()
+    public function applications(): HasMany
     {
         return $this->hasMany(Application::class, 'employee_id', 'id');
     }
 
-    public function balances()
+    public function balances(): HasMany
     {
         return $this->hasMany(Balance::class, 'employee_id', 'id');
     }
 
-    public function goals()
+    public function goals(): HasMany
     {
         return $this->hasMany(Goal::class, 'employee_id', 'id');
     }
 
-    public function employeeReviews()
+    public function employeeReviews(): HasMany
     {
         return $this->hasMany(EmployeeReview::class, 'employee_id', 'id');
     }
 
-    public function employeeReviewsGiven()
+    public function employeeReviewsGiven(): HasMany
     {
         return $this->hasMany(EmployeeReview::class, 'reviewer_id', 'id');
     }
 
-    public function awards()
+    public function awards(): HasMany
     {
         return $this->hasMany(Award::class, 'employee_id', 'id');
     }
 
-    public function promotions()
+    public function promotions(): HasMany
     {
         return $this->hasMany(Promotion::class, 'employee_id', 'id');
     }
 
-    public function transfers()
+    public function transfers(): HasMany
     {
         return $this->hasMany(Transfer::class, 'employee_id', 'id');
     }
 
-    public function warnings()
+    public function warnings(): HasMany
     {
         return $this->hasMany(Warning::class, 'employee_id', 'id');
     }
 
-    public function resignations()
+    public function resignations(): HasMany
     {
         return $this->hasMany(Resignation::class, 'employee_id', 'id');
     }
 
-    public function terminations()
+    public function terminations(): HasMany
     {
         return $this->hasMany(Termination::class, 'employee_id', 'id');
     }
 
-    public function trips()
+    public function trips(): HasMany
     {
         return $this->hasMany(Trip::class, 'employee_id', 'id');
     }
 
-    public function expenses()
+    public function expenses(): HasMany
     {
         return $this->hasMany(Trip::class, 'employee_id', 'id');
     }
 
-    public function complaints()
+    public function complaints(): HasMany
     {
         return $this->hasMany(Complaint::class, 'complainant_id', 'id');
     }
@@ -140,5 +142,15 @@ class Employee extends Model
     public function againsts(): MorphMany
     {
         return $this->morphMany(Complaint::class, 'againstable');
+    }
+
+    public function candidateOnboardings(): HasMany
+    {
+        return $this->hasMany(CandidateOnboarding::class, 'employee_id', 'id');
+    }
+
+    public function candidateOnboardingBuddies(): HasMany
+    {
+        return $this->hasMany(CandidateOnboarding::class, 'buddy_employee_id', 'id');
     }
 }

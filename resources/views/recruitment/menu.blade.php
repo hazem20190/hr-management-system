@@ -50,6 +50,12 @@
                     </li>
 
                     <li>
+                        <a href="{{ route('recruitment.candidate_assessment.list') }}" class="nav_link">
+                            {{ translate('Candidate Assessment') }}<span class="menu-arrow"></span>
+                        </a>
+                    </li>
+
+                    <li>
                         <a href="{{ route('recruitment.interview_type.list') }}" class="nav_link">
                             {{ translate('Interview Type') }}<span class="menu-arrow"></span>
                         </a>
@@ -58,6 +64,36 @@
                     <li>
                         <a href="{{ route('recruitment.interview_round.list') }}" class="nav_link">
                             {{ translate('Interview Round') }}<span class="menu-arrow"></span>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{{ route('recruitment.interview.list') }}" class="nav_link">
+                            {{ translate('Interview') }}<span class="menu-arrow"></span>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{{ route('recruitment.interview_feedback.list') }}" class="nav_link">
+                            {{ translate('Interview Feedback') }}<span class="menu-arrow"></span>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{{ route('recruitment.onboarding_checklist.list') }}" class="nav_link">
+                            {{ translate('Onboarding Checklist') }}<span class="menu-arrow"></span>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{{ route('recruitment.checklist_item.list') }}" class="nav_link">
+                            {{ translate('Checklist Item') }}<span class="menu-arrow"></span>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{{ route('recruitment.candidate_onboarding.list') }}" class="nav_link">
+                            {{ translate('Candidate Onboarding') }}<span class="menu-arrow"></span>
                         </a>
                     </li>
 

@@ -1,13 +1,19 @@
 <?php
 
+use App\Http\Controllers\recruitment\CandidateAssessmentController;
 use App\Http\Controllers\recruitment\CandidateController;
+use App\Http\Controllers\recruitment\CandidateOnboardingController;
 use App\Http\Controllers\recruitment\CandidateSourceController;
+use App\Http\Controllers\recruitment\ChecklistItemController;
+use App\Http\Controllers\recruitment\InterviewController;
+use App\Http\Controllers\recruitment\InterviewFeedbackController;
 use App\Http\Controllers\recruitment\InterviewRoundController;
 use App\Http\Controllers\recruitment\InterviewTypesController;
 use App\Http\Controllers\recruitment\JobCategoryController;
 use App\Http\Controllers\recruitment\JobLocationController;
 use App\Http\Controllers\recruitment\JobPostingController;
 use App\Http\Controllers\recruitment\JobTypeController;
+use App\Http\Controllers\recruitment\OnboardingChecklistController;
 use App\Http\Controllers\recruitment\QuestionController;
 use Illuminate\Support\Facades\Route;
 
@@ -117,6 +123,20 @@ Route::group(
             Route::get('search-results', [CandidateSourceController::class, 'search_results'])->name('search_results');
         });
 
+        // candidate_assessment
+        Route::group(['prefix' => 'candidate_assessment', 'as' => 'candidate_assessment.'], function () {
+            Route::get('list', [CandidateAssessmentController::class, 'list'])->name('list');
+            Route::get('table', [CandidateAssessmentController::class, 'table'])->name('table');
+            Route::post('store', [CandidateAssessmentController::class, 'store'])->name('store');
+            Route::get('form', [CandidateAssessmentController::class, 'form'])->name('form');
+            Route::get('edit/{id}', [CandidateAssessmentController::class, 'edit'])->name('edit');
+            Route::post('update/{id}', [CandidateAssessmentController::class, 'update'])->name('update');
+            Route::post('update_status/{id}', [CandidateAssessmentController::class, 'update_status'])->name('update_status');
+            Route::post('delete/{id}', [CandidateAssessmentController::class, 'delete'])->name('delete');
+            Route::get('search', [CandidateAssessmentController::class, 'search_form'])->name('search_form');
+            Route::get('search-results', [CandidateAssessmentController::class, 'search_results'])->name('search_results');
+        });
+
         // interview_type
         Route::group(['prefix' => 'interview_type', 'as' => 'interview_type.'], function () {
             Route::get('list', [InterviewTypesController::class, 'list'])->name('list');
@@ -143,6 +163,73 @@ Route::group(
             Route::post('delete/{id}', [InterviewRoundController::class, 'delete'])->name('delete');
             Route::get('search', [InterviewRoundController::class, 'search_form'])->name('search_form');
             Route::get('search-results', [InterviewRoundController::class, 'search_results'])->name('search_results');
+        });
+
+        // interview
+        Route::group(['prefix' => 'interview', 'as' => 'interview.'], function () {
+            Route::get('list', [InterviewController::class, 'list'])->name('list');
+            Route::get('table', [InterviewController::class, 'table'])->name('table');
+            Route::post('store', [InterviewController::class, 'store'])->name('store');
+            Route::get('form', [InterviewController::class, 'form'])->name('form');
+            Route::get('edit/{id}', [InterviewController::class, 'edit'])->name('edit');
+            Route::post('update/{id}', [InterviewController::class, 'update'])->name('update');
+            Route::post('update_status/{id}', [InterviewController::class, 'update_status'])->name('update_status');
+            Route::post('delete/{id}', [InterviewController::class, 'delete'])->name('delete');
+            Route::get('search', [InterviewController::class, 'search_form'])->name('search_form');
+            Route::get('search-results', [InterviewController::class, 'search_results'])->name('search_results');
+        });
+
+        // interview_feedback
+        Route::group(['prefix' => 'interview_feedback', 'as' => 'interview_feedback.'], function () {
+            Route::get('list', [InterviewFeedbackController::class, 'list'])->name('list');
+            Route::get('table', [InterviewFeedbackController::class, 'table'])->name('table');
+            Route::post('store', [InterviewFeedbackController::class, 'store'])->name('store');
+            Route::get('form', [InterviewFeedbackController::class, 'form'])->name('form');
+            Route::get('edit/{id}', [InterviewFeedbackController::class, 'edit'])->name('edit');
+            Route::post('update/{id}', [InterviewFeedbackController::class, 'update'])->name('update');
+            Route::post('delete/{id}', [InterviewFeedbackController::class, 'delete'])->name('delete');
+            Route::get('search', [InterviewFeedbackController::class, 'search_form'])->name('search_form');
+            Route::get('search-results', [InterviewFeedbackController::class, 'search_results'])->name('search_results');
+        });
+
+        // onboarding_checklist
+        Route::group(['prefix' => 'onboarding_checklist', 'as' => 'onboarding_checklist.'], function () {
+            Route::get('list', [OnboardingChecklistController::class, 'list'])->name('list');
+            Route::get('table', [OnboardingChecklistController::class, 'table'])->name('table');
+            Route::post('store', [OnboardingChecklistController::class, 'store'])->name('store');
+            Route::get('form', [OnboardingChecklistController::class, 'form'])->name('form');
+            Route::get('edit/{id}', [OnboardingChecklistController::class, 'edit'])->name('edit');
+            Route::post('update/{id}', [OnboardingChecklistController::class, 'update'])->name('update');
+            Route::post('delete/{id}', [OnboardingChecklistController::class, 'delete'])->name('delete');
+            Route::get('search', [OnboardingChecklistController::class, 'search_form'])->name('search_form');
+            Route::get('search-results', [OnboardingChecklistController::class, 'search_results'])->name('search_results');
+        });
+
+        // checklist_item
+        Route::group(['prefix' => 'checklist_item', 'as' => 'checklist_item.'], function () {
+            Route::get('list', [ChecklistItemController::class, 'list'])->name('list');
+            Route::get('table', [ChecklistItemController::class, 'table'])->name('table');
+            Route::post('store', [ChecklistItemController::class, 'store'])->name('store');
+            Route::get('form', [ChecklistItemController::class, 'form'])->name('form');
+            Route::get('edit/{id}', [ChecklistItemController::class, 'edit'])->name('edit');
+            Route::post('update/{id}', [ChecklistItemController::class, 'update'])->name('update');
+            Route::post('delete/{id}', [ChecklistItemController::class, 'delete'])->name('delete');
+            Route::get('search', [ChecklistItemController::class, 'search_form'])->name('search_form');
+            Route::get('search-results', [ChecklistItemController::class, 'search_results'])->name('search_results');
+        });
+
+        // candidate_onboarding
+        Route::group(['prefix' => 'candidate_onboarding', 'as' => 'candidate_onboarding.'], function () {
+            Route::get('list', [CandidateOnboardingController::class, 'list'])->name('list');
+            Route::get('table', [CandidateOnboardingController::class, 'table'])->name('table');
+            Route::post('store', [CandidateOnboardingController::class, 'store'])->name('store');
+            Route::get('form', [CandidateOnboardingController::class, 'form'])->name('form');
+            Route::get('edit/{id}', [CandidateOnboardingController::class, 'edit'])->name('edit');
+            Route::post('update/{id}', [CandidateOnboardingController::class, 'update'])->name('update');
+            Route::post('update_status/{id}', [CandidateOnboardingController::class, 'update_status'])->name('update_status');
+            Route::post('delete/{id}', [CandidateOnboardingController::class, 'delete'])->name('delete');
+            Route::get('search', [CandidateOnboardingController::class, 'search_form'])->name('search_form');
+            Route::get('search-results', [CandidateOnboardingController::class, 'search_results'])->name('search_results');
         });
     }
 );
