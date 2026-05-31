@@ -33,7 +33,7 @@
                         ])
                         <div class="page-title-right">
                             <div class="titlemenu" style="padding-right:0px">
-                                <a class="btn btn-primary" data-module="candidateSource" data-table="#candidateSource_table"
+                                <a class="btn btn-primary" data-module="interviewType" data-table="#interviewType_table"
                                     onclick="form_modal(this)" data-fields='["code","title"]'
                                     data-route-store="{{ route('recruitment.interview_type.store') }}"
                                     data-route-form="{{ route('recruitment.interview_type.form') }}"
@@ -63,8 +63,8 @@
             </div>
             <div class="row">
                 <div class="col-md-12 col-xl-12">
-                    <div class="card-box ajax-wrapper" id="candidateSource_table_wrapper"
-                        data-wrapper="candidateSource_table_wrapper">
+                    <div class="card-box ajax-wrapper" id="interviewType_table_wrapper"
+                        data-wrapper="interviewType_table_wrapper">
                         @include('recruitment.interview_type.table')
                     </div>
 
