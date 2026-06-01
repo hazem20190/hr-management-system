@@ -25,6 +25,6 @@ class TrainingType extends Model
 
     public function trainigPrograms(): HasMany
     {
-        return $this->hasMany(TrainingProgram::class, 'training_type', 'id');
+        return $this->hasMany(TrainingProgram::class, 'training_type_id', 'id');
     }
 }

@@ -18,8 +18,11 @@ use App\Models\leave\Balance;
 use App\Models\performance\EmployeeReview;
 use App\Models\performance\Goal;
 use App\Models\recruitment\CandidateOnboarding;
+use App\Models\Training\EmployeeTraining;
+use App\Models\Training\TrainingSession;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 
@@ -152,5 +155,15 @@ class Employee extends Model
     public function candidateOnboardingBuddies(): HasMany
     {
         return $this->hasMany(CandidateOnboarding::class, 'buddy_employee_id', 'id');
+    }
+
+    public function trainingSessions(): BelongsToMany
+    {
+        return $this->belongsToMany(TrainingSession::class, 'employee_training_session');
+    }
+
+    public function employeeTrainings(): HasMany
+    {
+        return $this->hasMany(EmployeeTraining::class, 'employee_id', 'id');
     }
 }

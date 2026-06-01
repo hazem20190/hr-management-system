@@ -39,7 +39,7 @@
                             </span>
                         @endif
                     </td>
-                    <td>pro</td>
+                    <td>{{ $item->trainigPrograms?->count() ?? '' }}</td>
                     <td class="right">
                         <div class="dropdown notification-list dropdown">
                             <a class="btaction" data-toggle="dropdown" href="#" role="button"

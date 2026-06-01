@@ -49,8 +49,8 @@
                             <span class="badge badge-info">{{ translate('self_enrollment') }}</span>
                         @endif
                     </td>
-                    <td>session</td>
-                    <td>employees</td>
+                    <td>{{ $item->trainingSessions->count() ?? '' }}</td>
+                    <td>{{ $item->employeeTrainings->count() ?? '' }}</td>
                     <td class="right">
                         <div class="dropdown notification-list dropdown">
                             <a class="btaction" data-toggle="dropdown" href="#" role="button"

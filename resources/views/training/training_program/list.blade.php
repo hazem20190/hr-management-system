@@ -2,11 +2,11 @@
 
 @section('title', translate('Training Program List'))
 @section('css')
-    <script program="text/javascript" src="{{ asset(main_path() . 'js/bootstrap-multiselect.js') }}"></script>
-    <link rel="stylesheet" href="{{ asset(main_path() . 'css/bootstrap-multiselect.css') }}" program="text/css" />
-    <script src="{{ asset(main_path() . 'js/bootstrap3-programahead.js') }}"></script>
+    <script type="text/javascript" src="{{ asset(main_path() . 'js/bootstrap-multiselect.js') }}"></script>
+    <link rel="stylesheet" href="{{ asset(main_path() . 'css/bootstrap-multiselect.css') }}" type="text/css" />
+    <script src="{{ asset(main_path() . 'js/bootstrap3-typeahead.js') }}"></script>
     <script src="{{ asset(main_path() . 'asset/room-reservation/js.js') }}"></script>
-    <link href="{{ asset(main_path() . 'asset/room-reservation/style.css') }}" rel="stylesheet" program="text/css" />
+    <link href="{{ asset(main_path() . 'asset/room-reservation/style.css') }}" rel="stylesheet" type="text/css" />
 @endsection
 @section('content')
 
@@ -24,11 +24,14 @@
                         <!-- Can use database-->
                         @include('theme.other_menu', [
                             'menus' => [
-                                // ['route' => 'employee_master.branch.list', 'label' => 'Branch'],
-                                // ['route' => 'employee_master.department.list', 'label' => 'Department'],
-                                // ['route' => 'employee_master.designation.list', 'label' => 'Designation'],
-                                // ['route' => 'organization_structure.holiday.list', 'label' => 'Holiday'],
-                                // ['route' => 'organization_structure.announcement.list', 'label' => 'Announcement'],
+                                ['route' => 'training.training_type.list', 'label' => 'Training Types'],
+                                // ['route' => 'training.training_program.list', 'label' => 'Training Programs'],
+                                ['route' => 'training.training_session.list', 'label' => 'Training Sessions'],
+                                [
+                                    'route' => 'training.training_assessment.list',
+                                    'label' => 'Training Assessments',
+                                ],
+                                ['route' => 'training.employee_training.list', 'label' => 'Employee Training'],
                             ],
                         ])
                         <div class="page-title-right">

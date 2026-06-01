@@ -25,11 +25,14 @@
                         <!-- Can use database-->
                         @include('theme.other_menu', [
                             'menus' => [
-                                // ['route' => 'employee_master.branch.list', 'label' => 'Branch'],
-                                // ['route' => 'employee_master.department.list', 'label' => 'Department'],
-                                // ['route' => 'employee_master.designation.list', 'label' => 'Designation'],
-                                // ['route' => 'organization_structure.holiday.list', 'label' => 'Holiday'],
-                                // ['route' => 'organization_structure.announcement.list', 'label' => 'Announcement'],
+                                // ['route' => 'training.training_type.list', 'label' => 'Training Types'],
+                                ['route' => 'training.training_program.list', 'label' => 'Training Programs'],
+                                ['route' => 'training.training_session.list', 'label' => 'Training Sessions'],
+                                [
+                                    'route' => 'training.training_assessment.list',
+                                    'label' => 'Training Assessments',
+                                ],
+                                ['route' => 'training.employee_training.list', 'label' => 'Employee Training'],
                             ],
                         ])
                         <div class="page-title-right">
