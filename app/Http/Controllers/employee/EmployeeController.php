@@ -83,7 +83,7 @@ class EmployeeController extends Controller
     public function edit(int $id)
     {
         // $Employee = Employee::findOrFail($id);
-        $Employee = Employee::with(['branch','department','designation','shift'])->findOrFail($id);
+        $Employee = Employee::with(['branch', 'department', 'designation', 'shift'])->findOrFail($id);
         return response()->json($Employee);
     }
 

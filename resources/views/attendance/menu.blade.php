@@ -7,6 +7,12 @@
             <div class="col-sm-3 ">
                 <ul class="metismenu report_menu" id="side-menu">
                     <li>
+                        <a href="{{ route('attendance.attendance_record.list') }}" class="nav_link">
+                            {{ translate('Attendance Record') }}<span class="menu-arrow"></span>
+                        </a>
+                    </li>
+
+                    <li>
                         <a href="{{ route('attendance.timesheet.list') }}" class="nav_link">
                             {{ translate('Timesheet') }}<span class="menu-arrow"></span>
                         </a>

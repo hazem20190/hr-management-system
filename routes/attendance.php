@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\attendance\AttendnceRecordController;
 use App\Http\Controllers\attendance\BiometricController;
 use App\Http\Controllers\attendance\PolicyController;
 use App\Http\Controllers\attendance\RegularizationController;
@@ -50,6 +51,7 @@ Route::group(
             Route::get('form', [RegularizationController::class, 'form'])->name('form');
             Route::get('edit/{id}', [RegularizationController::class, 'edit'])->name('edit');
             Route::post('update/{id}', [RegularizationController::class, 'update'])->name('update');
+            Route::post('change_status/{id}', [RegularizationController::class, 'change_status'])->name('change_status');
             Route::post('delete/{id}', [RegularizationController::class, 'delete'])->name('delete');
             Route::get('search', [RegularizationController::class, 'search_form'])->name('search_form');
             Route::get('search-results', [RegularizationController::class, 'search_results'])->name('search_results');
@@ -66,6 +68,19 @@ Route::group(
             Route::post('delete/{id}', [PolicyController::class, 'delete'])->name('delete');
             Route::get('search', [PolicyController::class, 'search_form'])->name('search_form');
             Route::get('search-results', [PolicyController::class, 'search_results'])->name('search_results');
+        });
+
+        // attendance_record
+        Route::group(['prefix' => 'attendance_record', 'as' => 'attendance_record.'], function () {
+            Route::get('list', [AttendnceRecordController::class, 'list'])->name('list');
+            Route::get('table', [AttendnceRecordController::class, 'table'])->name('table');
+            Route::post('store', [AttendnceRecordController::class, 'store'])->name('store');
+            Route::get('form', [AttendnceRecordController::class, 'form'])->name('form');
+            Route::get('edit/{id}', [AttendnceRecordController::class, 'edit'])->name('edit');
+            Route::post('update/{id}', [AttendnceRecordController::class, 'update'])->name('update');
+            Route::post('delete/{id}', [AttendnceRecordController::class, 'delete'])->name('delete');
+            Route::get('search', [AttendnceRecordController::class, 'search_form'])->name('search_form');
+            Route::get('search-results', [AttendnceRecordController::class, 'search_results'])->name('search_results');
         });
     }
 );

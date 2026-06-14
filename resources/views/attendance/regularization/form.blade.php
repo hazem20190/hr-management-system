@@ -46,10 +46,10 @@
 
     <div class="col-12 mb-3">
         <label class="form-label" for="reason">
-            {{ translate('Reason') }} <span class="text-danger">*</span>
+            {{ translate('Reason') }}
         </label>
 
-        <textarea name="reason" rows="4" class="form-control" id="reason" required
+        <textarea name="reason" rows="4" class="form-control" id="reason"
             placeholder="{{ translate('Enter reason for regularization...') }}"></textarea>
     </div>
 </div>

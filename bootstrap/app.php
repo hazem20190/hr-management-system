@@ -20,6 +20,7 @@ return Application::configure(basePath: dirname(__DIR__))
             __DIR__ . '/../routes/EmployeeLifecycle.php',
             __DIR__ . '/../routes/recruitment.php',
             __DIR__ . '/../routes/training.php',
+            __DIR__ . '/../routes/payroll.php',
 
         ],
         commands: __DIR__ . '/../routes/console.php',

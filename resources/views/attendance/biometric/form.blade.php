@@ -54,6 +54,7 @@
     <div class="col-md-12 mb-3">
         <label class="form-label" for="total_entries">
             {{ translate('Total Entries') }}
+            <span class="text-danger">*</span>
         </label>
         <div class="input-group">
             <div class="input-group-prepend">

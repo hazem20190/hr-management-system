@@ -7,7 +7,7 @@
         </label>
         <div class="input-group">
             <select name="employee_id" id="employee_id" class="form-control" required>
-                <option value="">-- {{ translate('Select Training Program') }} --</option>
+                <option value="">-- {{ translate('Select Employee') }} --</option>
                 @foreach ($employees as $employee)
                     <option value="{{ $employee->id }}">{{ $employee->name . ' (' . $employee->code . ')' }}</option>
                 @endforeach

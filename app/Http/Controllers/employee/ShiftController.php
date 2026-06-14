@@ -31,6 +31,8 @@ class ShiftController extends Controller
             'name' => 'required|string|max:255',
             'from' => 'required|date_format:H:i,H:i:s',
             'to' => 'required|date_format:H:i,H:i:s|after:from',
+            'working_days' => 'required|array|min:1',
+            'working_days.*' => 'required|distinct|in:sunday,monday,tuesday,wednesday,thursday,friday,saturday',
         ]);
         $validated['status'] = $request->has('status') ? 'active' : 'inactive';
 
@@ -63,6 +65,8 @@ class ShiftController extends Controller
             'name' => 'required|string|max:255|unique:shifts,name,' . $id,
             'from' => 'required|date_format:H:i,H:i:s',
             'to' => 'required|date_format:H:i,H:i:s|after:from',
+            'working_days' => 'required|array|min:1',
+            'working_days.*' => 'required|distinct|in:sunday,monday,tuesday,wednesday,thursday,friday,saturday',
         ]);
         $validated['status'] = $request->has('status') ? 'active' : 'inactive';
 

@@ -6,6 +6,7 @@
                 <th>{{ translate('name') }}</th>
                 <th>{{ translate('from') }}</th>
                 <th>{{ translate('to') }}</th>
+                <th>{{ translate('Working Days') }}</th>
                 <th>{{ translate('Status') }}</th>
                 <th class="text-right action-col">{{ translate('Action') }}</th>
             </tr>
@@ -21,6 +22,11 @@
                     <td>{{ $item->name }}</td>
                     <td>{{ \Carbon\Carbon::parse($item->from)->format('h:i A') }}</td>
                     <td>{{ \Carbon\Carbon::parse($item->to)->format('h:i A') }}</td>
+                    <td>
+                        @foreach ($item->working_days as $day)
+                            <span class="badge badge-light-info font-14">{{ $day }}</span>
+                        @endforeach
+                    </td>
                     <td>
                         @if ($item->status == 'active')
                             <span class="badge badge-success mr-1">{{ translate('Active') }}</span>

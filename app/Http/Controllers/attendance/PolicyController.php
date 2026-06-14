@@ -5,6 +5,7 @@ namespace App\Http\Controllers\attendance;
 use App\Http\Controllers\Controller;
 use App\Models\attendance\Policy;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 
 class PolicyController extends Controller
 {
@@ -32,6 +33,7 @@ class PolicyController extends Controller
             'description' => 'nullable|string',
             'late_grace' => 'required|numeric|min:0',
             'early_grace' => 'required|numeric|min:0',
+            'overtime_grace' => 'required|numeric|min:0',
             'overtime_rate' => 'required|numeric|min:0',
         ]);
         $validated['status'] = $request->has('status') ? 'active' : 'inactive';
@@ -67,6 +69,7 @@ class PolicyController extends Controller
             'description' => 'nullable|string',
             'late_grace' => 'required|numeric|min:0',
             'early_grace' => 'required|numeric|min:0',
+            'overtime_grace' => 'required|numeric|min:0',
             'overtime_rate' => 'required|numeric|min:0',
         ]);
         $validated['status'] = $request->has('status') ? 'active' : 'inactive';
@@ -74,7 +77,7 @@ class PolicyController extends Controller
         $Policy = Policy::findOrFail($id);
 
         $Policy->update($validated);
-
+        Cache::forget('active_policy');
         return response()->json(['msg' => translate('Policy updated successfully')]);
     }
 

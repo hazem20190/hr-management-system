@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-return new class () extends Migration {
+return new class() extends Migration {
     /**
      * Run the migrations.
      */
@@ -14,10 +14,10 @@ return new class () extends Migration {
             $table->id();
             $table->unsignedBigInteger('employee_id');
             $table->date('date');
-            $table->time('clockin')->nullable();
-            $table->time('clockout')->nullable();
+            $table->time('clockin');
+            $table->time('clockout');
             $table->text('reason')->nullable();
-            $table->enum('status', ['pending', 'approved', 'reject'])->default('pending');
+            $table->enum('status', ['pending', 'approved', 'reject']);
             $table->timestamps();
         });
     }

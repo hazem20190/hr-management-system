@@ -3,6 +3,8 @@
 namespace App\Http\Controllers\attendance;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\attendance\RegularizationRequest;
+use App\Models\attendance\AttendnceRecord;
 use App\Models\attendance\Regularization;
 use App\Models\employee\Employee;
 use Illuminate\Http\Request;
@@ -26,15 +28,9 @@ class RegularizationController extends Controller
         return view('attendance.regularization.list', compact('Regularizations'));
     }
 
-    public function store(Request $request)
+    public function store(RegularizationRequest $request)
     {
-        $validated = $request->validate([
-            'employee_id' => 'required|integer|exists:employees,id',
-            'date' => 'required|date',
-            'clockin' => 'nullable|date_format:H:i',
-            'clockout' => 'nullable|date_format:H:i',
-            'reason' => 'nullable|string',
-        ]);
+        $validated = $request->validated();
         $validated['status'] = 'pending';
 
         Regularization::create($validated);
@@ -60,20 +56,26 @@ class RegularizationController extends Controller
         return response()->json($Regularization);
     }
 
-    public function update(Request $request, int $id)
+    public function update(RegularizationRequest $request, int $id)
     {
-        $validated = $request->validate([
-            'employee_id' => 'required|integer|exists:employees,id',
-            'date' => 'required|date',
-            'clockin' => 'nullable|date_format:H:i',
-            'clockout' => 'nullable|date_format:H:i',
-            'reason' => 'nullable|string',
-        ]);
-        $validated['status'] = 'pending';
+        $validated = $request->validated();
 
         $Regularization = Regularization::findOrFail($id);
 
         $Regularization->update($validated);
+
+        if ($Regularization->status === 'approved') {
+            AttendnceRecord::updateOrCreate([
+                'regularization_id' => $id,
+            ], [
+                'employee_id'   => $Regularization->employee_id,
+                'date'          => $Regularization->date,
+                'clockin'       => $Regularization->clockin,
+                'clockout'      => $Regularization->clockout,
+                'source'        => 'manual',
+                'notes'         => 'manual edit',
+            ]);
+        }
 
         return response()->json(['msg' => translate('Regularization updated successfully')]);
     }
@@ -114,5 +116,33 @@ class RegularizationController extends Controller
         }
         $Regularizations = $query->paginate(10);
         return view('attendance.regularization.table', compact('Regularizations'))->render();
+    }
+
+    public function change_status(Request $request, int $id)
+    {
+        $regularization = Regularization::findOrFail($id);
+        $validated = $request->validate(['code' => 'required|string|in:approved,reject']);
+
+        $regularization->update(['status' => $validated['code']]);
+
+        if ($regularization->status == 'approved') {
+            AttendnceRecord::updateOrCreate([
+                'regularization_id' => $id,
+            ], [
+                'employee_id'       => $regularization->employee_id,
+                'date'              => $regularization->date,
+                'clockin'           => $regularization->clockin,
+                'clockout'          => $regularization->clockout,
+                'source'            => 'regularization',
+                'notes'             => 'From Regularization',
+            ]);
+        }
+
+        AttendnceRecord::where('employee_id', $regularization->employee_id)->where('date', $regularization->date,)->whereNotNull('biometric_id')->delete();
+
+        return response()->json([
+            'status' => 200,
+            'msg'    => translate('Status updated successfully'),
+        ]);
     }
 }

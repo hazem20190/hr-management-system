@@ -24,10 +24,11 @@
                         <!-- Can use database-->
                         @include('theme.other_menu', [
                             'menus' => [
+                                ['route' => 'attendance.attendance_record.list', 'label' => 'attendance'],
                                 ['route' => 'attendance.timesheet.list', 'label' => 'timesheet'],
                                 ['route' => 'attendance.biometric.list', 'label' => 'biometric'],
                                 ['route' => 'attendance.regularization.list', 'label' => 'regularization'],
-                                // ['route' => 'attendance.Policy.list', 'label' => 'Policy'],
+                                // ['route' => 'attendance.policy.list', 'label' => 'policy'],
                             ],
                         ])
                         <div class="page-title-right">

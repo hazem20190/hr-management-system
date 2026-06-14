@@ -7,6 +7,7 @@
                 <th>{{ translate('Description') }}</th>
                 <th>{{ translate('Late Arrival Grace') }}</th>
                 <th>{{ translate('Early Departure Grace') }}</th>
+                <th>{{ translate('Overtime Grace') }}</th>
                 <th>{{ translate('Overtime Rate') }}</th>
                 <th>{{ translate('Status') }}</th>
                 <th class="text-right action-col">{{ translate('Action') }}</th>
@@ -26,6 +27,7 @@
                     <td>{{ $item->description }}</td>
                     <td>{{ $item->late_grace }} minutes</td>
                     <td>{{ $item->early_grace }} minutes</td>
+                    <td>{{ $item->overtime_grace }} hr</td>
                     <td>{{ $item->overtime_rate }} $</td>
                     <td>
                         @if ($item->status == 'active')

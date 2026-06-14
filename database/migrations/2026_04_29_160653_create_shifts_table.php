@@ -16,6 +16,7 @@ return new class extends Migration
             $table->string('name')->unique();
             $table->time('from')->nullable();
             $table->time('to')->nullable();
+            $table->json('working_days');
             $table->enum('status', ['active', 'inactive']);
             $table->timestamps();
         });

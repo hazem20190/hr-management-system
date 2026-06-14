@@ -44,6 +44,18 @@
 
 
     <div class="col-md-12 mb-3">
+        <label class="form-label" for="overtime_grace">
+            {{ translate('Overtime Grace Hour') }} <span class="text-danger">*</span>
+        </label>
+
+        <div class="input-group">
+            <input type="number" name="overtime_grace" id="overtime_grace" class="form-control" placeholder="e.g. 2"
+                min="0" required>
+            <span class="input-group-text">/hr</span>
+        </div>
+    </div>
+
+    <div class="col-md-12 mb-3">
         <label class="form-label" for="overtime_rate">
             {{ translate('Overtime Rate Per Hour') }} <span class="text-danger">*</span>
         </label>

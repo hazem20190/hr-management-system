@@ -76,6 +76,15 @@
                       </a>
                   </li>
 
+
+                  <li>
+                      <a href="{{ route('payroll.menu') }}" title="{{ translate('Payroll') }}">
+                          <i class="fas fa-users-cog"></i>
+                          <span>{{ translate('Payroll') }}</span>
+                          <span class="menu-arrow"></span>
+                      </a>
+                  </li>
+
                   <li class="menu-title mt-2">{{ translate('Settings') }}</li>
 
                   <li>

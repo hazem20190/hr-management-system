@@ -3,7 +3,10 @@
 namespace App\Http\Controllers\attendance;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\attendance\BiometricRequest;
+use App\Models\attendance\AttendnceRecord;
 use App\Models\attendance\Biometric;
+use App\Models\attendance\Regularization;
 use App\Models\employee\Employee;
 use Illuminate\Http\Request;
 
@@ -26,19 +29,8 @@ class BiometricController extends Controller
         return view('attendance.biometric.list', compact('Biometrics'));
     }
 
-    public function store(Request $request)
-    {
-        $validated = $request->validate([
-            'employee_id' => 'required|integer|exists:employees,id',
-            'date' => 'required|date',
-            'clockin' => 'nullable|date_format:H:i',
-            'clockout' => 'nullable|date_format:H:i',
-            'total_entries' => 'nullable|numeric',
-        ]);
 
-        Biometric::create($validated);
-        return response()->json(['msg' => translate('Biometric created successfully')]);
-    }
+
 
     public function table(Request $request)
     {
@@ -59,20 +51,31 @@ class BiometricController extends Controller
         return response()->json($Biometric);
     }
 
-    public function update(Request $request, int $id)
+    public function update(BiometricRequest $request, int $id)
     {
-        $validated = $request->validate([
-            'employee_id' => 'required|integer|exists:employees,id',
-            'date' => 'required|date',
-            'clockin' => 'nullable|date_format:H:i',
-            'clockout' => 'nullable|date_format:H:i',
-            'total_entries' => 'nullable|numeric',
-        ]);
+        $validated = $request->validated();
 
         $Biometric = Biometric::findOrFail($id);
 
         $Biometric->update($validated);
+        $regularization = Regularization::where('employee_id', $validated['employee_id'])->where('date', $validated['date'])->where('status', 'approved')->first();
 
+        if ($regularization) {
+            return response()->json([
+                'msg' => 'Regularized attendance - biometric ignored'
+            ]);
+        }
+
+        AttendnceRecord::updateOrCreate([
+            'biometric_id'  => $id,
+        ], [
+            'employee_id'   => $validated['employee_id'],
+            'date'          => $validated['date'],
+            'clockin'       => $validated['clockin'],
+            'clockout'      => $validated['clockout'],
+            'source'        => 'biometric',
+            'notes'         => 'From Biometric',
+        ]);
         return response()->json(['msg' => translate('Biometric updated successfully')]);
     }
 

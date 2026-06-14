@@ -8,5 +8,9 @@ class Shift extends Model
 {
     protected $guarded = ['id'];
 
-    protected $casts = ['from' => 'datetime:H:i', 'to' => 'datetime:H:i'];
+    protected $casts = [
+        'from'          => 'datetime:H:i:s',
+        'to'            => 'datetime:H:i:s',
+        'working_days'  => 'array'
+    ];
 }
