@@ -61,7 +61,7 @@
 
                   <li>
                       <a href="{{ route('recruitment.menu') }}" title="{{ translate('Recruitment') }}">
-                          <i class="fas fa-users-cog"></i>
+                          <i class="mdi mdi-account-plus-outline"></i>
                           <span>{{ translate('Recruitment') }}</span>
                           <span class="menu-arrow"></span>
                       </a>
@@ -70,7 +70,7 @@
 
                   <li>
                       <a href="{{ route('training.menu') }}" title="{{ translate('Training') }}">
-                          <i class="fas fa-users-cog"></i>
+                          <i class="mdi mdi-school-outline"></i>
                           <span>{{ translate('Training') }}</span>
                           <span class="menu-arrow"></span>
                       </a>
@@ -79,8 +79,16 @@
 
                   <li>
                       <a href="{{ route('payroll.menu') }}" title="{{ translate('Payroll') }}">
-                          <i class="fas fa-users-cog"></i>
+                          <i class="mdi mdi-cash-multiple"></i>
                           <span>{{ translate('Payroll') }}</span>
+                          <span class="menu-arrow"></span>
+                      </a>
+                  </li>
+
+                  <li>
+                      <a href="{{ route('asset.menu') }}" title="{{ translate('Asset') }}">
+                          <i class="mdi mdi-laptop"></i>
+                          <span>{{ translate('Asset') }}</span>
                           <span class="menu-arrow"></span>
                       </a>
                   </li>

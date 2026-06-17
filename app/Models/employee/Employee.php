@@ -2,6 +2,7 @@
 
 namespace App\Models\employee;
 
+use App\Models\Asset\AssetAssignment;
 use App\Models\attendance\AttendnceRecord;
 use App\Models\attendance\Biometric;
 use App\Models\attendance\Regularization;
@@ -190,5 +191,10 @@ class Employee extends Model
     public function payrollDetails(): HasMany
     {
         return $this->hasMany(PayrollDetail::class, 'employee_id', 'id');
+    }
+
+    public function assetAssignments(): HasMany
+    {
+        return $this->hasMany(AssetAssignment::class, 'employee_id', 'id');
     }
 }
