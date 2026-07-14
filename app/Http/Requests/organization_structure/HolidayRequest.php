@@ -26,7 +26,7 @@ class HolidayRequest extends FormRequest
         return [
             'name' => ['required', 'string', 'max:255', Rule::unique('holidays', 'name')->ignore($this->route('holiday'))],
             'category' => 'required|in:national,religious,company_specific,regional',
-            'start_date' => 'required|date|after_or_equal:today',
+            'start_date' => 'required|date',
             'end_date' => 'required|date|after_or_equal:start_date',
             'description' => 'nullable|string|max:1000',
             'branch_ids' => 'required|array',

@@ -11,7 +11,7 @@ class DepartmentController extends Controller
 {
     public function list(Request $request)
     {
-        $query = Department::orderBy('created_at', 'desc');
+        $query = Department::with('branch')->orderBy('created_at', 'desc');
 
         if ($request->show_all) {
             $Departments = $query->get();
@@ -40,7 +40,7 @@ class DepartmentController extends Controller
 
     public function table(Request $request)
     {
-        $query = Department::query();
+        $query = Department::with('branch');
 
         if ($request->show_all) {
             $Departments = $query->get();

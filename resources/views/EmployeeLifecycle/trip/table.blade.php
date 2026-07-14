@@ -8,7 +8,7 @@
                 <th>{{ translate('Start Date') }}</th>
                 <th>{{ translate('End Date') }}</th>
                 <th>{{ translate('status') }}</th>
-                <th>{{ translate('advance') }}</th>
+                <th>{{ translate('Advance') }}</th>
                 <th>{{ translate('Expenses') }}</th>
                 <th>{{ translate('Expenses') }}</th>
                 <th class="text-right action-col">{{ translate('Action') }}</th>
@@ -23,7 +23,15 @@
                     @else
                         <td>{{ $loop->iteration }}</td>
                     @endif
-                    <td>{{ $item->employee->name }}</td>
+                    <td>
+                        <div class="d-flex align-items-center">
+                            <img src="https://randomuser.me/api/portraits/men/{{ $loop->index }}.jpg"
+                                class="rounded-circle mr-2" width="40" height="40"
+                                alt="Employee {{ $loop->index }}">
+                            {{ $item->employee->name }}
+                        </div>
+                        <p>{{ $item->employee->email }}</p>
+                    </td>
                     <td>{{ $item->destination }}</td>
                     <td>{{ $item->start_date }}</td>
                     <td>{{ $item->end_date }}</td>
@@ -83,12 +91,17 @@
                                 <span class="badge badge-light-success mr-1">
                                     {{ translate('Paid') }}
                                 </span>
+                            @else
+                                --
                             @endif
                         </div>
                     </td>
+
                     <td>
-                        <a href="{{ route('EmployeeLifecycle.expense.list', $item->id) }}">expenses</a>
+                        <a
+                            href="{{ route('EmployeeLifecycle.expense.list', $item->id) }}">{{ translate('expenses') }}</a>
                     </td>
+
                     @if ($item->status == 'completed')
                         <td>
                             <span class="badge badge-info">{{ translate('Locked') }}</span>
@@ -162,7 +175,7 @@
                                         @endif
 
                                         {{-- Reimbursement Status --}}
-                                        @if ($item->reimbursement_status == 'pending' || is_null($item->reimbursement_status))
+                                        {{-- @if ($item->reimbursement_status == 'pending' || is_null($item->reimbursement_status))
                                             <a href="#" class="dropdown-item notify-item text-primary"
                                                 data-module="trip" data-id="{{ $item->id }}" data-code="approved"
                                                 data-route="{{ route('EmployeeLifecycle.trip.change_reimbursement_status', ':id') }}"
@@ -176,7 +189,7 @@
                                                 onclick="change_status(this)">
                                                 {{ translate('Mark Reimbursement Paid') }}
                                             </a>
-                                        @endif
+                                        @endif --}}
                                     @endif
                                     <a href="#" class="dropdown-item notify-item" data-module="trip"
                                         data-id="{{ $item->id }}"

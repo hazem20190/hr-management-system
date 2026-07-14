@@ -11,7 +11,7 @@
             </tr>
         </thead>
         <tbody>
-            @foreach ($award as $item)
+            @foreach ($award as $index => $item)
                 <tr>
                     @if (method_exists($award, 'currentPage'))
                         <td>{{ ($award->currentPage() - 1) * $award->perPage() + $loop->iteration }}
@@ -19,14 +19,30 @@
                     @else
                         <td>{{ $loop->iteration }}</td>
                     @endif
-                    <td>{{ $item->employee->name }}</td>
+                    <td>
+                        <div class="d-flex align-items-center">
+                            <img src="https://randomuser.me/api/portraits/men/{{ $index }}.jpg"
+                                class="rounded-circle mr-3" width="48" height="48"
+                                alt="Employee {{ $index }}">
+
+                            <div>
+                                <div class="font-weight-bold">
+                                    {{ $item->employee->name }}
+                                </div>
+
+                                <small class="text-muted">
+                                    {{ $item->employee->email }}
+                                </small>
+                            </div>
+                        </div>
+                    </td>
                     <td>{{ $item->awardType->name }}</td>
                     <td>{{ $item->awardDate }}</td>
                     <td>{{ $item->gift ?? '--' }}</td>
                     <td class="right">
                         <div class="dropdown notification-list dropdown">
-                            <a class="btaction" data-toggle="dropdown" href="#" role="button" aria-haspopup="false"
-                                aria-expanded="false">{{ translate('Action') }} <i
+                            <a class="btaction" data-toggle="dropdown" href="#" role="button"
+                                aria-haspopup="false" aria-expanded="false">{{ translate('Action') }} <i
                                     class="icon-arrow-down-circle"></i></a>
                             <div class="dropdown-menu dropdown-menu-right profile-dropdown">
                                 <a href="#" class="dropdown-item notify-item" data-module="award"

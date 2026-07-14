@@ -15,7 +15,7 @@
             </tr>
         </thead>
         <tbody>
-            @foreach ($promotion as $item)
+            @foreach ($promotion as $index => $item)
                 <tr>
                     @if (method_exists($promotion, 'currentPage'))
                         <td>{{ ($promotion->currentPage() - 1) * $promotion->perPage() + $loop->iteration }}
@@ -23,7 +23,23 @@
                     @else
                         <td>{{ $loop->iteration }}</td>
                     @endif
-                    <td>{{ $item->employee->name }}</td>
+                    <td>
+                        <div class="d-flex align-items-center">
+                            <img src="https://randomuser.me/api/portraits/men/{{ $index }}.jpg"
+                                class="rounded-circle mr-3" width="48" height="48"
+                                alt="Employee {{ $index }}">
+
+                            <div>
+                                <div class="font-weight-bold">
+                                    {{ $item->employee->name }}
+                                </div>
+
+                                <small class="text-muted">
+                                    {{ $item->employee->email }}
+                                </small>
+                            </div>
+                        </div>
+                    </td>
                     <td>{{ $item->oldDesignation->name }}</td>
                     <td>{{ $item->newDesignation->name }}</td>
                     <td>{{ $item->promotion_date }}</td>

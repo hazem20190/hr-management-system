@@ -25,8 +25,8 @@
                     <td>{{ $item->name }}</td>
                     <td>{{ $item->employee->name }}</td>
                     <td>{{ $item->goalType->name }}</td>
-                    <td>{{ $item->startDate }}</td>
-                    <td>{{ $item->endDate }}</td>
+                    <td>{{ $item->start_date }}</td>
+                    <td>{{ $item->end_date }}</td>
                     <td>
                         <div class="progress">
                             <div class="progress-bar {{ $item->progress < 30 ? 'bg-danger' : ($item->progress < 70 ? 'bg-warning' : 'bg-success') }}"

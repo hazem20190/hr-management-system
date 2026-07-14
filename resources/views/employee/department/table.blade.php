@@ -5,7 +5,9 @@
             <tr>
                 <th style="width:60px">{{ translate('SL.No.') }}</th>
                 <th>{{ translate('name') }}</th>
+                <th>{{ translate('Branch') }}</th>
                 <th>{{ translate('Status') }}</th>
+                <th>{{ translate('Created At') }}</th>
                 <th class="text-right action-col">{{ translate('Action') }}</th>
             </tr>
         </thead>
@@ -18,6 +20,7 @@
                         <td>{{ $loop->iteration }}</td>
                     @endif
                     <td>{{ $item->name }}</td>
+                    <td>{{ $item->branch->name ?? 'N/A' }}</td>
                     <td>
                         @if ($item->status == 'active')
                             <span class="badge badge-success mr-1">{{ translate('Active') }}</span>
@@ -25,6 +28,7 @@
                             <span class="badge badge-danger mr-1">{{ translate('Inactive') }}</span>
                         @endif
                     </td>
+                    <td>{{ $item->created_at }}</td>
                     <td class="right">
                         <div class="dropdown notification-list dropdown">
                             <a class="btaction" data-toggle="dropdown" href="#" role="button"

@@ -41,14 +41,15 @@
         @endsection
         <div class="row">
             <!-- Card -->
-            @foreach ($Balances as $item)
+            @foreach ($Balances as $index => $item)
                 <div class="col-xl-4 col-lg-4 col-md-6 mb-3">
                     <div class="card employee-card">
                         <div class="card-body">
 
                             <div class="d-flex align-employees-center mb-2">
-                                <img src="https://demo.workdo.io/hrm/storage/media/avatars/avatar-3.png"
-                                    class="rounded-circle mr-2">
+                                <img src="https://randomuser.me/api/portraits/men/{{ $index }}.jpg"
+                                    class="rounded-circle mr-2" width="100" height="100"
+                                    alt="Employee {{ $index }}">
                                 <div>
                                     <h6 class="mb-0 font-weight-bold">{{ $item->employee->name }}</h6>
                                     <span class="badge badge-soft-primary">{{ $item->employee->code }}</span>

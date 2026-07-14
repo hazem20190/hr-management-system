@@ -18,12 +18,12 @@ class Branch extends Model
 
     public function departments(): HasMany
     {
-        return $this->hasMany(Department::class, 'department_id', 'id');
+        return $this->hasMany(Department::class, 'branch_id', 'id');
     }
 
     public function designations(): HasMany
     {
-        return $this->hasMany(Designation::class, 'designation_id', 'id');
+        return $this->hasMany(Designation::class, 'branch_id', 'id');
     }
 
     public function employees(): HasMany

@@ -22,6 +22,7 @@ return Application::configure(basePath: dirname(__DIR__))
             __DIR__ . '/../routes/training.php',
             __DIR__ . '/../routes/payroll.php',
             __DIR__ . '/../routes/asset.php',
+            __DIR__ . '/../routes/docs.php',
 
         ],
         commands: __DIR__ . '/../routes/console.php',

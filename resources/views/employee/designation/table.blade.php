@@ -5,6 +5,7 @@
             <tr>
                 <th style="width:60px">{{ translate('SL.No.') }}</th>
                 <th>{{ translate('name') }}</th>
+                <th>{{ translate('Department') }}</th>
                 <th>{{ translate('Status') }}</th>
                 <th class="text-right action-col">{{ translate('Action') }}</th>
             </tr>
@@ -18,6 +19,12 @@
                         <td>{{ $loop->iteration }}</td>
                     @endif
                     <td>{{ $item->name }}</td>
+                    <td>
+                        <p>{{ $item->department?->name ?? 'N/A' }}</p>
+                        <p class="muted font-12">Branch: {{ $item->branch?->name ?? 'N/A' }}</p>
+
+
+                    </td>
                     <td>
                         @if ($item->status == 'active')
                             <span class="badge badge-success mr-1">{{ translate('Active') }}</span>

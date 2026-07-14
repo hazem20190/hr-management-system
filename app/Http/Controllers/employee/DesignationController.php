@@ -12,7 +12,7 @@ class DesignationController extends Controller
 {
     public function list(Request $request)
     {
-        $query = Designation::orderBy('created_at', 'desc');
+        $query = Designation::with('branch', 'department')->orderBy('created_at', 'desc');
 
         if ($request->show_all) {
             $Designations = $query->get();
@@ -43,7 +43,7 @@ class DesignationController extends Controller
 
     public function table(Request $request)
     {
-        $query = Designation::query();
+        $query = Designation::with('branch', 'department');
 
         if ($request->show_all) {
             $Designations = $query->get();
@@ -93,7 +93,7 @@ class DesignationController extends Controller
         $departments = Department::all();
         $id = $request->id ?? null;
         if (isset($id)) {
-            $Designation = Designation::with(['branch','department'])->findOrFail($id);
+            $Designation = Designation::with(['branch', 'department'])->findOrFail($id);
             return view('employee.Designation.form', compact(['Designation', 'branches', 'departments']));
         }
         return view('employee.Designation.form', compact(['branches', 'departments']));

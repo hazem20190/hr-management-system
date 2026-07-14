@@ -6,7 +6,6 @@
         <div class="card-body row menu-list" id="sidebar-menu" style="min-height:75vh">
             <div class="col-sm-3 ">
                 <ul class="metismenu report_menu" id="side-menu">
-
                     <li>
                         <a href="{{ route('employee_master.shift.list') }}" class="nav_link">
                             {{ translate('Shift') }}<span class="menu-arrow"></span>
