@@ -1,60 +1,60 @@
 @extends('docs.main')
-@section('title', 'Performance')
+@section('title', 'Training')
 @section('content')
     <main class="col-lg-9 col-xl-10">
 
         <div class="main-content">
 
-            <h1 class="fw-bold display-4">{{ translate('Performance') }}</h1>
+            <h1 class="fw-bold display-4">{{ translate('Training') }}</h1>
             <div class="mx-3">
                 <p class="text-secondary">
-                    {{ translate('The Performance module enables organizations to define performance indicators, manage employee goals, conduct review cycles, and evaluate employee performance through a structured appraisal process.') }}
+                    {{ translate('The Training module enables organizations to define training types, create training programs, conduct assessments, manage training sessions, and track employee participation in training activities.') }}
                 </p>
                 <h6 class="fw-bold">{{ translate('Contents') }}</h6>
                 <ul>
-                    <li class="text-primary"><a href="#indicator-categories">{{ translate('Indicator Categories') }}</a></li>
-                    <li class="text-primary"><a href="#indicators">{{ translate('Indicators') }}</a></li>
-                    <li class="text-primary"><a href="#goal-types">{{ translate('Goal Types') }}</a></li>
-                    <li class="text-primary"><a href="#goals">{{ translate('Goals') }}</a></li>
-                    <li class="text-primary"><a href="#review-cycles">{{ translate('Review Cycles') }}</a></li>
-                    <li class="text-primary"><a href="#employee-reviews">{{ translate('Employee Reviews') }}</a></li>
+                    <li class="text-primary"><a href="#training-types">{{ translate('Training Types') }}</a></li>
+                    <li class="text-primary"><a href="#training-programs">{{ translate('Training Programs') }}</a></li>
+                    <li class="text-primary"><a href="#training-assessments">{{ translate('Training Assessments') }}</a>
+                    </li>
+                    <li class="text-primary"><a href="#training-sessions">{{ translate('Training Sessions') }}</a></li>
+                    <li class="text-primary"><a href="#employee-trainings">{{ translate('Employee Trainings') }}</a></li>
                 </ul>
             </div>
 
-            <section id="indicator-categories">
-                <h2 class="fw-bold mt-5">{{ translate('Indicator Categories') }}</h2>
+            <section id="training-types">
+                <h2 class="fw-bold mt-5">{{ translate('Training Types') }}</h2>
                 <div class="mx-3">
                     <h5 class="fw-bold">{{ translate('Overview') }}</h5>
                     <p class="mx-2 text-secondary">
-                        {{ translate('Indicator Categories group performance indicators into logical sections such as quality, productivity, or communication.') }}
+                        {{ translate('Training Types categorize training programs into logical groups such as technical, soft skills, compliance, or leadership development.') }}
                     </p>
 
                     <h5>{{ translate('Features') }}</h5>
                     <ul>
-                        <li class="text-secondary">{{ translate('View all indicator categories') }}</li>
-                        <li class="text-secondary">{{ translate('Create a new category') }}</li>
-                        <li class="text-secondary">{{ translate('Edit existing categories') }}</li>
-                        <li class="text-secondary">{{ translate('Delete unused categories') }}</li>
+                        <li class="text-secondary">{{ translate('View all training types') }}</li>
+                        <li class="text-secondary">{{ translate('Create a new training type') }}</li>
+                        <li class="text-secondary">{{ translate('Edit existing training types') }}</li>
+                        <li class="text-secondary">{{ translate('Delete unused training types') }}</li>
                     </ul>
 
                     <div class="card">
                         <div class="card-body">
                             <p class="card-text">
                                 {{ translate('Navigate to ') }} <a
-                                    href="#">https://yourdomain.com/performance/indicator_category/list</a>
+                                    href="#">https://yourdomain.com/training/training_type/list</a>
                                 <br>
                                 {{ translate('Or click to ') }}
-                                <b>{{ translate('Performance → Indicator Categories') }}</b>
+                                <b>{{ translate('Training → Training Type') }}</b>
                                 {{ translate('from the main menu') }}
                             </p>
                         </div>
 
-                        <img src="{{ main_path() . asset('docs/img/Indicator-Category.png') }}" class="card-img-top"
-                            alt="Indicator Categories screen">
+                        <img src="{{ main_path() . asset('docs/img/Training-Type.png') }}" class="card-img-top"
+                            alt="Training Types screen">
 
                         <div class="card-footer bg-white border-0">
                             <p class="mb-0 text-secondary">
-                                {{ translate('Use this section to organize performance indicators into categories that match your evaluation framework.') }}
+                                {{ translate('Use this section to organize training programs by type to make them easier to manage and search.') }}
                             </p>
                         </div>
                     </div>
@@ -64,98 +64,49 @@
                             <i class="fa fa-info-circle me-2"></i>{{ translate('Note') }}
                         </h5>
                         <ul class="text-secondary">
-                            <li>{{ translate('Good category structure helps make evaluations clearer and easier to manage.') }}
+                            <li>{{ translate('A well-organized training type structure helps employees find relevant programs quickly.') }}
                             </li>
-                            <li>{{ translate('Categories should reflect the main focus areas of employee performance.') }}
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </section>
-
-            <section id="indicators" class="mt-5">
-                <h2 class="fw-bold mt-5">{{ translate('Indicators') }}</h2>
-                <div class="mx-3">
-                    <h5 class="fw-bold">{{ translate('Overview') }}</h5>
-                    <p class="mx-2 text-secondary">
-                        {{ translate('Indicators define the specific measures used to evaluate employee performance, such as punctuality, quality of work, or collaboration.') }}
-                    </p>
-
-                    <h5>{{ translate('Features') }}</h5>
-                    <ul>
-                        <li class="text-secondary">{{ translate('Create new performance indicators') }}</li>
-                        <li class="text-secondary">{{ translate('Edit existing indicators') }}</li>
-                        <li class="text-secondary">{{ translate('Assign indicators to categories') }}</li>
-                        <li class="text-secondary">{{ translate('Remove indicators that are no longer needed') }}</li>
-                    </ul>
-
-                    <div class="card">
-                        <div class="card-body">
-                            <p class="card-text">
-                                {{ translate('Navigate to ') }} <a
-                                    href="#">https://yourdomain.com/performance/indicator/list</a>
-                                <br>
-                                {{ translate('Or click to ') }} <b>{{ translate('Performance → Indicators') }}</b>
-                                {{ translate('from the main menu') }}
-                            </p>
-                        </div>
-
-                        <img src="{{ main_path() . asset('docs/img/Indicator.png') }}" class="card-img-top"
-                            alt="Indicators screen">
-
-                        <div class="card-footer bg-white border-0">
-                            <p class="mb-0 text-secondary">
-                                {{ translate('Use this page to define the individual measures that will be used during performance reviews.') }}
-                            </p>
-                        </div>
-                    </div>
-
-                    <div class="callout callout-primary rounded">
-                        <h5 class="fw-bold text-primary">
-                            <i class="fa fa-info-circle me-2"></i>{{ translate('Note') }}
-                        </h5>
-                        <ul class="text-secondary">
-                            <li>{{ translate('Each indicator should be clear and measurable.') }}</li>
-                            <li>{{ translate('Well-defined indicators improve the fairness of performance evaluations.') }}
+                            <li>{{ translate('Types should reflect the main categories of training offered in your organization.') }}
                             </li>
                         </ul>
                     </div>
                 </div>
             </section>
 
-            <section id="goal-types" class="mt-5">
-                <h2 class="fw-bold mt-5">{{ translate('Goal Types') }}</h2>
+            <section id="training-programs" class="mt-5">
+                <h2 class="fw-bold mt-5">{{ translate('Training Programs') }}</h2>
                 <div class="mx-3">
                     <h5 class="fw-bold">{{ translate('Overview') }}</h5>
                     <p class="mx-2 text-secondary">
-                        {{ translate('Goal Types classify the different kinds of objectives employees can work toward, such as personal goals or team goals.') }}
+                        {{ translate('Training Programs define the specific courses or learning activities offered to employees, including details such as description, duration, and associated training type.') }}
                     </p>
 
                     <h5>{{ translate('Features') }}</h5>
                     <ul>
-                        <li class="text-secondary">{{ translate('View all goal types') }}</li>
-                        <li class="text-secondary">{{ translate('Create a new goal type') }}</li>
-                        <li class="text-secondary">{{ translate('Edit an existing goal type') }}</li>
-                        <li class="text-secondary">{{ translate('Remove outdated goal types') }}</li>
+                        <li class="text-secondary">{{ translate('View all training programs') }}</li>
+                        <li class="text-secondary">{{ translate('Create new training programs') }}</li>
+                        <li class="text-secondary">{{ translate('Edit existing programs') }}</li>
+                        <li class="text-secondary">{{ translate('Assign training types to programs') }}</li>
+                        <li class="text-secondary">{{ translate('Remove programs that are no longer offered') }}</li>
                     </ul>
 
                     <div class="card">
                         <div class="card-body">
                             <p class="card-text">
                                 {{ translate('Navigate to ') }} <a
-                                    href="#">https://yourdomain.com/performance/goal_type/list</a>
+                                    href="#">https://yourdomain.com/training/training_program/list</a>
                                 <br>
-                                {{ translate('Or click to ') }} <b>{{ translate('Performance → Goal Types') }}</b>
+                                {{ translate('Or click to ') }} <b>{{ translate('Training → Training Program') }}</b>
                                 {{ translate('from the main menu') }}
                             </p>
                         </div>
 
-                        <img src="{{ main_path() . asset('docs/img/Goal-Type.png') }}" class="card-img-top"
-                            alt="Goal Types screen">
+                        <img src="{{ main_path() . asset('docs/img/Training-Program.png') }}" class="card-img-top"
+                            alt="Training Programs screen">
 
                         <div class="card-footer bg-white border-0">
                             <p class="mb-0 text-secondary">
-                                {{ translate('Use this section to define the categories of goals employees can set.') }}
+                                {{ translate('Use this page to create and manage the training courses available to employees.') }}
                             </p>
                         </div>
                     </div>
@@ -165,46 +116,48 @@
                             <i class="fa fa-info-circle me-2"></i>{{ translate('Note') }}
                         </h5>
                         <ul class="text-secondary">
-                            <li>{{ translate('Goal types should match the organization’s business priorities.') }}</li>
-                            <li>{{ translate('They help keep goals consistent across teams.') }}</li>
+                            <li>{{ translate('Programs should include clear descriptions and expected outcomes.') }}</li>
+                            <li>{{ translate('Well-defined programs make it easier for employees to choose relevant training.') }}
+                            </li>
                         </ul>
                     </div>
                 </div>
             </section>
 
-            <section id="goals" class="mt-5">
-                <h2 class="fw-bold mt-5">{{ translate('Goals') }}</h2>
+            <section id="training-assessments" class="mt-5">
+                <h2 class="fw-bold mt-5">{{ translate('Training Assessments') }}</h2>
                 <div class="mx-3">
                     <h5 class="fw-bold">{{ translate('Overview') }}</h5>
                     <p class="mx-2 text-secondary">
-                        {{ translate('Goals represent the objectives employees work toward during a review period and are used to measure progress and achievement.') }}
+                        {{ translate('Training Assessments allow administrators to create evaluation forms to measure employee understanding and knowledge after completing a training program.') }}
                     </p>
 
                     <h5>{{ translate('Features') }}</h5>
                     <ul>
-                        <li class="text-secondary">{{ translate('Create employee goals') }}</li>
-                        <li class="text-secondary">{{ translate('Track progress toward goals') }}</li>
-                        <li class="text-secondary">{{ translate('Update goals when business priorities change') }}</li>
-                        <li class="text-secondary">{{ translate('Review completed goals') }}</li>
+                        <li class="text-secondary">{{ translate('View all training assessments') }}</li>
+                        <li class="text-secondary">{{ translate('Create new assessments') }}</li>
+                        <li class="text-secondary">{{ translate('Edit existing assessments') }}</li>
+                        <li class="text-secondary">{{ translate('Define assessment questions') }}</li>
+                        <li class="text-secondary">{{ translate('Remove assessments no longer in use') }}</li>
                     </ul>
 
                     <div class="card">
                         <div class="card-body">
                             <p class="card-text">
                                 {{ translate('Navigate to ') }} <a
-                                    href="#">https://yourdomain.com/performance/goal/list</a>
+                                    href="#">https://yourdomain.com/training/training_assessment/list</a>
                                 <br>
-                                {{ translate('Or click to ') }} <b>{{ translate('Performance → Goals') }}</b>
+                                {{ translate('Or click to ') }} <b>{{ translate('Training → Training Assessment') }}</b>
                                 {{ translate('from the main menu') }}
                             </p>
                         </div>
 
-                        <img src="{{ main_path() . asset('docs/img/Goal.png') }}" class="card-img-top"
-                            alt="Goals screen">
+                        <img src="{{ main_path() . asset('docs/img/Training-Assessment.png') }}" class="card-img-top"
+                            alt="Training Assessments screen">
 
                         <div class="card-footer bg-white border-0">
                             <p class="mb-0 text-secondary">
-                                {{ translate('Use this page to define goals and follow employee progress over time.') }}
+                                {{ translate('Use this section to design assessments that evaluate the effectiveness of training programs.') }}
                             </p>
                         </div>
                     </div>
@@ -214,46 +167,49 @@
                             <i class="fa fa-info-circle me-2"></i>{{ translate('Note') }}
                         </h5>
                         <ul class="text-secondary">
-                            <li>{{ translate('Goals should be realistic and aligned with team objectives.') }}</li>
-                            <li>{{ translate('Regular updates help keep performance discussions meaningful.') }}</li>
+                            <li>{{ translate('Assessments help measure how well employees have understood the training material.') }}
+                            </li>
+                            <li>{{ translate('Well-designed assessments provide valuable feedback for improving future programs.') }}
+                            </li>
                         </ul>
                     </div>
                 </div>
             </section>
 
-            <section id="review-cycles" class="mt-5">
-                <h2 class="fw-bold mt-5">{{ translate('Review Cycles') }}</h2>
+            <section id="training-sessions" class="mt-5">
+                <h2 class="fw-bold mt-5">{{ translate('Training Sessions') }}</h2>
                 <div class="mx-3">
                     <h5 class="fw-bold">{{ translate('Overview') }}</h5>
                     <p class="mx-2 text-secondary">
-                        {{ translate('Review Cycles organize the timing of evaluations and determine when performance reviews are conducted.') }}
+                        {{ translate('Training Sessions represent scheduled instances of training programs, including date, time, location, trainer, and enrolled participants.') }}
                     </p>
 
                     <h5>{{ translate('Features') }}</h5>
                     <ul>
-                        <li class="text-secondary">{{ translate('Create a review cycle') }}</li>
-                        <li class="text-secondary">{{ translate('Set the cycle period') }}</li>
-                        <li class="text-secondary">{{ translate('Manage review schedules') }}</li>
-                        <li class="text-secondary">{{ translate('Track completed and ongoing cycles') }}</li>
+                        <li class="text-secondary">{{ translate('View all training sessions') }}</li>
+                        <li class="text-secondary">{{ translate('Schedule new training sessions') }}</li>
+                        <li class="text-secondary">{{ translate('Update session details') }}</li>
+                        <li class="text-secondary">{{ translate('Enroll employees in sessions') }}</li>
+                        <li class="text-secondary">{{ translate('Cancel or reschedule sessions') }}</li>
                     </ul>
 
                     <div class="card">
                         <div class="card-body">
                             <p class="card-text">
                                 {{ translate('Navigate to ') }} <a
-                                    href="#">https://yourdomain.com/performance/review_cycle/list</a>
+                                    href="#">https://yourdomain.com/training/training_session/list</a>
                                 <br>
-                                {{ translate('Or click to ') }} <b>{{ translate('Performance → Review Cycles') }}</b>
+                                {{ translate('Or click to ') }} <b>{{ translate('Training → Training Session') }}</b>
                                 {{ translate('from the main menu') }}
                             </p>
                         </div>
 
-                        <img src="{{ main_path() . asset('docs/img/Review-Cycle.png') }}" class="card-img-top"
-                            alt="Review Cycles screen">
+                        <img src="{{ main_path() . asset('docs/img/Training-Session.png') }}" class="card-img-top"
+                            alt="Training Sessions screen">
 
                         <div class="card-footer bg-white border-0">
                             <p class="mb-0 text-secondary">
-                                {{ translate('Use this page to plan and manage the evaluation period for employees.') }}
+                                {{ translate('Use this page to schedule and manage the delivery of training programs to employees.') }}
                             </p>
                         </div>
                     </div>
@@ -263,47 +219,49 @@
                             <i class="fa fa-info-circle me-2"></i>{{ translate('Note') }}
                         </h5>
                         <ul class="text-secondary">
-                            <li>{{ translate('Review cycles should be scheduled in advance to avoid delays.') }}</li>
-                            <li>{{ translate('They help keep appraisals consistent and organized.') }}</li>
+                            <li>{{ translate('Sessions should be scheduled in advance with clear dates and locations.') }}
+                            </li>
+                            <li>{{ translate('Proper session management ensures employees can plan and attend training effectively.') }}
+                            </li>
                         </ul>
                     </div>
                 </div>
             </section>
 
-            <section id="employee-reviews" class="mt-5">
-                <h2 class="fw-bold mt-5">{{ translate('Employee Reviews') }}</h2>
+            <section id="employee-trainings" class="mt-5">
+                <h2 class="fw-bold mt-5">{{ translate('Employee Trainings') }}</h2>
                 <div class="mx-3">
                     <h5 class="fw-bold">{{ translate('Overview') }}</h5>
                     <p class="mx-2 text-secondary">
-                        {{ translate('Employee Reviews capture the final evaluation results for each employee, based on goals and indicators.') }}
+                        {{ translate('Employee Trainings track the enrollment, attendance, and completion status of employees in training programs and sessions.') }}
                     </p>
 
                     <h5>{{ translate('Features') }}</h5>
                     <ul>
-                        <li class="text-secondary">{{ translate('View employee review records') }}</li>
-                        <li class="text-secondary">{{ translate('Create or update reviews') }}</li>
-                        <li class="text-secondary">{{ translate('Track review outcomes') }}</li>
-                        <li class="text-secondary">
-                            {{ translate('Support decision-making for promotions or development') }}</li>
+                        <li class="text-secondary">{{ translate('View employee training records') }}</li>
+                        <li class="text-secondary">{{ translate('Enroll employees in training programs') }}</li>
+                        <li class="text-secondary">{{ translate('Track attendance and completion status') }}</li>
+                        <li class="text-secondary">{{ translate('Record training results and scores') }}</li>
+                        <li class="text-secondary">{{ translate('Generate training history reports') }}</li>
                     </ul>
 
                     <div class="card">
                         <div class="card-body">
                             <p class="card-text">
                                 {{ translate('Navigate to ') }} <a
-                                    href="#">https://yourdomain.com/performance/employee_review/list</a>
+                                    href="#">https://yourdomain.com/training/employee_training/list</a>
                                 <br>
-                                {{ translate('Or click to ') }} <b>{{ translate('Performance → Employee Reviews') }}</b>
+                                {{ translate('Or click to ') }} <b>{{ translate('Training → Employee Training') }}</b>
                                 {{ translate('from the main menu') }}
                             </p>
                         </div>
 
-                        <img src="{{ main_path() . asset('docs/img/Employees-Review.png') }}" class="card-img-top"
-                            alt="Employee Reviews screen">
+                        <img src="{{ main_path() . asset('docs/img/Employee-Training.png') }}" class="card-img-top"
+                            alt="Employee Trainings screen">
 
                         <div class="card-footer bg-white border-0">
                             <p class="mb-0 text-secondary">
-                                {{ translate('Use this section to record final evaluation results for employees after each review cycle.') }}
+                                {{ translate('Use this section to manage employee participation and track training completion across the organization.') }}
                             </p>
                         </div>
                     </div>
@@ -313,8 +271,9 @@
                             <i class="fa fa-info-circle me-2"></i>{{ translate('Note') }}
                         </h5>
                         <ul class="text-secondary">
-                            <li>{{ translate('Reviews should be based on documented goals and indicators.') }}</li>
-                            <li>{{ translate('Accurate review records support fair employee development decisions.') }}
+                            <li>{{ translate('Accurate training records support employee development and career planning.') }}
+                            </li>
+                            <li>{{ translate('Regular tracking helps ensure training goals are being met across teams.') }}
                             </li>
                         </ul>
                     </div>

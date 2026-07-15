@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Jul 12, 2026 at 12:09 PM
+-- Generation Time: Jul 15, 2026 at 04:19 AM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.4.13
 
@@ -51,7 +51,10 @@ CREATE TABLE `announcements` (
 
 INSERT INTO `announcements` (`id`, `name`, `category`, `description`, `content`, `start_date`, `end_date`, `document_path`, `featured_announcement`, `high_priority`, `company_wide_announcement`, `branch_id`, `department_id`, `created_at`, `updated_at`) VALUES
 (1, 'Brock Mcintyre', 'company_news', 'Omnis consequat Aut', 'Qui rerum ut volupta', '2026-05-19', '2026-05-28', 'organization_structure/Documents/uMdRBjyXTCAw68ZVw4jyLw6Kkrm7VcmEQ16z6EGf.png', 1, 1, 1, NULL, NULL, '2026-05-19 18:41:30', '2026-05-19 19:17:31'),
-(2, 'Amber Wong', 'events', 'Est id commodo molli', 'Officia et et vitae', '2026-05-19', '2026-05-20', NULL, 1, 1, 0, 1, 2, '2026-05-19 19:21:27', '2026-05-19 19:21:27');
+(2, 'Amber Wong', 'events', 'Est id commodo molli', 'Officia et et vitae', '2026-05-19', '2026-05-20', NULL, 1, 1, 0, 1, 2, '2026-05-19 19:21:27', '2026-05-19 19:21:27'),
+(3, 'Welcome to New Financial Year 2027', 'company_news', 'Important updates and goals for the new financial year', 'Dear Team, As we begin the new financial year, we are excited to share our strategic goals and initiatives. This year, we focus on innovation, employee development, and sustainable growth. We have planned several training programs, team building activities, and performance improvement initiatives. Your dedication and hard work are the foundation of our success. Let us work together to achieve new milestones and create a positive impact in our industry.', '2026-12-20', '2027-01-03', NULL, 1, 1, 0, 6, 1, '2026-07-14 01:44:07', '2026-07-14 01:44:07'),
+(4, 'Updated Employee Handbook and Policies', 'policy_updates', 'Important changes to company policies and procedures', 'We have updated our Employee Handbook to reflect current best practices and regulatory requirements. Key changes include updated leave policies, remote work guidelines, performance evaluation criteria, and code of conduct. All employees are required to review the updated handbook and acknowledge receipt. The new policies are effective immediately. Please contact HR department for any clarifications or questions regarding the policy changes.', '2026-07-14', '2026-07-31', NULL, 1, 1, 1, NULL, NULL, '2026-07-14 01:45:24', '2026-07-14 01:45:24'),
+(5, 'New Employee Benefits Program Launch', 'hr', 'Enhanced benefits package for all employees', 'We are pleased to announce the launch of our enhanced employee benefits program. New benefits include expanded health insurance coverage, flexible spending accounts, professional development allowances, and wellness programs. The program also includes mental health support, childcare assistance, and transportation allowances. Enrollment is mandatory for all eligible employees. Detailed information and enrollment forms are available on the employee portal.', '2026-08-01', '2026-08-31', NULL, 1, 1, 1, NULL, NULL, '2026-07-14 01:46:49', '2026-07-14 01:46:49');
 
 -- --------------------------------------------------------
 
@@ -121,9 +124,9 @@ CREATE TABLE `assets` (
 
 INSERT INTO `assets` (`id`, `name`, `asset_type_id`, `serial_number`, `code`, `purchase_date`, `purchase_cost`, `status`, `condition`, `description`, `location`, `supplier`, `warranty_information`, `warranty_exp_date`, `image`, `document`, `depreciation`, `useful_life`, `salvage_value`, `created_at`, `updated_at`) VALUES
 (1, 'TP-Link Wireless Router', 1, 'TP001', 'NET002', '2025-02-10', 8000.00, 'available', 'good', 'Standard Network Equipment for business operations', 'Main Office', 'Tech Solutions Pvt Ltd', '2 Year Manufacturer Warranty', '2028-01-01', 'asset/image/MgDJftumbtMFK0NOqWR8KSFwlqUmmX0UGCIsqWuK.png', 'asset/document/UpgPw3SMsDVLTXH7r3ZxGZXOhxe71aOgR4dr2CH5.pdf', 'straight_line', 5, 800.00, '2026-06-14 10:21:41', '2026-06-16 10:57:24'),
-(2, 'Honda City 2022', 2, 'HC001', 'VEH002', '2025-05-01', 1800000.00, 'available', 'good', 'Standard Vehicles for business operations', 'Main Office', 'Tech Solutions Pvt Ltd', '2 Year Manufacturer Warranty', '2027-05-01', NULL, NULL, 'reducing_balance', 20, 500000.00, '2026-06-17 05:35:25', '2026-06-17 05:35:25'),
+(2, 'Honda City 2022', 2, 'HC001', 'VEH002', '2025-05-01', 1800000.00, 'under_maintenance', 'good', 'Standard Vehicles for business operations', 'Main Office', 'Tech Solutions Pvt Ltd', '2 Year Manufacturer Warranty', '2027-05-01', NULL, NULL, 'reducing_balance', 20, 500000.00, '2026-06-17 05:35:25', '2026-07-15 00:27:28'),
 (3, 'Conference Table 12-Seater', 3, 'FU003', 'FUR003', '2024-09-01', 35000.00, 'under_maintenance', 'fair', 'Standard Furniture for business operations', 'Main Office', 'Tech Solutions Pvt Ltd', '1 Year Manufacturer Warranty', '2025-09-01', NULL, NULL, 'straight_line', 5, 2000.00, '2026-06-17 12:15:45', '2026-06-17 12:15:45'),
-(4, 'Brother MFC Scanner', 4, 'BR001', 'OFF003', '2025-08-05', 35000.00, 'available', 'good', 'Standard Office Equipment for business operations', 'Main Office', 'Tech Solutions Pvt Ltd', '2 Year Manufacturer Warranty', '2026-08-05', NULL, NULL, 'reducing_balance', 8, 1500.00, '2026-06-17 13:04:04', '2026-06-17 13:04:04');
+(4, 'Brother MFC Scanner', 4, 'BR001', 'OFF003', '2025-08-05', 35000.00, 'assigned', 'good', 'Standard Office Equipment for business operations', 'Main Office', 'Tech Solutions Pvt Ltd', '2 Year Manufacturer Warranty', '2026-08-05', NULL, NULL, 'reducing_balance', 8, 1500.00, '2026-06-17 13:04:04', '2026-07-15 00:24:01');
 
 -- --------------------------------------------------------
 
@@ -154,7 +157,8 @@ INSERT INTO `asset_assignments` (`id`, `asset_id`, `employee_id`, `checkout_date
 (1, 1, 1, '2026-06-14', '2026-06-16', 'good', NULL, '2026-06-17', 'good', NULL, '2026-06-14 12:59:07', '2026-06-14 13:54:32'),
 (2, 1, 2, '2026-06-16', '2026-06-17', 'good', NULL, '2026-06-17', 'good', NULL, '2026-06-15 18:29:31', '2026-06-15 18:29:50'),
 (3, 1, 1, '2026-06-16', '2026-06-17', 'good', NULL, '2026-06-17', 'good', NULL, '2026-06-16 05:40:15', '2026-06-16 05:40:47'),
-(4, 1, 1, '2026-06-16', '2026-06-18', 'good', NULL, '2026-06-16', 'good', NULL, '2026-06-16 07:58:24', '2026-06-16 10:57:24');
+(4, 1, 1, '2026-06-16', '2026-06-18', 'good', NULL, '2026-06-16', 'good', NULL, '2026-06-16 07:58:24', '2026-06-16 10:57:24'),
+(5, 4, 4, '2026-07-15', '2026-07-17', 'good', NULL, NULL, NULL, NULL, '2026-07-15 00:24:01', '2026-07-15 00:24:01');
 
 -- --------------------------------------------------------
 
@@ -184,7 +188,8 @@ INSERT INTO `asset_maintenances` (`id`, `asset_id`, `maintenance_type`, `start_d
 (1, 1, 'repair', '2026-06-16', '2026-06-17', '2026-06-16', 500.00, 'sdwsd', 'aaa', '2026-06-15 22:12:34', '2026-06-15 22:21:43'),
 (2, 1, 'preventive', '2026-06-17', '2026-06-18', '2026-06-16', 555.00, 'aaaa', 'aaa', '2026-06-15 22:26:18', '2026-06-15 22:27:01'),
 (3, 1, 'calibration', '2026-06-18', '2026-06-19', '2026-06-16', 777.00, 'www', 'eee', '2026-06-15 22:46:46', '2026-06-15 22:48:59'),
-(4, 1, 'repair', '2026-06-16', '2026-06-17', '2026-06-16', 500.00, 'gfdglfdgf', 'fddfhf', '2026-06-16 05:41:25', '2026-06-16 05:41:49');
+(4, 1, 'repair', '2026-06-16', '2026-06-17', '2026-06-16', 500.00, 'gfdglfdgf', 'fddfhf', '2026-06-16 05:41:25', '2026-06-16 05:41:49'),
+(5, 2, 'repair', '2026-07-16', '2026-07-23', NULL, 5000.00, 'Replace Oil', 'Tech Solutions Pvt Ltd', '2026-07-15 00:27:28', '2026-07-15 00:27:28');
 
 -- --------------------------------------------------------
 
@@ -265,7 +270,12 @@ CREATE TABLE `awards` (
 --
 
 INSERT INTO `awards` (`id`, `employee_id`, `award_type_id`, `award_date`, `gift`, `description`, `certificate_path`, `photo_path`, `created_at`, `updated_at`) VALUES
-(1, 8, 2, '2026-05-11', 'In ex incididunt ut', 'Necessitatibus paria', NULL, NULL, '2026-05-11 17:44:01', '2026-05-11 17:44:01');
+(1, 8, 2, '2026-05-11', 'In ex incididunt ut', 'Necessitatibus paria', NULL, NULL, '2026-05-11 17:44:01', '2026-05-11 17:44:01'),
+(3, 2, 1, '2026-07-14', 'Dinner Voucher', NULL, NULL, NULL, '2026-07-14 04:38:04', '2026-07-14 04:38:04'),
+(4, 1, 2, '2026-07-01', 'Plaque', NULL, NULL, NULL, '2026-07-14 04:54:01', '2026-07-14 04:54:01'),
+(5, 11, 6, '2026-07-16', 'Medal', NULL, NULL, NULL, '2026-07-14 04:55:19', '2026-07-14 04:55:19'),
+(6, 6, 6, '2026-07-30', 'Gift Voucher', NULL, NULL, NULL, '2026-07-14 04:57:06', '2026-07-14 04:57:06'),
+(7, 9, 3, '2026-07-28', 'Bonus Cash', NULL, NULL, NULL, '2026-07-14 04:57:49', '2026-07-14 04:57:49');
 
 -- --------------------------------------------------------
 
@@ -289,7 +299,10 @@ CREATE TABLE `award_types` (
 INSERT INTO `award_types` (`id`, `name`, `description`, `status`, `created_at`, `updated_at`) VALUES
 (1, 'Employee of the Month', 'Outstanding performance and dedication award', 'active', '2026-05-11 01:05:49', '2026-05-11 01:05:49'),
 (2, 'Employee of the Year', 'Annual recognition for exceptional contributions, consistent excellence, and outstanding dedication throughout the year', 'active', '2026-05-11 01:06:11', '2026-05-11 01:06:11'),
-(3, 'Excellence Award', 'Excellence in quality, innovation, and standards', 'active', '2026-05-11 01:06:35', '2026-05-11 01:06:35');
+(3, 'Excellence Award', 'Excellence in quality, innovation, and standards', 'active', '2026-05-11 01:06:35', '2026-05-11 01:06:35'),
+(4, 'Innovation Award', 'Recognition for outstanding creative thinking, impactful innovative solutions, and continuous contributions toward improving processes, driving efficiency, and fostering a culture of innovation within the organization', 'active', '2026-07-14 01:23:00', '2026-07-14 01:23:00'),
+(5, 'Leadership Award', 'Recognition for exceptional leadership and team guidance', 'active', '2026-07-14 01:23:15', '2026-07-14 01:23:15'),
+(6, 'Customer Service Award', 'Recognition for outstanding customer service, consistently high client satisfaction, and excellence in building and maintaining strong, long-term customer relationships through professionalism, responsiveness, and care', 'active', '2026-07-14 01:23:31', '2026-07-14 01:23:31');
 
 -- --------------------------------------------------------
 
@@ -365,7 +378,13 @@ CREATE TABLE `branches` (
 INSERT INTO `branches` (`id`, `name`, `status`, `created_at`, `updated_at`) VALUES
 (1, 'Main Office', 'active', '2026-05-11 19:55:21', '2026-05-11 19:55:21'),
 (2, 'Downtown Branch', 'active', '2026-05-11 19:55:21', '2026-05-11 19:55:21'),
-(3, 'North Branch', 'active', '2026-05-11 19:55:21', '2026-05-11 19:55:21');
+(3, 'North Branch', 'active', '2026-05-11 19:55:21', '2026-05-11 19:55:21'),
+(4, 'City Center', 'active', '2026-07-14 00:34:08', '2026-07-14 00:34:08'),
+(5, 'Business Park', 'active', '2026-07-14 00:34:16', '2026-07-14 00:34:16'),
+(6, 'Corporate Center', 'active', '2026-07-14 00:34:25', '2026-07-14 00:34:25'),
+(7, 'West Branch', 'active', '2026-07-14 00:34:35', '2026-07-14 00:34:35'),
+(8, 'East Branch', 'active', '2026-07-14 00:34:45', '2026-07-14 00:34:45'),
+(9, 'South Branch', 'active', '2026-07-14 00:35:02', '2026-07-14 00:35:02');
 
 -- --------------------------------------------------------
 
@@ -389,7 +408,37 @@ INSERT INTO `branch_holiday` (`id`, `branch_id`, `holiday_id`, `created_at`, `up
 (1, 1, 2, NULL, NULL),
 (2, 2, 2, NULL, NULL),
 (3, 3, 2, NULL, NULL),
-(4, 1, 3, '2026-05-19 09:57:19', '2026-05-19 09:57:19');
+(4, 1, 3, '2026-05-19 09:57:19', '2026-05-19 09:57:19'),
+(5, 1, 4, '2026-07-14 01:33:21', '2026-07-14 01:33:21'),
+(6, 2, 4, '2026-07-14 01:33:21', '2026-07-14 01:33:21'),
+(7, 3, 4, '2026-07-14 01:33:21', '2026-07-14 01:33:21'),
+(8, 4, 4, '2026-07-14 01:33:21', '2026-07-14 01:33:21'),
+(9, 5, 4, '2026-07-14 01:33:21', '2026-07-14 01:33:21'),
+(10, 6, 4, '2026-07-14 01:33:21', '2026-07-14 01:33:21'),
+(11, 7, 4, '2026-07-14 01:33:21', '2026-07-14 01:33:21'),
+(12, 8, 4, '2026-07-14 01:33:21', '2026-07-14 01:33:21'),
+(13, 1, 5, '2026-07-14 01:34:27', '2026-07-14 01:34:27'),
+(14, 2, 5, '2026-07-14 01:34:27', '2026-07-14 01:34:27'),
+(15, 3, 5, '2026-07-14 01:34:27', '2026-07-14 01:34:27'),
+(16, 4, 5, '2026-07-14 01:34:27', '2026-07-14 01:34:27'),
+(17, 5, 5, '2026-07-14 01:34:27', '2026-07-14 01:34:27'),
+(18, 2, 6, '2026-07-14 01:35:24', '2026-07-14 01:35:24'),
+(19, 3, 6, '2026-07-14 01:35:24', '2026-07-14 01:35:24'),
+(20, 5, 6, '2026-07-14 01:35:24', '2026-07-14 01:35:24'),
+(21, 6, 6, '2026-07-14 01:35:24', '2026-07-14 01:35:24'),
+(22, 7, 6, '2026-07-14 01:35:24', '2026-07-14 01:35:24'),
+(23, 8, 6, '2026-07-14 01:35:24', '2026-07-14 01:35:24'),
+(24, 3, 7, '2026-07-14 01:36:29', '2026-07-14 01:36:29'),
+(25, 4, 7, '2026-07-14 01:36:29', '2026-07-14 01:36:29'),
+(26, 5, 7, '2026-07-14 01:36:29', '2026-07-14 01:36:29'),
+(27, 8, 7, '2026-07-14 01:36:29', '2026-07-14 01:36:29'),
+(28, 9, 7, '2026-07-14 01:36:29', '2026-07-14 01:36:29'),
+(29, 4, 8, '2026-07-14 01:37:27', '2026-07-14 01:37:27'),
+(30, 5, 8, '2026-07-14 01:37:27', '2026-07-14 01:37:27'),
+(31, 6, 8, '2026-07-14 01:37:27', '2026-07-14 01:37:27'),
+(32, 7, 8, '2026-07-14 01:37:27', '2026-07-14 01:37:27'),
+(33, 8, 8, '2026-07-14 01:37:27', '2026-07-14 01:37:27'),
+(34, 9, 8, '2026-07-14 01:37:27', '2026-07-14 01:37:27');
 
 -- --------------------------------------------------------
 
@@ -424,6 +473,13 @@ CREATE TABLE `cache` (
   `value` mediumtext NOT NULL,
   `expiration` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `cache`
+--
+
+INSERT INTO `cache` (`key`, `value`, `expiration`) VALUES
+('hr-cache-active_policy', 'O:28:\"App\\Models\\attendance\\Policy\":33:{s:13:\"\0*\0connection\";s:5:\"mysql\";s:8:\"\0*\0table\";s:8:\"policies\";s:13:\"\0*\0primaryKey\";s:2:\"id\";s:10:\"\0*\0keyType\";s:3:\"int\";s:12:\"incrementing\";b:1;s:7:\"\0*\0with\";a:0:{}s:12:\"\0*\0withCount\";a:0:{}s:19:\"preventsLazyLoading\";b:0;s:10:\"\0*\0perPage\";i:15;s:6:\"exists\";b:1;s:18:\"wasRecentlyCreated\";b:0;s:28:\"\0*\0escapeWhenCastingToString\";b:0;s:13:\"\0*\0attributes\";a:10:{s:2:\"id\";i:2;s:4:\"name\";s:26:\"Flexible Attendance Policy\";s:10:\"late_grace\";i:30;s:11:\"early_grace\";i:30;s:14:\"overtime_grace\";i:2;s:13:\"overtime_rate\";i:175;s:11:\"description\";s:86:\"Flexible attendance policy with extended grace periods for remote and flexible workers\";s:6:\"status\";s:6:\"active\";s:10:\"created_at\";s:19:\"2026-06-09 12:17:42\";s:10:\"updated_at\";s:19:\"2026-06-09 12:17:42\";}s:11:\"\0*\0original\";a:10:{s:2:\"id\";i:2;s:4:\"name\";s:26:\"Flexible Attendance Policy\";s:10:\"late_grace\";i:30;s:11:\"early_grace\";i:30;s:14:\"overtime_grace\";i:2;s:13:\"overtime_rate\";i:175;s:11:\"description\";s:86:\"Flexible attendance policy with extended grace periods for remote and flexible workers\";s:6:\"status\";s:6:\"active\";s:10:\"created_at\";s:19:\"2026-06-09 12:17:42\";s:10:\"updated_at\";s:19:\"2026-06-09 12:17:42\";}s:10:\"\0*\0changes\";a:0:{}s:11:\"\0*\0previous\";a:0:{}s:8:\"\0*\0casts\";a:0:{}s:17:\"\0*\0classCastCache\";a:0:{}s:21:\"\0*\0attributeCastCache\";a:0:{}s:13:\"\0*\0dateFormat\";N;s:10:\"\0*\0appends\";a:0:{}s:19:\"\0*\0dispatchesEvents\";a:0:{}s:14:\"\0*\0observables\";a:0:{}s:12:\"\0*\0relations\";a:0:{}s:10:\"\0*\0touches\";a:0:{}s:27:\"\0*\0relationAutoloadCallback\";N;s:26:\"\0*\0relationAutoloadContext\";N;s:10:\"timestamps\";b:1;s:13:\"usesUniqueIds\";b:0;s:9:\"\0*\0hidden\";a:0:{}s:10:\"\0*\0visible\";a:0:{}s:11:\"\0*\0fillable\";a:0:{}s:10:\"\0*\0guarded\";a:1:{i:0;s:2:\"id\";}}', 1784083438);
 
 -- --------------------------------------------------------
 
@@ -507,7 +563,10 @@ CREATE TABLE `candidate_assessments` (
 --
 
 INSERT INTO `candidate_assessments` (`id`, `candidate_id`, `user_id`, `name`, `score`, `max_score`, `status`, `date`, `comments`, `created_at`, `updated_at`) VALUES
-(1, 9, 1, 'Harding Boyer', 88, 100, 'pass', '2026-05-26', 'Non impedit iure el', '2026-05-25 19:57:13', '2026-05-25 20:01:35');
+(1, 9, 1, 'Harding Boyer', 88, 100, 'pass', '2026-05-26', 'Non impedit iure el', '2026-05-25 19:57:13', '2026-05-25 20:01:35'),
+(2, 1, 1, 'Personality Assessment', 88, 100, 'pass', '2026-07-14', NULL, '2026-07-14 07:37:25', '2026-07-14 07:37:25'),
+(3, 2, 1, 'Aptitude Test', 92, 100, 'pass', '2026-07-13', NULL, '2026-07-14 07:38:04', '2026-07-14 07:38:04'),
+(4, 10, 1, 'Presentation Skills', 45, 100, 'fail', '2026-07-13', NULL, '2026-07-14 07:38:39', '2026-07-14 07:38:39');
 
 -- --------------------------------------------------------
 
@@ -532,7 +591,10 @@ CREATE TABLE `candidate_onboardings` (
 
 INSERT INTO `candidate_onboardings` (`id`, `employee_id`, `buddy_employee_id`, `onboarding_checklist_id`, `start_date`, `status`, `created_at`, `updated_at`) VALUES
 (1, 4, 2, 3, '2026-05-27', 'in_progress', '2026-05-26 21:27:42', '2026-05-26 21:37:26'),
-(2, 4, 5, 3, '2026-05-27', 'completed', '2026-05-26 21:37:44', '2026-05-26 21:37:55');
+(2, 4, 5, 3, '2026-05-27', 'completed', '2026-05-26 21:37:44', '2026-05-26 21:37:55'),
+(3, 1, 2, 3, '2026-07-14', 'pending', '2026-07-14 08:02:32', '2026-07-14 08:02:32'),
+(4, 5, 7, 4, '2026-07-07', 'pending', '2026-07-14 08:03:21', '2026-07-14 08:03:21'),
+(5, 6, 8, 5, '2026-07-15', 'in_progress', '2026-07-14 08:03:55', '2026-07-14 08:04:06');
 
 -- --------------------------------------------------------
 
@@ -681,7 +743,7 @@ CREATE TABLE `currencies` (
 CREATE TABLE `departments` (
   `id` bigint(20) UNSIGNED NOT NULL,
   `name` varchar(255) NOT NULL,
-  `branch_id` tinyint(4) DEFAULT NULL,
+  `branch_id` bigint(20) UNSIGNED DEFAULT NULL,
   `status` enum('active','inactive') NOT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL
@@ -692,9 +754,16 @@ CREATE TABLE `departments` (
 --
 
 INSERT INTO `departments` (`id`, `name`, `branch_id`, `status`, `created_at`, `updated_at`) VALUES
-(1, 'Human Resources', 1, 'active', '2026-05-11 19:55:22', '2026-05-11 19:55:22'),
-(2, 'Information Technology', 1, 'active', '2026-05-11 19:55:22', '2026-05-11 19:55:22'),
-(3, 'Finance', 2, 'active', '2026-05-11 19:55:22', '2026-05-11 19:55:22');
+(1, 'Finance & Accounting', 6, 'active', '2026-07-14 01:04:51', '2026-07-14 01:04:51'),
+(2, 'Human Resources', 7, 'active', '2026-07-14 01:05:04', '2026-07-14 01:05:04'),
+(3, 'Information Technology', 7, 'active', '2026-07-14 01:05:15', '2026-07-14 01:05:15'),
+(4, 'Finance & Accounting', 7, 'active', '2026-07-14 01:05:28', '2026-07-14 01:05:28'),
+(5, 'Human Resources', 6, 'active', '2026-07-14 01:05:42', '2026-07-14 01:05:42'),
+(6, 'Information Technology', 6, 'active', '2026-07-14 01:05:54', '2026-07-14 01:05:54'),
+(7, 'Finance & Accounting', 5, 'active', '2026-07-14 01:06:10', '2026-07-14 01:06:10'),
+(8, 'Information Technology', 4, 'active', '2026-07-14 01:06:23', '2026-07-14 01:06:23'),
+(9, 'Human Resources', 4, 'active', '2026-07-14 01:06:40', '2026-07-14 01:06:40'),
+(10, 'Information Technology', 8, 'active', '2026-07-14 01:06:54', '2026-07-14 01:06:54');
 
 -- --------------------------------------------------------
 
@@ -716,7 +785,10 @@ CREATE TABLE `department_training_type` (
 
 INSERT INTO `department_training_type` (`id`, `training_type_id`, `department_id`, `created_at`, `updated_at`) VALUES
 (3, 1, 2, NULL, NULL),
-(4, 1, 1, NULL, NULL);
+(4, 1, 1, NULL, NULL),
+(5, 4, 1, NULL, NULL),
+(6, 4, 5, NULL, NULL),
+(7, 4, 6, NULL, NULL);
 
 -- --------------------------------------------------------
 
@@ -742,7 +814,11 @@ INSERT INTO `designations` (`id`, `name`, `department_id`, `branch_id`, `status`
 (1, 'HR Manager', 1, 1, 'active', '2026-05-11 19:55:25', '2026-05-11 19:55:25'),
 (2, 'Software Developer', 2, 1, 'active', '2026-05-11 19:55:25', '2026-05-11 19:55:25'),
 (3, 'Accountant', 3, 2, 'active', '2026-05-11 19:55:25', '2026-05-11 19:55:25'),
-(4, 'IT Manager', 2, 1, 'active', '2026-05-11 19:55:25', '2026-05-11 19:55:25');
+(4, 'IT Manager', 2, 1, 'active', '2026-05-11 19:55:25', '2026-05-11 19:55:25'),
+(5, 'System Administrator', 6, 6, 'active', '2026-07-14 01:18:04', '2026-07-14 01:18:04'),
+(6, 'HR Executive', 2, 6, 'active', '2026-07-14 01:18:28', '2026-07-14 01:18:28'),
+(7, 'Financial Analyst', 1, 7, 'active', '2026-07-14 01:18:49', '2026-07-14 01:18:49'),
+(10, 'Recruiter', 2, 6, 'active', '2026-07-14 01:19:52', '2026-07-14 01:19:52');
 
 -- --------------------------------------------------------
 
@@ -758,6 +834,16 @@ CREATE TABLE `document_types` (
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `document_types`
+--
+
+INSERT INTO `document_types` (`id`, `name`, `description`, `status`, `created_at`, `updated_at`) VALUES
+(2, 'Identity Proof', 'A valid government-issued identity document, such as a passport, driver’s license, or national ID, used to verify identity for official and legal purposes, ensuring authenticity and compliance', 'required', '2026-07-14 01:26:10', '2026-07-14 01:26:10'),
+(3, 'Address Proof', 'Address verification proof', 'required', '2026-07-14 01:26:37', '2026-07-14 01:26:37'),
+(4, 'Educational Certificates', 'Academic certificates, degrees, diplomas, and transcripts', 'required', '2026-07-14 01:26:53', '2026-07-14 01:26:53'),
+(5, 'Experience Letters', 'Documents from previous employers confirming work experience, roles, and performance, along with recommendation letters supporting professional credibility', 'optional', '2026-07-14 01:27:21', '2026-07-14 01:27:21');
 
 -- --------------------------------------------------------
 
@@ -809,11 +895,11 @@ CREATE TABLE `employees` (
 --
 
 INSERT INTO `employees` (`id`, `name`, `code`, `username`, `email`, `password`, `phone`, `profile_image`, `employment_type`, `address_line_1`, `address_line_2`, `city`, `state`, `country`, `zip_code`, `emergency_contact_name`, `emergency_contact_relation`, `emergency_contact_phone`, `salary`, `bank_name`, `account_holder_name`, `account_number`, `swift_code`, `bank_branch_name`, `tax_id`, `date_of_birth`, `date_of_joing`, `department_id`, `branch_id`, `shift_id`, `designation_id`, `login_status`, `status`, `gender`, `created_at`, `updated_at`) VALUES
-(1, 'Dr. Ashlee Schamberger', 'EMP001', NULL, NULL, NULL, '0551234567', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 5000.00000, NULL, NULL, NULL, NULL, NULL, NULL, '1990-05-15', NULL, 3, 2, 1, 3, NULL, 'active', 'female', '2026-05-10 08:23:52', '2026-06-13 19:51:14'),
-(2, 'Ahmed Mohamed Ali', 'EMP002', NULL, NULL, NULL, '0509876543', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '1988-11-20', NULL, 1, 1, 1, 1, NULL, 'active', 'male', '2026-05-10 08:23:52', '2026-06-06 02:15:00'),
-(3, 'Sara Khalid Hassan', 'EMP003', NULL, NULL, NULL, '0561122334', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '1995-03-10', NULL, NULL, NULL, 1, NULL, NULL, 'inactive', 'female', '2026-05-10 08:23:52', '2026-05-14 04:42:32'),
-(4, 'Omar Farouk Ibrahim', 'EMP004', NULL, NULL, NULL, '0555566778', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '1992-08-25', NULL, NULL, NULL, 1, NULL, NULL, 'active', 'male', '2026-05-10 08:23:52', '2026-05-10 08:23:52'),
-(5, 'Fatima Noor Al-Sayed', 'EMP005', NULL, NULL, NULL, '0584455667', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '1993-12-05', NULL, NULL, NULL, NULL, NULL, NULL, 'active', 'female', '2026-05-10 08:23:52', '2026-05-10 08:23:52'),
+(1, 'Dr. Ashlee Schamberger', 'EMP001', NULL, 'ashlee@gmail.com', NULL, '0551234567', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 5000.00000, NULL, NULL, NULL, NULL, NULL, NULL, '1990-05-15', NULL, 3, 2, 1, 3, NULL, 'active', 'female', '2026-05-10 08:23:52', '2026-06-13 19:51:14'),
+(2, 'Ahmed Mohamed Ali', 'EMP002', NULL, 'a.ali@gmail.com', NULL, '0509876543', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '1988-11-20', NULL, 1, 6, 1, 7, NULL, 'active', 'male', '2026-05-10 08:23:52', '2026-07-14 05:22:22'),
+(3, 'Sara Khalid Hassan', 'EMP003', NULL, 'sara@gmail.com', NULL, '0561122334', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 3000.00000, NULL, NULL, NULL, NULL, NULL, NULL, '1995-03-10', NULL, 3, 2, 1, 3, NULL, 'inactive', 'female', '2026-05-10 08:23:52', '2026-07-14 22:18:03'),
+(4, 'Omar Farouk Ibrahim', 'EMP004', NULL, NULL, NULL, '0555566778', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '1992-08-25', NULL, 3, 2, 1, 3, NULL, 'active', 'male', '2026-05-10 08:23:52', '2026-05-10 08:23:52'),
+(5, 'Fatima Noor Al-Sayed', 'EMP005', NULL, NULL, NULL, '0584455667', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '1993-12-05', NULL, 3, 2, 1, 3, NULL, 'active', 'female', '2026-05-10 08:23:52', '2026-05-10 08:23:52'),
 (6, 'Khaled Hassan Mahmoud', 'EMP006', NULL, NULL, NULL, '0507788990', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '1987-07-18', NULL, NULL, NULL, NULL, NULL, NULL, 'active', 'male', '2026-05-10 08:23:52', '2026-05-10 08:23:52'),
 (7, 'Mariam Abdulrahman', 'EMP007', NULL, NULL, NULL, '0563344556', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '1996-02-28', NULL, NULL, NULL, NULL, NULL, NULL, 'active', 'female', '2026-05-10 08:23:52', '2026-05-10 08:23:52'),
 (8, 'Youssef Karim Saleh', 'EMP008', NULL, NULL, NULL, '0556677889', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '1991-09-14', NULL, NULL, NULL, NULL, NULL, NULL, 'active', 'male', '2026-05-10 08:23:52', '2026-05-10 08:23:52'),
@@ -897,7 +983,8 @@ CREATE TABLE `employee_salaries` (
 --
 
 INSERT INTO `employee_salaries` (`id`, `employee_id`, `basic_salary`, `status`, `notes`, `created_at`, `updated_at`) VALUES
-(1, 1, 5000.00, 'active', NULL, '2026-06-03 01:34:13', '2026-06-03 01:34:59');
+(1, 1, 5000.00, 'active', NULL, '2026-06-03 01:34:13', '2026-06-03 01:34:59'),
+(2, 3, 3000.00, 'active', NULL, '2026-07-14 22:18:03', '2026-07-14 22:18:03');
 
 -- --------------------------------------------------------
 
@@ -927,7 +1014,17 @@ INSERT INTO `employee_salary_salary_component` (`id`, `employee_salary_id`, `sal
 (7, 1, 14, NULL, NULL),
 (8, 1, 12, NULL, NULL),
 (9, 1, 11, NULL, NULL),
-(10, 1, 13, NULL, NULL);
+(10, 1, 13, NULL, NULL),
+(11, 2, 10, NULL, NULL),
+(12, 2, 8, NULL, NULL),
+(13, 2, 14, NULL, NULL),
+(14, 2, 6, NULL, NULL),
+(15, 2, 5, NULL, NULL),
+(16, 2, 12, NULL, NULL),
+(17, 2, 7, NULL, NULL),
+(18, 2, 11, NULL, NULL),
+(19, 2, 9, NULL, NULL),
+(20, 2, 13, NULL, NULL);
 
 -- --------------------------------------------------------
 
@@ -957,7 +1054,9 @@ CREATE TABLE `employee_trainings` (
 
 INSERT INTO `employee_trainings` (`id`, `employee_id`, `training_program_id`, `status`, `start_date`, `end_date`, `certification_path`, `score`, `is_passed`, `feedback`, `notes`, `created_at`, `updated_at`) VALUES
 (1, 2, 1, 'completed', '2026-06-01', '2026-06-21', 'training/certifications/DNsuwlkK3R3d833xmskmDP2ZRHmzC0t87jNmTDj7.pdf', 93.00, 1, 'Magni quaerat maiore', 'Vel maiores temporib', '2026-06-01 11:29:55', '2026-06-01 11:49:43'),
-(2, 9, 1, 'in_progress', '2026-06-01', NULL, NULL, NULL, 0, NULL, NULL, '2026-06-01 11:49:18', '2026-06-01 11:49:18');
+(2, 9, 1, 'in_progress', '2026-06-01', NULL, NULL, NULL, 0, NULL, NULL, '2026-06-01 11:49:18', '2026-06-01 11:49:18'),
+(3, 1, 3, 'assigned', '2026-07-15', NULL, NULL, NULL, 0, NULL, NULL, '2026-07-14 20:47:53', '2026-07-14 20:47:53'),
+(4, 3, 2, 'completed', '2026-07-01', '2026-07-14', 'training/certifications/C8edaeMlE693z5KuJri4VzpRkeP5v0Vws8iBujao.png', 79.80, 1, NULL, NULL, '2026-07-14 20:49:17', '2026-07-14 20:49:43');
 
 -- --------------------------------------------------------
 
@@ -979,7 +1078,11 @@ CREATE TABLE `employee_training_session` (
 
 INSERT INTO `employee_training_session` (`id`, `employee_id`, `training_session_id`, `created_at`, `updated_at`) VALUES
 (1, 2, 1, NULL, NULL),
-(2, 3, 1, NULL, NULL);
+(2, 3, 1, NULL, NULL),
+(8, 3, 2, NULL, NULL),
+(9, 4, 2, NULL, NULL),
+(10, 8, 3, NULL, NULL),
+(11, 10, 3, NULL, NULL);
 
 -- --------------------------------------------------------
 
@@ -1073,6 +1176,19 @@ CREATE TABLE `goals` (
   `updated_at` timestamp NULL DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+--
+-- Dumping data for table `goals`
+--
+
+INSERT INTO `goals` (`id`, `employee_id`, `goal_type_id`, `name`, `description`, `start_date`, `end_date`, `target`, `progress`, `status`, `created_at`, `updated_at`) VALUES
+(1, 2, 6, 'Implement Process Improvement', 'Lead initiative to streamline departmental processes and reduce inefficiencies', '2026-01-01', '2026-12-31', '25% efficiency gain', 55, 'inprogress', '2026-07-13 23:07:28', '2026-07-13 23:07:28'),
+(2, 1, 4, 'Achieve Quality Certification', 'Work towards obtaining quality management certification for the department', '2026-01-01', '2026-12-31', 'Quality certification', 25, 'inprogress', '2026-07-13 23:09:04', '2026-07-13 23:09:04'),
+(3, 5, 5, 'Increase Customer Retention', 'Improve customer retention rate through enhanced service and relationship management', '2026-01-01', '2026-12-31', '95% retention rate', 88, 'inprogress', '2026-07-13 23:10:16', '2026-07-13 23:10:16'),
+(4, 11, 6, 'Launch New Product Feature', 'Coordinate cross-functional team to launch new product feature successfully', '2026-01-01', '2026-12-31', 'Successful launch', 35, 'inprogress', '2026-07-13 23:11:27', '2026-07-13 23:11:27'),
+(5, 10, 7, 'Learn New Software Tools', 'Gain proficiency in advanced features of job-related software applications', '2026-01-01', '2026-12-31', 'Advanced proficiency', 45, 'inprogress', '2026-07-13 23:12:53', '2026-07-13 23:12:53'),
+(6, 9, 9, 'Meet Quality Standards', 'Maintain consistent quality standards with zero critical errors in deliverables', '2026-01-01', '2026-12-31', 'Zero critical errors', 90, 'inprogress', '2026-07-13 23:14:43', '2026-07-13 23:14:43'),
+(7, 4, 4, 'Enhance Review Process', 'Establish comprehensive review process to ensure deliverable quality', '2026-01-01', '2026-12-31', 'Implement review process', 100, 'completed', '2026-07-13 23:15:52', '2026-07-13 23:15:52');
+
 -- --------------------------------------------------------
 
 --
@@ -1087,6 +1203,21 @@ CREATE TABLE `goal_types` (
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `goal_types`
+--
+
+INSERT INTO `goal_types` (`id`, `name`, `description`, `status`, `created_at`, `updated_at`) VALUES
+(1, 'Leadership Goals', 'Leadership and management development', 'active', '2026-07-13 22:59:37', '2026-07-13 22:59:37'),
+(2, 'Team Collaboration Goals', 'Objectives aimed at improving teamwork, communication, cross-functional collaboration, and team effectiveness', 'active', '2026-07-13 22:59:58', '2026-07-13 22:59:58'),
+(3, 'Customer Service Goals', 'Customer service improvement goals', 'active', '2026-07-13 23:00:22', '2026-07-13 23:00:22'),
+(4, 'Quality Improvement Goals', 'Goals aimed at enhancing work quality, reducing errors, improving processes, and maintaining high standards of excellence', 'active', '2026-07-13 23:00:42', '2026-07-13 23:00:42'),
+(5, 'Sales and Revenue Goals', 'Sales and growth targets', 'active', '2026-07-13 23:01:03', '2026-07-13 23:01:03'),
+(6, 'Project Goals', 'Project objectives and milestones', 'active', '2026-07-13 23:01:21', '2026-07-13 23:01:21'),
+(7, 'Learning and Training Goals', 'Goals related to acquiring new knowledge, completing training programs, and developing competencies required for current or future roles', 'active', '2026-07-13 23:01:38', '2026-07-13 23:01:38'),
+(8, 'Career Development Goals', 'Career growth and skills', 'active', '2026-07-13 23:01:57', '2026-07-13 23:01:57'),
+(9, 'Performance Goals', 'Performance and productivity goals', 'active', '2026-07-13 23:02:14', '2026-07-13 23:02:14');
 
 -- --------------------------------------------------------
 
@@ -1110,8 +1241,11 @@ CREATE TABLE `holidays` (
 --
 
 INSERT INTO `holidays` (`id`, `name`, `category`, `start_date`, `end_date`, `description`, `created_at`, `updated_at`) VALUES
-(2, 'Charde Lester', 'national', '2026-05-19', '2026-05-19', 'Elit impedit conse', '2026-05-19 09:50:46', '2026-05-19 09:50:46'),
-(3, 'Jenette Weiss', 'regional', '2026-05-19', '2026-05-19', 'Ex quis dolore nihil', '2026-05-19 09:57:19', '2026-05-19 09:57:19');
+(4, 'New Year\'s Day', 'national', '2026-01-01', '2026-01-02', 'New Year celebration', '2026-07-14 01:33:21', '2026-07-14 01:33:21'),
+(5, 'Martin Luther King Day', 'national', '2026-01-20', '2026-01-22', 'MLK Day', '2026-07-14 01:34:27', '2026-07-14 01:34:27'),
+(6, 'Presidents\' Day', 'national', '2026-02-17', '2026-02-20', 'Presidents\' Day', '2026-07-14 01:35:24', '2026-07-14 01:35:24'),
+(7, 'Good Friday', 'religious', '2026-04-18', '2026-04-18', 'Good Friday observance', '2026-07-14 01:36:29', '2026-07-14 01:36:29'),
+(8, 'Halloween', 'company_specific', '2026-10-31', '2026-11-03', NULL, '2026-07-14 01:37:27', '2026-07-14 01:37:27');
 
 -- --------------------------------------------------------
 
@@ -1208,7 +1342,9 @@ CREATE TABLE `interviews` (
 
 INSERT INTO `interviews` (`id`, `candidate_id`, `user_id`, `interview_round_id`, `interview_type_id`, `interview_date`, `interview_time`, `interview_duration`, `location`, `meeting_link`, `status`, `created_at`, `updated_at`) VALUES
 (1, 10, 1, 3, 3, '2026-05-26', '03:59:00', 56, 'Deserunt voluptatem', 'https://zoom.us/j/123456789', 'completed', '2026-05-25 23:38:28', '2026-05-26 10:17:20'),
-(2, 10, 1, 2, 1, '2026-05-26', '16:17:00', 50, 'ddd', 'https://zoom.us/j/123456789', 'completed', '2026-05-26 10:17:04', '2026-05-26 10:17:13');
+(2, 10, 1, 2, 1, '2026-05-26', '16:17:00', 50, 'Online', 'https://zoom.us/j/123456789', 'completed', '2026-05-26 10:17:04', '2026-07-14 07:47:25'),
+(3, 9, 1, 1, 3, '2026-07-14', '15:54:00', 60, 'Conference Room A', NULL, 'sheduled', '2026-07-14 07:48:31', '2026-07-14 07:48:31'),
+(4, 1, 1, 2, 4, '2026-07-15', '14:50:00', 120, 'Training Room', NULL, 'sheduled', '2026-07-14 07:49:27', '2026-07-14 07:49:27');
 
 -- --------------------------------------------------------
 
@@ -1235,7 +1371,8 @@ CREATE TABLE `interview_feedback` (
 --
 
 INSERT INTO `interview_feedback` (`id`, `interview_id`, `technical_rating`, `communication_rating`, `cultural_fit_rating`, `recommendation`, `strengths`, `weaknesses`, `comments`, `created_at`, `updated_at`) VALUES
-(1, 2, 4, 3, 5, 'strong_hire', 'Ipsam similique assu', 'Veritatis reiciendis', 'Ipsum occaecat Nam e', '2026-05-26 11:16:04', '2026-05-26 11:25:21');
+(1, 2, 4, 3, 5, 'strong_hire', 'Ipsam similique assu', 'Veritatis reiciendis', 'Ipsum occaecat Nam e', '2026-05-26 11:16:04', '2026-05-26 11:25:21'),
+(2, 1, 2, 2, 3, 'maybe', 'Good communication skills, shows enthusiasm, has relevant educational background', NULL, NULL, '2026-07-14 07:53:34', '2026-07-14 07:54:18');
 
 -- --------------------------------------------------------
 
@@ -1375,8 +1512,10 @@ CREATE TABLE `job_locations` (
 --
 
 INSERT INTO `job_locations` (`id`, `name`, `remote_work`, `address`, `city`, `state`, `country`, `postal_code`, `status`, `created_at`, `updated_at`) VALUES
-(1, 'new York', 1, 'Do ut assumenda plac', 'Sint velit eos ulla', 'Consequatur adipisc', 'Eligendi ut vitae ne', 'Natus aliquip nihil', 'active', '2026-05-20 17:49:19', '2026-05-20 17:49:19'),
-(2, 'new valley', 1, 'Voluptate maiores se', 'Libero laborum Blan', 'Quod aperiam ut porr', 'Et eos ea doloribus', 'Voluptatem officia', 'active', '2026-05-20 17:54:56', '2026-05-20 17:55:24');
+(1, 'Remote Work - Global', 1, 'Do ut assumenda plac', 'Sint velit eos ulla', 'Consequatur adipisc', 'Eligendi ut vitae ne', 'Natus aliquip nihil', 'active', '2026-05-20 17:49:19', '2026-07-14 07:23:29'),
+(2, 'Regional Office - Chennai', 1, 'OMR IT Corridor, Thoraipakkam, Chennai, Tamil Nadu, India', 'Libero laborum Blan', 'Quod aperiam ut porr', 'Et eos ea doloribus', 'Voluptatem officia', 'active', '2026-05-20 17:54:56', '2026-07-14 07:22:00'),
+(3, 'Service Center - Hyderabad', 0, 'HITEC City, Madhapur, Hyderabad, Telangana, India', NULL, NULL, 'India', NULL, 'active', '2026-07-14 07:21:03', '2026-07-14 07:21:03'),
+(4, 'Tech Hub - Bangalore', 0, 'Electronic City Phase 1, Bangalore, Karnataka, India', NULL, NULL, 'india', NULL, 'active', '2026-07-14 07:22:46', '2026-07-14 07:22:46');
 
 -- --------------------------------------------------------
 
@@ -1570,7 +1709,6 @@ INSERT INTO `migrations` (`id`, `migration`, `batch`) VALUES
 (7, '2026_04_13_122956_create_currencies_table', 1),
 (8, '2026_04_29_160648_create_employees_table', 1),
 (10, '2026_04_29_160705_create_designations_table', 1),
-(11, '2026_04_29_160718_create_departments_table', 1),
 (12, '2026_04_29_160727_create_branches_table', 1),
 (13, '2026_04_29_161919_create_employee_attachments_table', 1),
 (14, '2026_05_03_072900_craete__timesheets_table', 1),
@@ -1635,7 +1773,8 @@ INSERT INTO `migrations` (`id`, `migration`, `batch`) VALUES
 (102, '2026_06_14_065542_create_asset_types_table', 49),
 (103, '2026_06_14_072750_create_assets_table', 50),
 (104, '2026_06_14_083734_create_asset_assignments_table', 50),
-(107, '2026_06_14_083755_create_asset_maintenances_table', 51);
+(107, '2026_06_14_083755_create_asset_maintenances_table', 51),
+(108, '2026_04_29_160718_create_departments_table', 52);
 
 -- --------------------------------------------------------
 
@@ -1799,7 +1938,12 @@ CREATE TABLE `promotions` (
 --
 
 INSERT INTO `promotions` (`id`, `employee_id`, `old_designation_id`, `new_designation_id`, `promotion_date`, `effective_date`, `reason`, `document_path`, `status`, `created_at`, `updated_at`) VALUES
-(1, 8, 3, 2, '2026-05-12', '2026-05-26', 'Sit quia dolorum ut', 'EmployeeLifecycle/Documents/bFaDeSvo75cz8XlapEph4Z5a8SBTSTWhG4h5j5HZ.pdf', 'approved', '2026-05-11 19:56:21', '2026-05-11 19:56:21');
+(1, 8, 3, 2, '2026-05-12', '2026-05-26', 'Sit quia dolorum ut', 'EmployeeLifecycle/Documents/bFaDeSvo75cz8XlapEph4Z5a8SBTSTWhG4h5j5HZ.pdf', 'approved', '2026-05-11 19:56:21', '2026-05-11 19:56:21'),
+(2, 1, 1, 3, '2026-07-01', '2026-07-15', NULL, NULL, 'approved', '2026-07-14 05:09:52', '2026-07-14 05:09:52'),
+(3, 5, 6, 7, '2026-07-09', '2026-07-30', NULL, 'EmployeeLifecycle/Documents/TXLmwYuy3bQMyL34KBLPtZRc6314QhTwbLebGf6d.png', 'pending', '2026-07-14 05:10:47', '2026-07-14 05:10:47'),
+(4, 11, 4, 2, '2026-07-09', '2026-07-23', NULL, NULL, 'approved', '2026-07-14 05:11:13', '2026-07-14 05:11:13'),
+(5, 7, 6, 1, '2026-07-08', '2026-07-15', NULL, NULL, 'rejected', '2026-07-14 05:11:39', '2026-07-14 05:11:39'),
+(6, 4, 5, 10, '2026-07-02', '2026-07-07', NULL, NULL, 'approved', '2026-07-14 05:12:14', '2026-07-14 05:12:14');
 
 -- --------------------------------------------------------
 
@@ -1849,7 +1993,7 @@ CREATE TABLE `regularizations` (
 
 INSERT INTO `regularizations` (`id`, `employee_id`, `date`, `clockin`, `clockout`, `reason`, `status`, `created_at`, `updated_at`) VALUES
 (7, 1, '2026-06-03', '08:00:00', '16:00:00', NULL, 'approved', '2026-06-08 01:52:00', '2026-06-08 01:52:09'),
-(8, 1, '2026-06-03', '08:00:00', '16:00:00', NULL, 'pending', '2026-06-08 01:53:10', '2026-06-08 01:53:10');
+(8, 1, '2026-06-03', '08:00:00', '16:00:00', 'Was at client site for meeting', 'pending', '2026-06-08 01:53:10', '2026-07-13 20:25:06');
 
 -- --------------------------------------------------------
 
@@ -1879,7 +2023,7 @@ CREATE TABLE `resignations` (
 
 INSERT INTO `resignations` (`id`, `employee_id`, `resignation_date`, `reason`, `description`, `document_path`, `last_working_day`, `status`, `exit_interview`, `interview_date`, `exit_feedback`, `created_at`, `updated_at`) VALUES
 (1, 4, '2026-05-14', 'Explicabo Voluptas', 'Consequatur sequi ad', NULL, '2026-05-30', 'pending', 1, '2026-05-31', 'Illum temporibus au', '2026-05-13 21:14:13', '2026-05-13 21:14:13'),
-(2, 3, '2010-07-02', 'Aut et modi cillum a', 'Dolore velit sed te', NULL, '1983-03-21', 'approved', 0, '1980-03-29', 'Aut eius odio elit', '2026-05-13 21:14:38', '2026-05-13 21:14:38'),
+(2, 10, '2026-07-14', 'Aut et modi cillum a', 'Dolore velit sed te', NULL, '2026-08-12', 'pending', 0, '2026-07-22', 'Aut eius odio elit', '2026-05-13 21:14:38', '2026-07-14 05:57:52'),
 (3, 9, '2026-05-14', 'Quidem veniam ducim', 'Aliquid eos cumque', NULL, '2026-07-01', 'completed', 1, '2026-05-27', 'Facere corrupti qua', '2026-05-13 21:15:24', '2026-05-13 21:15:24'),
 (4, 6, '2026-05-14', 'Culpa porro velit e', 'Ullam ad ratione ad', NULL, '2026-08-11', 'rejected', 1, '2026-05-14', 'Libero natus quia no', '2026-05-13 21:16:44', '2026-05-13 21:16:44');
 
@@ -1905,7 +2049,12 @@ CREATE TABLE `review_cycles` (
 
 INSERT INTO `review_cycles` (`id`, `name`, `frequency`, `description`, `status`, `created_at`, `updated_at`) VALUES
 (1, 'Annual Performance Appraisal 2026', 'annual', 'Annual performance review for all staff', 'active', '2026-05-09 20:12:18', '2026-05-10 09:18:35'),
-(5, 'Mid-Year Review 2026', 'semi-annual', 'Mid-year performance evaluation', 'active', '2026-05-10 08:28:37', '2026-05-10 09:18:21');
+(5, 'Mid-Year Review 2026', 'semi-annual', 'Mid-year performance evaluation', 'active', '2026-05-10 08:28:37', '2026-05-10 09:18:21'),
+(6, 'Monthly Performance Review', 'monthly', 'Monthly review', 'active', '2026-07-13 23:21:13', '2026-07-13 23:21:13'),
+(7, 'Quarterly Business Review', 'quarterly', 'Comprehensive quarterly assessment of employee performance, goal achievement, and development planning', 'active', '2026-07-13 23:21:38', '2026-07-13 23:21:38'),
+(8, 'Probationary Review', 'monthly', 'Project outcome review', 'active', '2026-07-13 23:22:08', '2026-07-13 23:22:08'),
+(9, 'Leadership Assessment Cycle', 'semi-annual', 'Leadership effectiveness review', 'active', '2026-07-13 23:22:45', '2026-07-13 23:22:45'),
+(10, 'Sales Performance Review', 'quarterly', 'Performance evaluation specifically designed for sales team members focusing on targets and customer relationships', 'active', '2026-07-13 23:23:05', '2026-07-13 23:23:05');
 
 -- --------------------------------------------------------
 
@@ -1989,9 +2138,7 @@ CREATE TABLE `sessions` (
 --
 
 INSERT INTO `sessions` (`id`, `user_id`, `ip_address`, `user_agent`, `payload`, `last_activity`) VALUES
-('KMXHaEVIr5BWLqmIwjo7mOmmJP8W6tEdMSmlovRG', 1, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36 Edg/150.0.0.0', 'YTo3OntzOjY6Il90b2tlbiI7czo0MDoicXRKY3ZCMkhSdEI4VnNYb2pQcW0wdWRSS1JQWVVvNHVueHVTaERISiI7czo5OiJfcHJldmlvdXMiO2E6Mjp7czozOiJ1cmwiO3M6NDQ6Imh0dHA6Ly9oci50ZXN0L2VtcGxveWVlX21hc3Rlci9lbXBsb3llZS9saXN0IjtzOjU6InJvdXRlIjtzOjI5OiJlbXBsb3llZV9tYXN0ZXIuZW1wbG95ZWUubGlzdCI7fXM6NjoiX2ZsYXNoIjthOjI6e3M6Mzoib2xkIjthOjA6e31zOjM6Im5ldyI7YTowOnt9fXM6ODoibGFuZ3VhZ2UiO2E6Mjp7aTowO2E6Mzp7czo0OiJjb2RlIjtzOjI6ImVuIjtzOjQ6Im5hbWUiO3M6NzoiRW5nbGlzaCI7czo2OiJzdGF0dXMiO2k6MTt9aToxO2E6Mzp7czo0OiJjb2RlIjtzOjI6ImFyIjtzOjQ6Im5hbWUiO3M6NjoiQXJhYmljIjtzOjY6InN0YXR1cyI7aToxO319czo2OiJsb2NhbGUiO3M6MjoiZW4iO3M6OToiZGlyZWN0aW9uIjtzOjM6Imx0ciI7czo1MDoibG9naW5fd2ViXzU5YmEzNmFkZGMyYjJmOTQwMTU4MGYwMTRjN2Y1OGVhNGUzMDk4OWQiO2k6MTt9', 1783843605),
-('lOr4UIuNrpGA6s2YceZVGYuvnnzKaVRihpPaQkMz', 1, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36 Edg/150.0.0.0', 'YTo4OntzOjY6Il90b2tlbiI7czo0MDoic3JidzF3TDZvSHU3UTczT1RRNnhNeHkyRDVaeUdOR2plekFkOWpiNiI7czozOiJ1cmwiO2E6MTp7czo4OiJpbnRlbmRlZCI7czo0MjoiaHR0cDovL2hyLnRlc3Qvb3JnYW5pemF0aW9uX3N0cnVjdHVyZS9tZW51Ijt9czo5OiJfcHJldmlvdXMiO2E6Mjp7czozOiJ1cmwiO3M6NDQ6Imh0dHA6Ly9oci50ZXN0L2VtcGxveWVlX21hc3Rlci9lbXBsb3llZS9saXN0IjtzOjU6InJvdXRlIjtzOjI5OiJlbXBsb3llZV9tYXN0ZXIuZW1wbG95ZWUubGlzdCI7fXM6NjoiX2ZsYXNoIjthOjI6e3M6Mzoib2xkIjthOjA6e31zOjM6Im5ldyI7YTowOnt9fXM6ODoibGFuZ3VhZ2UiO2E6Mjp7aTowO2E6Mzp7czo0OiJjb2RlIjtzOjI6ImVuIjtzOjQ6Im5hbWUiO3M6NzoiRW5nbGlzaCI7czo2OiJzdGF0dXMiO2k6MTt9aToxO2E6Mzp7czo0OiJjb2RlIjtzOjI6ImFyIjtzOjQ6Im5hbWUiO3M6NjoiQXJhYmljIjtzOjY6InN0YXR1cyI7aToxO319czo2OiJsb2NhbGUiO3M6MjoiZW4iO3M6OToiZGlyZWN0aW9uIjtzOjM6Imx0ciI7czo1MDoibG9naW5fd2ViXzU5YmEzNmFkZGMyYjJmOTQwMTU4MGYwMTRjN2Y1OGVhNGUzMDk4OWQiO2k6MTt9', 1783852597),
-('VHv7v4KXBLrJxhhlalD4MxLa6oYGk6L0YYSTq6GI', 1, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36 Edg/149.0.0.0', 'YTo4OntzOjY6Il90b2tlbiI7czo0MDoiQzlucEMxbjNmRUtIRDVIOTQ3NXg3UmNIRjM3REM1T0hQdXRac0piMCI7czozOiJ1cmwiO2E6MTp7czo4OiJpbnRlbmRlZCI7czo0MToiaHR0cDovL2hyLnRlc3QvYXNzZXQvYXNzZXRfZGV0YWlsL2xpc3Q/MT0iO31zOjk6Il9wcmV2aW91cyI7YToyOntzOjM6InVybCI7czozNToiaHR0cDovL2hyLnRlc3QvYXNzZXQvZGFzaGJvYXJkL2xpc3QiO3M6NToicm91dGUiO3M6MjA6ImFzc2V0LmRhc2hib2FyZC5saXN0Ijt9czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319czo4OiJsYW5ndWFnZSI7YToyOntpOjA7YTozOntzOjQ6ImNvZGUiO3M6MjoiZW4iO3M6NDoibmFtZSI7czo3OiJFbmdsaXNoIjtzOjY6InN0YXR1cyI7aToxO31pOjE7YTozOntzOjQ6ImNvZGUiO3M6MjoiYXIiO3M6NDoibmFtZSI7czo2OiJBcmFiaWMiO3M6Njoic3RhdHVzIjtpOjE7fX1zOjY6ImxvY2FsZSI7czoyOiJlbiI7czo5OiJkaXJlY3Rpb24iO3M6MzoibHRyIjtzOjUwOiJsb2dpbl93ZWJfNTliYTM2YWRkYzJiMmY5NDAxNTgwZjAxNGM3ZjU4ZWE0ZTMwOTg5ZCI7aToxO30=', 1781713187);
+('zG6gVSsgPNVz58mQPCQ9mV3J7OeFiZWEsXn6o9IA', 1, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36 Edg/150.0.0.0', 'YTo4OntzOjY6Il90b2tlbiI7czo0MDoiZGZWSUhDVUtTcjk1M3hIQ0JQR3A3SXFhdk5tZXRvQlRwYkpGSmVtOSI7czozOiJ1cmwiO2E6MTp7czo4OiJpbnRlbmRlZCI7czozMToiaHR0cDovL2hyLnRlc3QvZG9jcy9yZWNydWl0bWVudCI7fXM6OToiX3ByZXZpb3VzIjthOjI6e3M6MzoidXJsIjtzOjI1OiJodHRwOi8vaHIudGVzdC9kb2NzL2Fzc2V0IjtzOjU6InJvdXRlIjtzOjEwOiJkb2NzLmFzc2V0Ijt9czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319czo4OiJsYW5ndWFnZSI7YToyOntpOjA7YTozOntzOjQ6ImNvZGUiO3M6MjoiZW4iO3M6NDoibmFtZSI7czo3OiJFbmdsaXNoIjtzOjY6InN0YXR1cyI7aToxO31pOjE7YTozOntzOjQ6ImNvZGUiO3M6MjoiYXIiO3M6NDoibmFtZSI7czo2OiJBcmFiaWMiO3M6Njoic3RhdHVzIjtpOjE7fX1zOjY6ImxvY2FsZSI7czoyOiJlbiI7czo5OiJkaXJlY3Rpb24iO3M6MzoibHRyIjtzOjUwOiJsb2dpbl93ZWJfNTliYTM2YWRkYzJiMmY5NDAxNTgwZjAxNGM3ZjU4ZWE0ZTMwOTg5ZCI7aToxO30=', 1784088855);
 
 -- --------------------------------------------------------
 
@@ -2081,7 +2228,10 @@ CREATE TABLE `timesheets` (
 --
 
 INSERT INTO `timesheets` (`id`, `employee_id`, `date`, `hours`, `project`, `description`, `status`, `created_at`, `updated_at`) VALUES
-(1, 1, '2026-06-03', 8.00, 'Website Redesign', 'e.g. Worked on frontend development and bug fixes...', 'pending', '2026-06-03 03:43:33', '2026-06-03 03:44:25');
+(1, 1, '2026-06-03', 8.00, 'Website Redesign', 'e.g. Worked on frontend development and bug fixes...', 'pending', '2026-06-03 03:43:33', '2026-06-03 03:44:25'),
+(2, 2, '2026-07-14', 7.50, 'Testing', 'Researched new technologies and best practices', 'pending', '2026-07-13 20:12:54', '2026-07-13 20:12:54'),
+(3, 5, '2026-07-14', 6.00, 'Documentation', 'Attended team meetings and project planning sessions', 'pending', '2026-07-13 20:13:52', '2026-07-13 20:13:52'),
+(4, 11, '2026-07-14', 8.00, 'Database Optimization', 'Fixed critical bugs and performance issues in the system', 'pending', '2026-07-13 20:14:31', '2026-07-13 20:14:31');
 
 -- --------------------------------------------------------
 
@@ -2108,7 +2258,9 @@ CREATE TABLE `training_assessments` (
 INSERT INTO `training_assessments` (`id`, `training_program_id`, `name`, `description`, `assessment_type`, `score`, `assessment_criteria`, `created_at`, `updated_at`) VALUES
 (2, 1, 'Coding Skills Assessment', 'Assessment for Advanced Software Development - Coding Skills Assessment', 'quiz', 75, NULL, '2026-06-01 05:55:33', '2026-06-01 05:55:33'),
 (3, 2, 'Communication Skills Test', NULL, 'practical', 80, NULL, '2026-06-01 05:55:59', '2026-06-01 05:55:59'),
-(4, 2, 'Company Policy Quiz', 'Et voluptas ea illum', 'practical', 93, 'Sunt ea aliquid amet', '2026-06-01 05:56:23', '2026-06-01 05:56:23');
+(4, 2, 'Company Policy Quiz', 'Et voluptas ea illum', 'practical', 93, 'Sunt ea aliquid amet', '2026-06-01 05:56:23', '2026-06-01 05:56:23'),
+(5, 2, 'Customer Service Scenarios', NULL, 'practical', 95, NULL, '2026-07-14 20:16:25', '2026-07-14 20:16:25'),
+(6, 3, 'Leadership Case Study', NULL, 'presentation', 80, NULL, '2026-07-14 20:16:59', '2026-07-14 20:16:59');
 
 -- --------------------------------------------------------
 
@@ -2138,7 +2290,8 @@ CREATE TABLE `training_programs` (
 
 INSERT INTO `training_programs` (`id`, `name`, `training_type_id`, `description`, `duration`, `cost`, `capacity`, `status`, `material_path`, `prerequisites`, `enrollment_type`, `created_at`, `updated_at`) VALUES
 (1, 'Digital Customer Support', 2, 'Ipsam illo quasi nos', 92, 34999.97, 16, 'draft', NULL, 'Officiis consequatur', 'mandatory', '2026-05-31 10:55:49', '2026-05-31 10:55:49'),
-(2, 'Customer Experience Mastery', 2, 'Enim et dolor odio e', 50, 36000.00, 36, 'active', 'training/Documents/BwnD5cKJaMnendlsSfUSgxshspD9DmLiBukhIa5q.pdf', NULL, 'self_enrollment', '2026-05-31 11:04:44', '2026-05-31 11:14:54');
+(2, 'Customer Experience Mastery', 2, 'Enim et dolor odio e', 50, 36000.00, 36, 'active', 'training/Documents/BwnD5cKJaMnendlsSfUSgxshspD9DmLiBukhIa5q.pdf', NULL, 'self_enrollment', '2026-05-31 11:04:44', '2026-05-31 11:14:54'),
+(3, 'Data Privacy and Security Training', 3, 'Compliance training on data protection, privacy regulations, and cybersecurity best practices', 4, 1000.00, 100, 'active', NULL, NULL, 'mandatory', '2026-07-14 20:12:14', '2026-07-14 20:12:14');
 
 -- --------------------------------------------------------
 
@@ -2167,7 +2320,9 @@ CREATE TABLE `training_sessions` (
 --
 
 INSERT INTO `training_sessions` (`id`, `training_program_id`, `name`, `start_date`, `end_date`, `location_type`, `location`, `meeting_link`, `status`, `notes`, `is_recurring`, `created_at`, `updated_at`) VALUES
-(1, 1, 'Evening Online Session', '2026-06-01', '2026-06-22', 'physical', 'Zoom Meeting', 'https://zoom.us/j/123456789', 'in_progress', 'Training session for Executive Leadership Program', 0, '2026-06-01 09:12:39', '2026-06-01 09:12:39');
+(1, 1, 'Evening Online Session', '2026-06-01', '2026-06-22', 'physical', 'Zoom Meeting', 'https://zoom.us/j/123456789', 'in_progress', 'Training session for Executive Leadership Program', 0, '2026-06-01 09:12:39', '2026-06-01 09:12:39'),
+(2, 3, 'Weekend Intensive Session', '2026-07-15', '2026-07-31', 'physical', 'Conference Hall', 'https://gotomeeting.com/join/session', 'scheduled', NULL, 0, '2026-07-14 20:22:41', '2026-07-14 20:22:41'),
+(3, 1, 'Afternoon Session - Batch B', '2026-07-01', '2026-07-15', 'physical', 'Training Room 2', 'https://zoom.us/j/123456789', 'completed', NULL, 0, '2026-07-14 20:43:23', '2026-07-14 20:43:23');
 
 -- --------------------------------------------------------
 
@@ -2190,7 +2345,10 @@ CREATE TABLE `training_types` (
 
 INSERT INTO `training_types` (`id`, `name`, `description`, `branch_id`, `created_at`, `updated_at`) VALUES
 (1, 'Professional Certification', 'Training programs designed to prepare employees for industry-recognized professional certifications and credentials', 1, '2026-05-31 06:19:07', '2026-05-31 06:19:07'),
-(2, 'Soft Skills Development', 'Training covering teamwork, problem-solving, time management, adaptability, and other essential workplace soft skills', 3, '2026-05-31 08:16:11', '2026-05-31 08:34:28');
+(2, 'Soft Skills Development', 'Training covering teamwork, problem-solving, time management, adaptability, and other essential workplace soft skills', 3, '2026-05-31 08:16:11', '2026-05-31 08:34:28'),
+(3, 'Digital Literacy', NULL, 1, '2026-07-14 19:58:12', '2026-07-14 19:58:12'),
+(4, 'Quality Management', NULL, 6, '2026-07-14 19:59:01', '2026-07-14 19:59:01'),
+(5, 'Project Management', NULL, 3, '2026-07-14 20:00:04', '2026-07-14 20:00:04');
 
 -- --------------------------------------------------------
 
@@ -2221,7 +2379,11 @@ CREATE TABLE `transfers` (
 --
 
 INSERT INTO `transfers` (`id`, `employee_id`, `from_branch_id`, `from_department_id`, `from_designation_id`, `to_branch_id`, `to_department_id`, `to_designation_id`, `transfer_date`, `effective_date`, `reason`, `document_path`, `status`, `created_at`, `updated_at`) VALUES
-(1, 1, 1, 1, 1, 2, 3, 3, '2026-05-12', '2026-05-28', 'sdsdsd', 'EmployeeLifecycle/Documents/BUR8qkd9rCBIl6ORWLyMFZ6VJmzXdiX8KscOXb8E.pdf', 'approved', '2026-05-12 16:38:12', '2026-05-12 18:25:48');
+(1, 1, 1, 1, 1, 2, 3, 3, '2026-05-12', '2026-05-28', 'sdsdsd', 'EmployeeLifecycle/Documents/BUR8qkd9rCBIl6ORWLyMFZ6VJmzXdiX8KscOXb8E.pdf', 'approved', '2026-05-12 16:38:12', '2026-05-12 18:25:48'),
+(2, 2, 1, 1, 1, 6, 1, 7, '2026-07-14', '2026-07-22', NULL, NULL, 'approved', '2026-07-14 05:22:22', '2026-07-14 05:22:22'),
+(3, 5, 2, 3, 3, 6, 1, 7, '2026-07-15', '2026-07-28', NULL, NULL, 'pending', '2026-07-14 05:36:14', '2026-07-14 05:36:14'),
+(4, 4, 2, 3, 3, 6, 6, 5, '2026-07-09', '2026-07-30', NULL, 'EmployeeLifecycle/Documents/SnxjZA7uvB4kTh9y4NuF6I0zmYVN6hGuUV59W7g9.png', 'rejected', '2026-07-14 05:38:39', '2026-07-14 05:38:39'),
+(5, 3, 2, 3, 3, 6, 1, 1, '2026-07-23', '2026-07-31', NULL, 'EmployeeLifecycle/Documents/H9oqrjth8R5bLvPfk7wpllHb89LHzFa8ed7PcDtC.png', 'pending', '2026-07-14 05:39:48', '2026-07-14 05:39:48');
 
 -- --------------------------------------------------------
 
@@ -2254,7 +2416,8 @@ CREATE TABLE `trips` (
 
 INSERT INTO `trips` (`id`, `employee_id`, `purpose`, `destination`, `start_date`, `end_date`, `description`, `expected_outcomes`, `document_path`, `advance_amount`, `status`, `advance_status`, `reimbursement_status`, `trip_report`, `created_at`, `updated_at`) VALUES
 (1, 10, 'Praesentium recusand', 'Quisquam culpa natus', '2026-05-15', '2026-05-31', 'Aperiam eaque quasi', 'Nihil sed omnis volu', 'EmployeeLifecycle/Documents/jPLxbB7jSoK4s5Odi1UrCxjCBsG2naRzul7dG0iF.pdf', 27000.00, 'planned', 'requested', NULL, NULL, '2026-05-15 11:47:14', '2026-05-15 11:47:14'),
-(2, 4, 'Commodo ipsum tempo', 'Ut aut reprehenderit', '2026-05-15', '2026-05-15', 'Sint consequatur iru', 'Doloremque laudantiu', 'EmployeeLifecycle/Documents/nwQHS73CEvUmhcMzquMkulUxscPrRKAlWSSiLkcu.pdf', 5900.00, 'completed', 'requested', NULL, NULL, '2026-05-15 11:52:56', '2026-05-16 14:36:10');
+(2, 4, 'Commodo ipsum tempo', 'Ut aut reprehenderit', '2026-05-15', '2026-05-15', 'Sint consequatur iru', 'Doloremque laudantiu', 'EmployeeLifecycle/Documents/nwQHS73CEvUmhcMzquMkulUxscPrRKAlWSSiLkcu.pdf', 5900.00, 'completed', 'requested', NULL, NULL, '2026-05-15 11:52:56', '2026-05-16 14:36:10'),
+(3, 1, 'Site Visit', 'Tokyo, Japan', '2026-07-08', '2026-07-30', NULL, NULL, NULL, 50000.00, 'ongoing', 'requested', NULL, NULL, '2026-07-14 06:20:17', '2026-07-14 06:20:26');
 
 -- --------------------------------------------------------
 
@@ -2321,7 +2484,10 @@ CREATE TABLE `warnings` (
 
 INSERT INTO `warnings` (`id`, `employee_id`, `manager_id`, `warning_type`, `subject`, `severity`, `warning_date`, `description`, `document_path`, `expiry_date`, `has_improvement`, `improvement_plan`, `improvement_start_date`, `improvement_end_date`, `status`, `acknowledged_date`, `reason`, `created_at`, `updated_at`) VALUES
 (1, 7, 1, 'safety', 'Dolor sunt officiis', 'verbal', '2026-05-13', 'Perferendis quis con', 'EmployeeLifecycle/Documents/oBA9Y5hzpxwqjBFbECjUeEV24k3TUCQNHCy6L1cV.pdf', '2026-05-13', 1, NULL, NULL, NULL, 'draft', NULL, NULL, '2026-05-13 08:28:38', '2026-05-13 09:09:02'),
-(2, 8, 1, 'safety', 'Architecto tempora e', 'written', '2026-05-13', 'Atque assumenda mole', 'EmployeeLifecycle/Documents/bxf9pxDyQNTD0KBT10t0qJj8S17ZxSgeC5RuSuJn.pdf', '2026-05-13', 1, 'Et qui autem aliqua', '2026-05-13', '2026-05-13', 'draft', NULL, NULL, '2026-05-13 08:40:46', '2026-05-13 09:08:29');
+(2, 8, 1, 'safety', 'Architecto tempora e', 'written', '2026-05-13', 'Atque assumenda mole', 'EmployeeLifecycle/Documents/bxf9pxDyQNTD0KBT10t0qJj8S17ZxSgeC5RuSuJn.pdf', '2026-05-13', 1, 'Et qui autem aliqua', '2026-05-13', '2026-05-13', 'draft', NULL, NULL, '2026-05-13 08:40:46', '2026-05-13 09:08:29'),
+(3, 11, 1, 'performance', 'Missed Deadlines', 'final', '2026-07-07', NULL, 'EmployeeLifecycle/Documents/bFSwEUuWIYnAIBCNDcoNrpFG09ZDU88DgWzvjdAO.png', NULL, 0, NULL, NULL, NULL, 'issued', NULL, NULL, '2026-07-14 05:45:53', '2026-07-14 05:46:19'),
+(4, 7, 1, 'attendance', 'Frequent Tardiness', 'written', '2026-07-13', NULL, NULL, NULL, 0, NULL, NULL, NULL, 'issued', NULL, NULL, '2026-07-14 05:47:23', '2026-07-14 05:47:23'),
+(5, 1, 1, 'conduct', 'Unprofessional Conduct', 'verbal', '2026-07-08', NULL, NULL, NULL, 1, 'sdssd', '2026-07-15', NULL, 'draft', NULL, NULL, '2026-07-14 05:49:17', '2026-07-14 05:49:17');
 
 --
 -- Indexes for dumped tables
@@ -2481,8 +2647,7 @@ ALTER TABLE `currencies`
 -- Indexes for table `departments`
 --
 ALTER TABLE `departments`
-  ADD PRIMARY KEY (`id`),
-  ADD UNIQUE KEY `departments_name_unique` (`name`);
+  ADD PRIMARY KEY (`id`);
 
 --
 -- Indexes for table `department_training_type`
@@ -2854,7 +3019,7 @@ ALTER TABLE `warnings`
 -- AUTO_INCREMENT for table `announcements`
 --
 ALTER TABLE `announcements`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT for table `applications`
@@ -2872,13 +3037,13 @@ ALTER TABLE `assets`
 -- AUTO_INCREMENT for table `asset_assignments`
 --
 ALTER TABLE `asset_assignments`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT for table `asset_maintenances`
 --
 ALTER TABLE `asset_maintenances`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT for table `asset_types`
@@ -2896,13 +3061,13 @@ ALTER TABLE `attendnce_records`
 -- AUTO_INCREMENT for table `awards`
 --
 ALTER TABLE `awards`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
 
 --
 -- AUTO_INCREMENT for table `award_types`
 --
 ALTER TABLE `award_types`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
 -- AUTO_INCREMENT for table `balances`
@@ -2920,13 +3085,13 @@ ALTER TABLE `biometrics`
 -- AUTO_INCREMENT for table `branches`
 --
 ALTER TABLE `branches`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
 
 --
 -- AUTO_INCREMENT for table `branch_holiday`
 --
 ALTER TABLE `branch_holiday`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=35;
 
 --
 -- AUTO_INCREMENT for table `business_settings`
@@ -2944,13 +3109,13 @@ ALTER TABLE `candidates`
 -- AUTO_INCREMENT for table `candidate_assessments`
 --
 ALTER TABLE `candidate_assessments`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT for table `candidate_onboardings`
 --
 ALTER TABLE `candidate_onboardings`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT for table `candidate_question`
@@ -2986,25 +3151,25 @@ ALTER TABLE `currencies`
 -- AUTO_INCREMENT for table `departments`
 --
 ALTER TABLE `departments`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
 
 --
 -- AUTO_INCREMENT for table `department_training_type`
 --
 ALTER TABLE `department_training_type`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
 
 --
 -- AUTO_INCREMENT for table `designations`
 --
 ALTER TABLE `designations`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
 
 --
 -- AUTO_INCREMENT for table `document_types`
 --
 ALTER TABLE `document_types`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT for table `employees`
@@ -3028,25 +3193,25 @@ ALTER TABLE `employee_reviews`
 -- AUTO_INCREMENT for table `employee_salaries`
 --
 ALTER TABLE `employee_salaries`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- AUTO_INCREMENT for table `employee_salary_salary_component`
 --
 ALTER TABLE `employee_salary_salary_component`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=21;
 
 --
 -- AUTO_INCREMENT for table `employee_trainings`
 --
 ALTER TABLE `employee_trainings`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT for table `employee_training_session`
 --
 ALTER TABLE `employee_training_session`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=12;
 
 --
 -- AUTO_INCREMENT for table `expenses`
@@ -3070,19 +3235,19 @@ ALTER TABLE `general_settings`
 -- AUTO_INCREMENT for table `goals`
 --
 ALTER TABLE `goals`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
 
 --
 -- AUTO_INCREMENT for table `goal_types`
 --
 ALTER TABLE `goal_types`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
 
 --
 -- AUTO_INCREMENT for table `holidays`
 --
 ALTER TABLE `holidays`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
 
 --
 -- AUTO_INCREMENT for table `indicators`
@@ -3100,13 +3265,13 @@ ALTER TABLE `indicator_categories`
 -- AUTO_INCREMENT for table `interviews`
 --
 ALTER TABLE `interviews`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT for table `interview_feedback`
 --
 ALTER TABLE `interview_feedback`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- AUTO_INCREMENT for table `interview_rounds`
@@ -3136,7 +3301,7 @@ ALTER TABLE `job_categories`
 -- AUTO_INCREMENT for table `job_locations`
 --
 ALTER TABLE `job_locations`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT for table `job_postings`
@@ -3172,7 +3337,7 @@ ALTER TABLE `leave_types`
 -- AUTO_INCREMENT for table `migrations`
 --
 ALTER TABLE `migrations`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=108;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=109;
 
 --
 -- AUTO_INCREMENT for table `onboarding_checklists`
@@ -3202,7 +3367,7 @@ ALTER TABLE `policies`
 -- AUTO_INCREMENT for table `promotions`
 --
 ALTER TABLE `promotions`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
 -- AUTO_INCREMENT for table `questions`
@@ -3226,7 +3391,7 @@ ALTER TABLE `resignations`
 -- AUTO_INCREMENT for table `review_cycles`
 --
 ALTER TABLE `review_cycles`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
 
 --
 -- AUTO_INCREMENT for table `roles`
@@ -3256,43 +3421,43 @@ ALTER TABLE `terminations`
 -- AUTO_INCREMENT for table `timesheets`
 --
 ALTER TABLE `timesheets`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT for table `training_assessments`
 --
 ALTER TABLE `training_assessments`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
 -- AUTO_INCREMENT for table `training_programs`
 --
 ALTER TABLE `training_programs`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT for table `training_sessions`
 --
 ALTER TABLE `training_sessions`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT for table `training_types`
 --
 ALTER TABLE `training_types`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT for table `transfers`
 --
 ALTER TABLE `transfers`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT for table `trips`
 --
 ALTER TABLE `trips`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT for table `users`
@@ -3304,7 +3469,7 @@ ALTER TABLE `users`
 -- AUTO_INCREMENT for table `warnings`
 --
 ALTER TABLE `warnings`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

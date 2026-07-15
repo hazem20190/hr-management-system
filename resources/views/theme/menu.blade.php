@@ -401,19 +401,84 @@
 
 
                   <li>
-                      <a href="{{ route('payroll.menu') }}" title="{{ translate('Payroll') }}">
+                      <a href="javascript:void(0);">
                           <i class="mdi mdi-cash-multiple"></i>
                           <span>{{ translate('Payroll') }}</span>
                           <span class="menu-arrow"></span>
                       </a>
+                      <ul class="nav-second-level" aria-expanded="false">
+
+                          <li>
+                              <a href="{{ route('payroll.payslip.list') }}" class="nav_link">
+                                  {{ translate('Payslip') }}
+                              </a>
+                          </li>
+
+                          <li>
+                              <a href="{{ route('payroll.payroll_detail.list') }}" class="nav_link">
+                                  {{ translate('Payroll Detail') }}
+                              </a>
+                          </li>
+
+                          <li>
+                              <a href="{{ route('payroll.payroll_run.list') }}" class="nav_link">
+                                  {{ translate('Payroll Run') }}
+                              </a>
+                          </li>
+
+                          <li>
+                              <a href="{{ route('payroll.employee_salary.list') }}" class="nav_link">
+                                  {{ translate('Employee Salary') }}
+                              </a>
+                          </li>
+
+                          <li>
+                              <a href="{{ route('payroll.salary_component.list') }}" class="nav_link">
+                                  {{ translate('Salary Component') }}
+                              </a>
+                          </li>
+
+                      </ul>
                   </li>
 
                   <li>
-                      <a href="{{ route('asset.menu') }}" title="{{ translate('Asset') }}">
+                      <a href="javascript:void(0);">
                           <i class="mdi mdi-laptop"></i>
                           <span>{{ translate('Asset') }}</span>
                           <span class="menu-arrow"></span>
                       </a>
+                      <ul class="nav-second-level" aria-expanded="false">
+                          <li>
+                              <a href="{{ route('asset.asset_type.list') }}" class="nav_link">
+                                  {{ translate('Asset Type') }}
+                              </a>
+                          </li>
+
+                          <li>
+                              <a href="{{ route('asset.asset.list') }}" class="nav_link">
+                                  {{ translate('Asset') }}
+                              </a>
+                          </li>
+
+                          <li>
+                              <a href="{{ route('asset.asset_detail.list') }}" class="nav_link">
+                                  {{ translate('Asset Detail') }}
+                              </a>
+                          </li>
+
+                          <li>
+                              <a href="{{ route('asset.depreciation.list') }}" class="nav_link">
+                                  {{ translate('Asset Depreciation') }}
+                              </a>
+                          </li>
+
+                          <li>
+                              <a href="{{ route('asset.dashboard.list') }}" class="nav_link">
+                                  {{ translate('Dashboard') }}
+                              </a>
+                          </li>
+
+                      </ul>
                   </li>
 
                   <li class="menu-title mt-2">{{ translate('Settings') }}</li>

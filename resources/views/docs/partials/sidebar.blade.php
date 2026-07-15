@@ -28,7 +28,7 @@
                         <i class="fa fa-users me-2 text-primary"></i>{{ translate('Employee Master') }}
                     </button>
 
-                    <div class="collapse show" id="employee-collapse" data-bs-parent="#sidebar-accordion">
+                    <div class="collapse" id="employee-collapse" data-bs-parent="#sidebar-accordion">
 
                         <ul class="btn-toggle-nav list-unstyled small mt-2 ps-4">
 
@@ -56,7 +56,7 @@
                         <i class="fa fa-history me-2 text-primary"></i>{{ translate('Employee Lifecycle') }}
                     </button>
 
-                    <div class="collapse show" id="lifecycle-collapse" data-bs-parent="#sidebar-accordion">
+                    <div class="collapse" id="lifecycle-collapse" data-bs-parent="#sidebar-accordion">
 
                         <ul class="btn-toggle-nav list-unstyled small mt-2 ps-4">
 
@@ -114,7 +114,7 @@
                         <i class="fa fa-sitemap me-2 text-primary"></i>{{ translate('Organization Structure') }}
                     </button>
 
-                    <div class="collapse show" id="organization-collapse" data-bs-parent="#sidebar-accordion">
+                    <div class="collapse" id="organization-collapse" data-bs-parent="#sidebar-accordion">
 
                         <ul class="btn-toggle-nav list-unstyled small mt-2 ps-4">
 
@@ -167,7 +167,7 @@
                         <i class="fa fa-clock me-2 text-primary"></i>{{ translate('Attendance') }}
                     </button>
 
-                    <div class="collapse show" id="attendance-collapse" data-bs-parent="#sidebar-accordion">
+                    <div class="collapse" id="attendance-collapse" data-bs-parent="#sidebar-accordion">
 
                         <ul class="btn-toggle-nav list-unstyled small mt-2 ps-4">
 
@@ -210,7 +210,7 @@
                         <i class="fa fa-plane me-2 text-primary"></i>{{ translate('Leave') }}
                     </button>
 
-                    <div class="collapse show" id="leave-collapse" data-bs-parent="#sidebar-accordion">
+                    <div class="collapse" id="leave-collapse" data-bs-parent="#sidebar-accordion">
 
                         <ul class="btn-toggle-nav list-unstyled small mt-2 ps-4">
 
@@ -248,7 +248,7 @@
                         <i class="fa fa-chart-line me-2 text-primary"></i>{{ translate('Performance') }}
                     </button>
 
-                    <div class="collapse show" id="performance-collapse" data-bs-parent="#sidebar-accordion">
+                    <div class="collapse" id="performance-collapse" data-bs-parent="#sidebar-accordion">
 
                         <ul class="btn-toggle-nav list-unstyled small mt-2 ps-4">
 
@@ -296,7 +296,7 @@
                         <i class="fa fa-user-plus me-2 text-primary"></i>{{ translate('Recruitment') }}
                     </button>
 
-                    <div class="collapse show" id="recruitment-collapse" data-bs-parent="#sidebar-accordion">
+                    <div class="collapse" id="recruitment-collapse" data-bs-parent="#sidebar-accordion">
 
                         <ul class="btn-toggle-nav list-unstyled small mt-2 ps-4">
 
@@ -368,6 +368,135 @@
                             <li class="mb-1">
                                 <a class="text-secondary d-block py-1"
                                     href="{{ route('docs.recruitment') }}#checklist-item">{{ translate('Checklist Item') }}</a>
+                            </li>
+
+                        </ul>
+
+                    </div>
+
+                </li>
+
+                <li class="mb-2">
+
+                    <button type="button"
+                        class="btn btn-toggle w-100 text-start rounded-3 px-3 py-2 fw-semibold text-dark"
+                        data-bs-toggle="collapse" data-bs-target="#payroll-collapse">
+                        <i class="fa fa-file-invoice-dollar me-2 text-primary"></i>{{ translate('Payroll') }}
+                    </button>
+
+                    <div class="collapse" id="payroll-collapse" data-bs-parent="#sidebar-accordion">
+
+                        <ul class="btn-toggle-nav list-unstyled small mt-2 ps-4">
+
+                            <li class="mb-1">
+                                <a class="text-secondary d-block py-1"
+                                    href="{{ route('docs.payroll') }}#salary-components">{{ translate('Salary Components') }}</a>
+                            </li>
+
+                            <li class="mb-1">
+                                <a class="text-secondary d-block py-1"
+                                    href="{{ route('docs.payroll') }}#employee-salaries">{{ translate('Employee Salaries') }}</a>
+                            </li>
+
+                            <li class="mb-1">
+                                <a class="text-secondary d-block py-1"
+                                    href="{{ route('docs.payroll') }}#payroll-runs">{{ translate('Payroll Runs') }}</a>
+                            </li>
+
+                            <li class="mb-1">
+                                <a class="text-secondary d-block py-1"
+                                    href="{{ route('docs.payroll') }}#payroll-details">{{ translate('Payroll Details') }}</a>
+                            </li>
+
+                            <li class="mb-1">
+                                <a class="text-secondary d-block py-1"
+                                    href="{{ route('docs.payroll') }}#payslips">{{ translate('Payslips') }}</a>
+                            </li>
+
+                        </ul>
+
+                    </div>
+
+                </li>
+
+                <li class="mb-2">
+
+                    <button type="button"
+                        class="btn btn-toggle w-100 text-start rounded-3 px-3 py-2 fw-semibold text-dark"
+                        data-bs-toggle="collapse" data-bs-target="#asset-collapse">
+                        <i class="fa fa-box me-2 text-primary"></i>{{ translate('Asset') }}
+                    </button>
+
+                    <div class="collapse" id="asset-collapse" data-bs-parent="#sidebar-accordion">
+
+                        <ul class="btn-toggle-nav list-unstyled small mt-2 ps-4">
+
+                            <li class="mb-1">
+                                <a class="text-secondary d-block py-1"
+                                    href="{{ route('docs.asset') }}#asset-types">{{ translate('Asset Types') }}</a>
+                            </li>
+
+                            <li class="mb-1">
+                                <a class="text-secondary d-block py-1"
+                                    href="{{ route('docs.asset') }}#assets">{{ translate('Assets') }}</a>
+                            </li>
+
+                            <li class="mb-1">
+                                <a class="text-secondary d-block py-1"
+                                    href="{{ route('docs.asset') }}#asset-details">{{ translate('Asset Details') }}</a>
+                            </li>
+
+                            <li class="mb-1">
+                                <a class="text-secondary d-block py-1"
+                                    href="{{ route('docs.asset') }}#depreciation">{{ translate('Depreciation') }}</a>
+                            </li>
+
+                            <li class="mb-1">
+                                <a class="text-secondary d-block py-1"
+                                    href="{{ route('docs.asset') }}#dashboard">{{ translate('Dashboard') }}</a>
+                            </li>
+
+                        </ul>
+
+                    </div>
+
+                </li>
+
+                <li class="mb-2">
+
+                    <button type="button"
+                        class="btn btn-toggle w-100 text-start rounded-3 px-3 py-2 fw-semibold text-dark"
+                        data-bs-toggle="collapse" data-bs-target="#training-collapse">
+                        <i class="fa fa-graduation-cap me-2 text-primary"></i>{{ translate('Training') }}
+                    </button>
+
+                    <div class="collapse" id="training-collapse" data-bs-parent="#sidebar-accordion">
+
+                        <ul class="btn-toggle-nav list-unstyled small mt-2 ps-4">
+
+                            <li class="mb-1">
+                                <a class="text-secondary d-block py-1"
+                                    href="{{ route('docs.training') }}#training-types">{{ translate('Training Types') }}</a>
+                            </li>
+
+                            <li class="mb-1">
+                                <a class="text-secondary d-block py-1"
+                                    href="{{ route('docs.training') }}#training-programs">{{ translate('Training Programs') }}</a>
+                            </li>
+
+                            <li class="mb-1">
+                                <a class="text-secondary d-block py-1"
+                                    href="{{ route('docs.training') }}#training-assessments">{{ translate('Training Assessments') }}</a>
+                            </li>
+
+                            <li class="mb-1">
+                                <a class="text-secondary d-block py-1"
+                                    href="{{ route('docs.training') }}#training-sessions">{{ translate('Training Sessions') }}</a>
+                            </li>
+
+                            <li class="mb-1">
+                                <a class="text-secondary d-block py-1"
+                                    href="{{ route('docs.training') }}#employee-trainings">{{ translate('Employee Trainings') }}</a>
                             </li>
 
                         </ul>

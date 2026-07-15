@@ -47,4 +47,66 @@
              });
          });
      });
+
+     // ─── Active sidebar link on scroll ───
+     document.addEventListener('DOMContentLoaded', function() {
+         const sections = document.querySelectorAll('section[id]');
+         const sidebarLinks = document.querySelectorAll('.btn-toggle-nav a');
+
+         if (!sections.length || !sidebarLinks.length) return;
+
+         // Add a data attribute to each sidebar link to know which section it targets
+         sidebarLinks.forEach(function(link) {
+             const href = link.getAttribute('href');
+             if (href && href.startsWith('#')) {
+                 link.dataset.targetId = href.substring(1);
+             } else if (href && href.includes('#')) {
+                 link.dataset.targetId = href.split('#')[1];
+             }
+         });
+
+         // Expand the parent collapse of the active link
+         function expandParent(link) {
+             const collapse = link.closest('.collapse');
+             if (collapse && !collapse.classList.contains('show')) {
+                 const bsCollapse = new bootstrap.Collapse(collapse, {
+                     toggle: false
+                 });
+                 bsCollapse.show();
+             }
+         }
+
+         function updateActiveLink() {
+             let currentId = '';
+             const scrollPos = window.scrollY + 120; // offset
+
+             sections.forEach(function(section) {
+                 const top = section.offsetTop;
+                 const height = section.offsetHeight;
+                 if (scrollPos >= top && scrollPos < top + height) {
+                     currentId = section.getAttribute('id');
+                 }
+             });
+
+             sidebarLinks.forEach(function(link) {
+                 link.classList.remove('active-doc');
+                 link.style.color = '';
+                 link.style.fontWeight = '';
+             });
+
+             if (currentId) {
+                 sidebarLinks.forEach(function(link) {
+                     if (link.dataset.targetId === currentId) {
+                         link.classList.add('active-doc');
+                         link.style.color = '#16a34a';
+                         link.style.fontWeight = '700';
+                         expandParent(link);
+                     }
+                 });
+             }
+         }
+
+         window.addEventListener('scroll', updateActiveLink);
+         updateActiveLink();
+     });
  </script>

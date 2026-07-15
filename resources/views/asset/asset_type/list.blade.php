@@ -17,7 +17,7 @@
             <div class="page-title-box">
                 <div class="row">
                     <div class="col-md-3">
-                        <h4 class="page-title ml-2">{{ translate('Asset') }}</h4>
+                        <h4 class="page-title ml-2">{{ translate('Asset Type') }}</h4>
                     </div>
 
                     <div class="col-md-9">

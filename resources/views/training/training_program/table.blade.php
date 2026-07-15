@@ -39,7 +39,7 @@
                             <span class="badge badge-light-danger">{{ translate('Cancelled') }}</span>
                         @endif
                     </td>
-                    <td>{{ $item->duration }}</td>
+                    <td>{{ $item->duration . ' hours' }}</td>
                     <td>{{ $item->cost ? '$' . number_format($item->cost, 2) : '-' }}</td>
                     <td>{{ $item->capacity }}</td>
                     <td>

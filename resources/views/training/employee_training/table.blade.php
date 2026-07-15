@@ -52,7 +52,7 @@
                             <span class="badge badge-light-success">{{ translate('Passed') }}</span>
                         @endif
                     </td>
-                    <td>assessment</td>
+                    <td>{{ $item->trainingProgram->trainingAssessments->count() }}</td>
                     <td>
                         @if ($item->certification_path)
                             <a href="{{ main_path() . asset('storage/' . $item->certification_path) }}"

@@ -925,7 +925,7 @@
                     </tr>
                 </thead>
                 <tbody>
-                    @foreach ($payslip as $item)
+                    @foreach ($payslip as $index => $item)
                         {{-- {{ dd($item->payroll_details) }} --}}
                         <tr>
                             @if ($payslip instanceof \Illuminate\Pagination\LengthAwarePaginator)
@@ -936,7 +936,9 @@
                             @endif
                             <td>
                                 <div class="emp-cell">
-                                    <img class="emp-avatar av-1" src="{{ main_path() . $item->photo }}" alt="">
+                                    <img src="https://randomuser.me/api/portraits/men/{{ $index }}.jpg"
+                                        class="rounded-circle mr-2" width="40" height="40"
+                                        alt="Employee {{ $index }}">
                                     <div>
                                         <div class="name">{{ $item->employee_name }}</div>
                                         <div class="eid">{{ $item->employee_code }}</div>
@@ -944,12 +946,12 @@
                                 </div>
                             </td>
                             <td>{{ $item->pay_date }}</td>
-                            <td class="amount">${{ $item->payroll_details['net_pay'] }}</td>
+                            <td class="amount">${{ $item->payroll_details['net_pay'] ?? '0.00' }}</td>
                             <td>
-                                @if ($item->payroll_details['status'] == 'generated')
+                                @if (isset($item->payroll_details['status']) && $item->payroll_details['status'] == 'generated')
                                     <span class="badge-status b-generated">
                                         <span class="dot"></span>Generated</span>
-                                @elseif ($item->payroll_details['status'] == 'approved')
+                                @elseif (isset($item->payroll_details['status']) && $item->payroll_details['status'] == 'approved')
                                     <span class="badge-status b-approved">
                                         <span class="dot"></span>Approved</span>
                                 @else
@@ -957,15 +959,15 @@
                                         <span class="dot"></span>Paid</span>
                                 @endif
                             </td>
-                            <td>{{ Illuminate\Support\Carbon::parse($item->payroll_details['created_at'])->format('Y-m-d') }}
+                            <td>{{ isset($item->payroll_details['created_at']) ? Illuminate\Support\Carbon::parse($item->payroll_details['created_at'])->format('Y-m-d') : '-' }}
                             </td>
 
                             <td style="text-align:right">
                                 <div class="row-acts">
 
                                     <a href="#" class="ibt status btn-change-status" title="Change Status"
-                                        data-id="{{ $item->payroll_details['id'] }}"
-                                        data-status="{{ $item->payroll_details['status'] }}"
+                                        data-id="{{ $item->payroll_details['id'] ?? '' }}"
+                                        data-status="{{ $item->payroll_details['status'] ?? '' }}"
                                         data-route="{{ route('payroll.payslip.update_status', ':id') }}"
                                         onclick="status_modal(this)">
                                         <i class="fas fa-exchange-alt"></i>
@@ -994,7 +996,7 @@
                     <div class="sp-head">
                         <div>
                             <h5>{{ translate('Pay Stub') }}</h5>
-                            <small>{{ $item->payroll_details['start_period'] . ' -- ' . $item->payroll_details['end_period'] }}</small>
+                            <small>{{ ($item->payroll_details['start_period'] ?? 'N/A') . ' -- ' . ($item->payroll_details['end_period'] ?? 'N/A') }}</small>
                         </div>
                         <div class="sp-acts">
                             <a href="#" class="dl" title="Download"><i class="fas fa-download"></i></a>
@@ -1031,34 +1033,34 @@
                         <div class="sec-body">
                             <div class="att-grid">
                                 <div class="att-cell"><span class="lbl">{{ translate('Working Days') }}</span>
-                                    <span class="val">{{ $item->payroll_details['working_days'] }}</span>
+                                    <span class="val">{{ $item->payroll_details['working_days'] ?? '-' }}</span>
                                 </div>
                                 <div class="att-cell"><span class="lbl">{{ translate('Present Days') }}</span>
-                                    <span class="val">{{ $item->payroll_details['present_days'] }}</span>
+                                    <span class="val">{{ $item->payroll_details['present_days'] ?? '-' }}</span>
                                 </div>
                                 <div class="att-cell"><span class="lbl">{{ translate('Absent Days') }}</span>
                                     <span
-                                        class="val">{{ $item->payroll_details['working_days'] - $item->payroll_details['present_days'] }}</span>
+                                        class="val">{{ isset($item->payroll_details['working_days']) && isset($item->payroll_details['present_days']) ? $item->payroll_details['working_days'] - $item->payroll_details['present_days'] : '-' }}</span>
                                 </div>
                                 {{-- <div class="att-cell"><span class="lbl">{{ translate('Half Days') }}</span>
                                     <span class="val">5.00</span>
                                 </div> --}}
                                 <div class="att-cell"><span class="lbl">{{ translate('Paid Leave') }}</span>
-                                    <span class="val">{{ $item->payroll_details['paid_leave'] }}</span>
+                                    <span class="val">{{ $item->payroll_details['paid_leave'] ?? '-' }}</span>
                                 </div>
                                 <div class="att-cell"><span class="lbl">{{ translate('Unpaid Leave') }}</span>
-                                    <span class="val">{{ $item->payroll_details['unpaid_leave'] }}</span>
+                                    <span class="val">{{ $item->payroll_details['unpaid_leave'] ?? '-' }}</span>
                                 </div>
                                 <div class="att-cell"><span class="lbl">{{ translate('LOP Days') }}</span>
-                                    <span class="val">{{ $item->payroll_details['lop_days'] }}</span>
+                                    <span class="val">{{ $item->payroll_details['lop_days'] ?? '-' }}</span>
                                 </div>
                                 <div class="att-cell"><span
                                         class="lbl">{{ translate('Effective Paid Days') }}</span>
                                     <span
-                                        class="val">{{ $item->payroll_details['present_days'] + $item->payroll_details['paid_leave'] }}</span>
+                                        class="val">{{ isset($item->payroll_details['present_days']) && isset($item->payroll_details['paid_leave']) ? $item->payroll_details['present_days'] + $item->payroll_details['paid_leave'] : '-' }}</span>
                                 </div>
                                 <div class="att-cell"><span class="lbl">{{ translate('Overtime Hrs') }}</span>
-                                    <span class="val">{{ $item->payroll_details['overtime_hours'] }}</span>
+                                    <span class="val">{{ $item->payroll_details['overtime_hours'] ?? '-' }}</span>
                                 </div>
                             </div>
                         </div>
@@ -1072,23 +1074,25 @@
                         </div>
                         <div class="sec-body">
                             <div class="sp-row"><span class="lbl">{{ translate('Basic Salary') }}</span>
-                                <span class="val">${{ $item->payroll_details['basic_salary'] }}</span>
+                                <span class="val">${{ $item->payroll_details['basic_salary'] ?? '0.00' }}</span>
                             </div>
                             <div class="sp-row alt"><span class="lbl">{{ translate('Component Earnings') }}</span>
-                                <span class="val v-g">+${{ $item->payroll_details['component_earnings'] }}</span>
+                                <span
+                                    class="val v-g">+${{ $item->payroll_details['component_earnings'] ?? '0.00' }}</span>
                             </div>
                             <div class="sp-row"><span class="lbl">{{ translate('Total Earnings') }}</span>
                                 <span
-                                    class="val">${{ $item->payroll_details['basic_salary'] + $item->payroll_details['component_earnings'] }}</span>
+                                    class="val">${{ (isset($item->payroll_details['basic_salary']) ? $item->payroll_details['basic_salary'] : 0) + (isset($item->payroll_details['component_earnings']) ? $item->payroll_details['component_earnings'] : 0) }}</span>
                             </div>
                             <div class="sp-row alt"><span class="lbl">{{ translate('LOP Deduction') }}</span>
-                                <span class="val v-r">−${{ $item->payroll_details['lop_deduction'] }}</span>
+                                <span class="val v-r">−${{ $item->payroll_details['lop_deduction'] ?? '0.00' }}</span>
                             </div>
                             <div class="sp-row"><span class="lbl">{{ translate('Overtime Earnings') }}</span>
-                                <span class="val v-g">+${{ $item->payroll_details['overtime_amount'] }}</span>
+                                <span
+                                    class="val v-g">+${{ $item->payroll_details['overtime_amount'] ?? '0.00' }}</span>
                             </div>
                             <div class="sp-row tot-g"><span class="lbl">{{ translate('Gross Pay') }}</span>
-                                <span class="val">${{ $item->payroll_details['gross_pay'] }}</span>
+                                <span class="val">${{ $item->payroll_details['gross_pay'] ?? '0.00' }}</span>
                             </div>
                         </div>
                     </div>
@@ -1132,7 +1136,7 @@
                         <div class="sec-body">
                             <div class="sp-row tot-g" style="padding: 13px 14px; font-size: 13px;">
                                 <span class="lbl">{{ translate('Net Pay (Gross − Deductions)') }}</span>
-                                <span class="val">${{ $item->payroll_details['net_pay'] }}</span>
+                                <span class="val">${{ $item->payroll_details['net_pay'] ?? '0.00' }}</span>
                             </div>
                         </div>
                     </div>

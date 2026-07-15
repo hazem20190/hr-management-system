@@ -115,7 +115,7 @@ class PayrollService
             $earnings = $employeeSalary?->salaryComponents?->where('type', 'earning') ?? collect();
             $deductions = $employeeSalary?->salaryComponents?->where('type', 'deduction') ?? collect();
             $payrollDetails = $employee->payrollDetails ?? collect();
-            $payDate = $employee->payrollDetails?->first()->payrollRun?->pay_date;
+            $payDate = optional($employee->payrollDetails?->first())->payrollRun?->pay_date;
 
             $totalEarninig = [];
             foreach ($earnings as $earning) {

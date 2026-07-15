@@ -27,5 +27,14 @@ Route::group(
 
         // recruitment
         Route::view('recruitment', 'docs.recruitment')->name('recruitment');
+
+        // training
+        Route::view('training', 'docs.training')->name('training');
+
+        // payroll
+        Route::view('payroll', 'docs.payroll')->name('payroll');
+
+        // asset
+        Route::view('asset', 'docs.asset')->name('asset');
     }
 );

@@ -128,13 +128,13 @@
                         @endif
 
                         @if ($item->status == 'assigned')
-                            <a href="#" class="dropdown-item notify-item"
-                                data-id="{{ $assetAssignments->id ?? '' }}" data-module="asset/return-asset"
+                            <a href="#" data-id="{{ $assetAssignments->id ?? '' }}"
+                                data-module="asset/return-asset"
                                 data-route-store="{{ route('asset.asset.return_asset', $assetAssignments->id) }}"
                                 data-route-update="{{ route('asset.asset.return_asset', $assetAssignments->id) }}"
                                 data-route-form="{{ route('asset.asset.return_form') }}"
                                 onclick="open_modal(this, 'modal-small', '{{ translate('Return Asset') }}')">
-                                {{ translate('Return') }}
+                                {{-- {{ translate('Return') }} --}}
                                 <i class="mdi mdi-arrow-left-circle-outline text-success font-20"></i>
                             </a>
                         @endif

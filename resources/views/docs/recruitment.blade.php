@@ -48,7 +48,7 @@
                         <div class="card-body">
                             <p class="card-text">
                                 {{ translate('Navigate to ') }} <a
-                                    href="#">http://hr.test/recruitment/job_category/list</a>
+                                    href="#">https://yourdomain.com/recruitment/job_category/list</a>
                                 <br>
                                 {{ translate('Or click to ') }} <b>{{ translate('Recruitment → Job Category') }}</b>
                                 {{ translate('from the main menu') }}
@@ -84,7 +84,7 @@
                         <div class="card-body">
                             <p class="card-text">
                                 {{ translate('Navigate to ') }} <a
-                                    href="#">http://hr.test/recruitment/job_type/list</a>
+                                    href="#">https://yourdomain.com/recruitment/job_type/list</a>
                                 <br>
                                 {{ translate('Or click to ') }} <b>{{ translate('Recruitment → Job Type') }}</b>
                                 {{ translate('from the main menu') }}
@@ -120,7 +120,7 @@
                         <div class="card-body">
                             <p class="card-text">
                                 {{ translate('Navigate to ') }} <a
-                                    href="#">http://hr.test/recruitment/job_location/list</a>
+                                    href="#">https://yourdomain.com/recruitment/job_location/list</a>
                                 <br>
                                 {{ translate('Or click to ') }} <b>{{ translate('Recruitment → Job Location') }}</b>
                                 {{ translate('from the main menu') }}
@@ -156,7 +156,7 @@
                         <div class="card-body">
                             <p class="card-text">
                                 {{ translate('Navigate to ') }} <a
-                                    href="#">http://hr.test/recruitment/question/list</a>
+                                    href="#">https://yourdomain.com/recruitment/question/list</a>
                                 <br>
                                 {{ translate('Or click to ') }} <b>{{ translate('Recruitment → Question') }}</b>
                                 {{ translate('from the main menu') }}
@@ -194,7 +194,7 @@
                         <div class="card-body">
                             <p class="card-text">
                                 {{ translate('Navigate to ') }} <a
-                                    href="#">http://hr.test/recruitment/job_posting/list</a>
+                                    href="#">https://yourdomain.com/recruitment/job_posting/list</a>
                                 <br>
                                 {{ translate('Or click to ') }} <b>{{ translate('Recruitment → Job Posting') }}</b>
                                 {{ translate('from the main menu') }}
@@ -230,7 +230,7 @@
                         <div class="card-body">
                             <p class="card-text">
                                 {{ translate('Navigate to ') }} <a
-                                    href="#">http://hr.test/recruitment/candidate_source/list</a>
+                                    href="#">https://yourdomain.com/recruitment/candidate_source/list</a>
                                 <br>
                                 {{ translate('Or click to ') }} <b>{{ translate('Recruitment → Candidate Source') }}</b>
                                 {{ translate('from the main menu') }}
@@ -267,7 +267,7 @@
                         <div class="card-body">
                             <p class="card-text">
                                 {{ translate('Navigate to ') }} <a
-                                    href="#">http://hr.test/recruitment/candidate/list</a>
+                                    href="#">https://yourdomain.com/recruitment/candidate/list</a>
                                 <br>
                                 {{ translate('Or click to ') }} <b>{{ translate('Recruitment → Candidate') }}</b>
                                 {{ translate('from the main menu') }}
@@ -303,7 +303,7 @@
                         <div class="card-body">
                             <p class="card-text">
                                 {{ translate('Navigate to ') }} <a
-                                    href="#">http://hr.test/recruitment/candidate_assessment/list</a>
+                                    href="#">https://yourdomain.com/recruitment/candidate_assessment/list</a>
                                 <br>
                                 {{ translate('Or click to ') }}
                                 <b>{{ translate('Recruitment → Candidate Assessment') }}</b>
@@ -340,7 +340,7 @@
                         <div class="card-body">
                             <p class="card-text">
                                 {{ translate('Navigate to ') }} <a
-                                    href="#">http://hr.test/recruitment/interview_type/list</a>
+                                    href="#">https://yourdomain.com/recruitment/interview_type/list</a>
                                 <br>
                                 {{ translate('Or click to ') }} <b>{{ translate('Recruitment → Interview Type') }}</b>
                                 {{ translate('from the main menu') }}
@@ -376,7 +376,7 @@
                         <div class="card-body">
                             <p class="card-text">
                                 {{ translate('Navigate to ') }} <a
-                                    href="#">http://hr.test/recruitment/interview_round/list</a>
+                                    href="#">https://yourdomain.com/recruitment/interview_round/list</a>
                                 <br>
                                 {{ translate('Or click to ') }} <b>{{ translate('Recruitment → Interview Round') }}</b>
                                 {{ translate('from the main menu') }}
@@ -411,7 +411,7 @@
                         <div class="card-body">
                             <p class="card-text">
                                 {{ translate('Navigate to ') }} <a
-                                    href="#">http://hr.test/recruitment/interview/list</a>
+                                    href="#">https://yourdomain.com/recruitment/interview/list</a>
                                 <br>
                                 {{ translate('Or click to ') }} <b>{{ translate('Recruitment → Interview') }}</b>
                                 {{ translate('from the main menu') }}
@@ -446,7 +446,7 @@
                         <div class="card-body">
                             <p class="card-text">
                                 {{ translate('Navigate to ') }} <a
-                                    href="#">http://hr.test/recruitment/interview_feedback/list</a>
+                                    href="#">https://yourdomain.com/recruitment/interview_feedback/list</a>
                                 <br>
                                 {{ translate('Or click to ') }}
                                 <b>{{ translate('Recruitment → Interview Feedback') }}</b>
@@ -483,7 +483,7 @@
                         <div class="card-body">
                             <p class="card-text">
                                 {{ translate('Navigate to ') }} <a
-                                    href="#">http://hr.test/recruitment/onboarding_checklist/list</a>
+                                    href="#">https://yourdomain.com/recruitment/onboarding_checklist/list</a>
                                 <br>
                                 {{ translate('Or click to ') }}
                                 <b>{{ translate('Recruitment → Onboarding Checklist') }}</b>
@@ -520,7 +520,7 @@
                         <div class="card-body">
                             <p class="card-text">
                                 {{ translate('Navigate to ') }} <a
-                                    href="#">http://hr.test/recruitment/checklist_item/list</a>
+                                    href="#">https://yourdomain.com/recruitment/checklist_item/list</a>
                                 <br>
                                 {{ translate('Or click to ') }} <b>{{ translate('Recruitment → Checklist Item') }}</b>
                                 {{ translate('from the main menu') }}

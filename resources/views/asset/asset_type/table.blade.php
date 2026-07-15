@@ -19,7 +19,7 @@
                         <td>{{ $loop->iteration }}</td>
                     @endif
                     <td>{{ $item->name }}</td>
-                    <td>{{ 'assets' }}</td>
+                    <td>{{ $item->assets->count() }}</td>
                     <td>{{ $item->description }}</td>
                     <td class="right">
                         <div class="dropdown notification-list dropdown">

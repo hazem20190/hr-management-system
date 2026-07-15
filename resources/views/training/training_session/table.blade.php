@@ -55,7 +55,7 @@
                             <p class="muted font-12">{{ '+' . ($item->trainers->count() - 2) . 'more' }} </p>
                         @endif
                     </td>
-                    <td>attendance</td>
+                    <td>{{ $item->trainingProgram->employeeTrainings->count() }}</td>
                     <td class="right">
                         <div class="dropdown notification-list dropdown">
                             <a class="btaction" data-toggle="dropdown" href="#" role="button"
